@@ -2,9 +2,9 @@
 
 {% block content %}
 <h1 class="page-title">3D Molecular Structure Generator</h1>
-<p class="lead">Generate a 3D conformer from a SMILES string or any supported structure format,
-   rotate it interactively in your browser and download the result as an SDF file. Free, no
-   registration and no plugin.</p>
+<p class="lead">Build one force-field conformer and inspect the shape in the browser: drag to
+   rotate, scroll to zoom, switch stick, sphere or line style, then download the coordinates as
+   SDF. Format conversion stays on the converter pages; this page is for the geometry.</p>
 
 <div class="card">
   <div class="grid">
@@ -23,7 +23,7 @@
   </div>
   <div style="margin-top:12px">
     <label for="mol3d-input">Molecule data</label>
-    <textarea id="mol3d-input" placeholder="e.g. CC(=O)Oc1ccccc1C(=O)O"></textarea>
+    <textarea id="mol3d-input" placeholder="e.g. CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"></textarea>
     <div class="row">
 <input type="file" id="mol3d-file" data-target="#mol3d-input" style="font-size:13px"
              accept=".smi,.can,.sdf,.sd,.mol,.mdl,.mol2,.pdb,.xyz,.cml,.inchi,.txt,.csv" />
@@ -99,29 +99,41 @@
   <p>For large batches, use the <a href="/batch">batch converter</a> with the “Generate 3D”
      option, or call the <a href="/api">API</a> from a script.</p>
 
+  <h2>Worked example</h2>
+  <p>Paste ibuprofen, <code>CC(C)CC1=CC=C(C=C1)C(C)C(=O)O</code>, and choose Generate 3D. The
+     viewer shows one conformer of the arylpropionic acid: MMFF94 when OpenBabel has parameters
+     for it, otherwise UFF. That SMILES does not mark the chiral centre, so do not treat the 3D
+     geometry as a specified enantiomer; the generator still has to place that centre in some
+     configuration. Download SDF to open those coordinates in PyMOL, Avogadro or a
+     docking program. <a href="/smiles-to-sdf">SMILES to SDF</a> can write a 3D file as well, but
+     it does not give you this viewer or the stick, sphere and line styles.</p>
+
   <h2>Frequently asked questions</h2>
-  <h3>Is the generated 3D structure accurate?</h3>
-  <p>It is a force-field-optimised conformer, which is usually a reasonable low-energy geometry
-     for a drug-like molecule. It is not an experimental structure and it is not guaranteed to be
-     the global minimum. Treat it as a starting point and check it against experimental data when
-     available.</p>
-  <h3>Which force field does it use?</h3>
-  <p>OpenBabel chooses MMFF94 when parameters are available and falls back to UFF otherwise. The
-     exact force field is not exposed as a separate setting on this page.</p>
-  <h3>Can I generate multiple conformers?</h3>
-  <p>This page generates one conformer per request. For an ensemble, use a dedicated conformer
-     search tool (for example RDKit's ETKDG or OpenBabel's conformer search) and optimise each
-     conformer separately.</p>
-  <h3>Does it work with proteins or DNA?</h3>
-  <p>The tool is intended for small molecules. A protein or a long nucleic acid is usually too
-     large for a single force-field optimisation in the browser; use a molecular viewer or a
-     structure-preparation pipeline instead.</p>
-  <h3>Can I download the coordinates?</h3>
-  <p>Yes — use “Download SDF”. The file contains the 3D coordinates and can be opened in PyMOL,
-     ChimeraX, Avogadro, Discovery Studio and most docking programs.</p>
+  <h3>How is this different from ticking “3D coordinates” on a converter?</h3>
+  <p>A converter writes a file. This page optimises one conformer and opens it so you can rotate
+     it and change style before you download SDF. Use
+     <a href="/smiles-to-sdf">SMILES to SDF</a> or <a href="/smiles-to-xyz">SMILES to XYZ</a>
+     when you only need the file.</p>
+  <h3>Is the conformer an experimental structure?</h3>
+  <p>No. It is a force-field geometry: MMFF94 when parameters are available, UFF otherwise. For a
+     drug-like molecule it is usually a reasonable low-energy starting point. It is not a crystal
+     structure, and it is not guaranteed to be the global minimum.</p>
+  <h3>Can I generate several conformers?</h3>
+  <p>No. Each run returns one conformer. To sample a flexible molecule, use a conformer search
+     such as RDKit ETKDG or OpenBabel's conformer search, and optimise each conformer on its
+     own.</p>
+  <h3>Will it build a protein or a DNA model?</h3>
+  <p>No. The generator is for small molecules. A protein or a long nucleic acid needs a molecular
+     viewer or a structure-preparation pipeline, not one small-molecule force-field run in the
+     browser.</p>
+  <h3>What do I download, and where does it open?</h3>
+  <p>Use “Download SDF”. The file contains the 3D coordinates and opens in PyMOL, ChimeraX,
+     Avogadro, Discovery Studio and most docking programs. This page does not write PDBQT. For
+     AutoDock Vina, continue with the <a href="/smiles-to-pdbqt">SMILES to PDBQT converter</a>
+     and the <a href="/guides/smiles-to-pdbqt-autodock-vina">ligand preparation guide</a>.</p>
   <h3>Why does generation sometimes take a few seconds?</h3>
-  <p>The force-field optimisation is iterative. Small molecules finish quickly; larger or highly
-     flexible molecules need more steps. The page shows a status message while the job runs.</p>
+  <p>The force field steps iteratively. Small, rigid molecules finish quickly; a larger or more
+     flexible molecule needs more steps. The status line stays on screen while the job runs.</p>
 </div>
 {% endblock %}
 
@@ -129,12 +141,12 @@
 <script src="/3dmol-min.js?v={{ v_3dmol }}"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is the generated 3D structure accurate?","acceptedAnswer":{"@type":"Answer","text":"It is a force-field-optimised conformer, usually a reasonable low-energy geometry for a drug-like molecule. It is not an experimental structure and is not guaranteed to be the global minimum. Treat it as a starting point and check it against experimental data when available."}},
-{"@type":"Question","name":"Which force field does it use?","acceptedAnswer":{"@type":"Answer","text":"OpenBabel chooses MMFF94 when parameters are available and falls back to UFF otherwise. The exact force field is not exposed as a separate setting on this page."}},
-{"@type":"Question","name":"Can I generate multiple conformers?","acceptedAnswer":{"@type":"Answer","text":"This page generates one conformer per request. For an ensemble, use a dedicated conformer search tool such as RDKit ETKDG or OpenBabel conformer search and optimise each conformer separately."}},
-{"@type":"Question","name":"Does it work with proteins or DNA?","acceptedAnswer":{"@type":"Answer","text":"The tool is intended for small molecules. A protein or a long nucleic acid is usually too large for a single force-field optimisation in the browser; use a molecular viewer or a structure-preparation pipeline instead."}},
-{"@type":"Question","name":"Can I download the coordinates?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use Download SDF. The file contains the 3D coordinates and can be opened in PyMOL, ChimeraX, Avogadro, Discovery Studio and most docking programs."}},
-{"@type":"Question","name":"Why does generation sometimes take a few seconds?","acceptedAnswer":{"@type":"Answer","text":"The force-field optimisation is iterative. Small molecules finish quickly; larger or highly flexible molecules need more steps. The page shows a status message while the job runs."}}
+{"@type":"Question","name":"How is this different from ticking 3D coordinates on a converter?","acceptedAnswer":{"@type":"Answer","text":"A converter writes a file. This page optimises one conformer and opens it so you can rotate it and change style before you download SDF. Use SMILES to SDF or SMILES to XYZ when you only need the file."}},
+{"@type":"Question","name":"Is the conformer an experimental structure?","acceptedAnswer":{"@type":"Answer","text":"No. It is a force-field geometry: MMFF94 when parameters are available, UFF otherwise. For a drug-like molecule it is usually a reasonable low-energy starting point. It is not a crystal structure, and it is not guaranteed to be the global minimum."}},
+{"@type":"Question","name":"Can I generate several conformers?","acceptedAnswer":{"@type":"Answer","text":"No. Each run returns one conformer. To sample a flexible molecule, use a conformer search such as RDKit ETKDG or OpenBabel's conformer search, and optimise each conformer on its own."}},
+{"@type":"Question","name":"Will it build a protein or a DNA model?","acceptedAnswer":{"@type":"Answer","text":"No. The generator is for small molecules. A protein or a long nucleic acid needs a molecular viewer or a structure-preparation pipeline, not one small-molecule force-field run in the browser."}},
+{"@type":"Question","name":"What do I download, and where does it open?","acceptedAnswer":{"@type":"Answer","text":"Use Download SDF. The file contains the 3D coordinates and opens in PyMOL, ChimeraX, Avogadro, Discovery Studio and most docking programs. This page does not write PDBQT. For AutoDock Vina, continue with the SMILES to PDBQT converter and the ligand preparation guide."}},
+{"@type":"Question","name":"Why does generation sometimes take a few seconds?","acceptedAnswer":{"@type":"Answer","text":"The force field steps iteratively. Small, rigid molecules finish quickly; a larger or more flexible molecule needs more steps. The status line stays on screen while the job runs."}}
 ]}
 </script>
 {% endblock %}

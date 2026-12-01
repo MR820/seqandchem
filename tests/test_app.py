@@ -34,6 +34,43 @@ def test_favicon_redirect():
     assert response.headers["Location"].endswith("/favicon.svg")
 
 
+def _location_parts(response):
+    from urllib.parse import urlparse
+    parsed = urlparse(response.headers["Location"])
+    return parsed.path, parsed.query
+
+
+def test_about_and_embed_trailing_slash_redirects():
+    cases = (
+        ("/about/", "/about", ""),
+        ("/embed/", "/embed", ""),
+        ("/about/?utm=seo", "/about", "utm=seo"),
+        ("/embed/?x=1", "/embed", "x=1"),
+    )
+    for src, path, query in cases:
+        response = client().get(src)
+        assert response.status_code == 301, src
+        assert _location_parts(response) == (path, query)
+
+    assert client().get("/about").status_code == 200
+    assert client().get("/embed").status_code == 200
+
+    widget = client().get("/embed/convert")
+    assert widget.status_code == 200
+    assert b"noindex" in widget.data
+    assert client().get("/embed/convert/").status_code == 404
+
+    home = client().get("/")
+    body = home.get_data(as_text=True)
+    assert 'href="/guides/molecular-weight-average-vs-monoisotopic"' in body
+    assert 'href="/guides/smiles-to-pdbqt-autodock-vina"' in body
+    for path in (
+        "/guides/molecular-weight-average-vs-monoisotopic",
+        "/guides/smiles-to-pdbqt-autodock-vina",
+    ):
+        assert client().get(path).status_code == 200
+
+
 def test_page_title_is_the_only_h1():
     response = client().get("/convert")
     assert response.status_code == 200

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="page-title">Molecular Weight Calculator</h1>
-<p class="lead">Calculate average molecular weight and elemental composition from a chemical
-   formula or a SMILES string. Includes worked examples, common molecular weights and the
-   difference between average and monoisotopic mass.</p>
+<p class="lead">Sum IUPAC atomic weights for a formula such as C6H12O6, or for a structure, and
+   read off the average molecular weight plus the mass percent of each element. This page does
+   not convert chemical file formats. Protein and DNA masses belong on the sequence
+   calculators.</p>
 
 <div class="card">
   <div class="row" style="margin-top:0">
@@ -13,7 +14,7 @@
 
   <div id="f-formula-block" style="margin-top:14px">
     <label for="f-formula">Chemical formula</label>
-    <input type="text" id="f-formula" value="C6H12O6" placeholder="e.g. C6H12O6, (NH4)2SO4, C9H8O4" />
+    <input type="text" id="f-formula" value="C6H12O6" placeholder="e.g. C8H10N4O2, (NH4)2SO4, Ca(OH)2" />
     <p class="hint">Supports brackets and multipliers: <code>(NH4)2SO4</code>, <code>Ca(OH)2</code></p>
   </div>
 
@@ -63,6 +64,8 @@
      Explicit hydrogens, salts and disconnected fragments are included in the total.</p>
 
   <h2>Common molecular weights</h2>
+  <p>These are average molecular weights for weighing a sample or preparing a solution. They are
+     not monoisotopic masses, and they are not the output of a file conversion.</p>
   <table>
     <thead>
       <tr><th>Compound</th><th>Formula</th><th>Average MW (g/mol)</th></tr>
@@ -96,56 +99,59 @@
      guide</a>.</p>
 
   <h2>Formula syntax</h2>
+  <p>Type a formula into the box above. These examples are compositions, not SMILES or file
+     conversions:</p>
   <ul>
-    <li><code>C6H12O6</code> — glucose</li>
-    <li><code>(NH4)2SO4</code> — ammonium sulfate; brackets are multiplied out</li>
+    <li><code>C8H10N4O2</code> — caffeine; the calculator reports 194.194 g/mol</li>
+    <li><code>(NH4)2SO4</code> — ammonium sulfate; the <code>2</code> multiplies everything inside
+        the brackets</li>
     <li><code>Ca(OH)2</code> — calcium hydroxide</li>
-    <li><code>CuSO4(H2O)5</code> — copper(II) sulfate pentahydrate; write hydrates with brackets</li>
-    <li>Element symbols are case sensitive: <code>Co</code> is cobalt, <code>CO</code> is carbon
-        monoxide</li>
+    <li><code>CuSO4(H2O)5</code> — copper(II) sulfate pentahydrate; write the water in
+        brackets</li>
+    <li>Element symbols are case sensitive: <code>Co</code> is cobalt, <code>CO</code> is one
+        carbon and one oxygen</li>
   </ul>
   <p>Charges and radicals are not part of the formula syntax. A charged species has the same
      molecular weight as its neutral form unless the number of atoms changes.</p>
 
   <h2>Frequently asked questions</h2>
-  <h3>How do you calculate molecular weight from a formula?</h3>
-  <p>Multiply the atomic weight of each element by the number of atoms of that element in the
-     formula, then add the results. For glucose, six carbon atoms contribute 72.066, twelve
-     hydrogens contribute 12.096 and six oxygens contribute 95.994, for a total of
-     180.156 g/mol.</p>
-  <h3>Can I calculate molecular weight from a SMILES string?</h3>
-  <p>Yes. Switch to “From structure”, paste the SMILES and run the calculation. The structure is
-     converted to a formula first, so salts, explicit hydrogens and disconnected fragments are
-     included in the total.</p>
-  <h3>Why does the formula change after conversion?</h3>
-  <p>OpenBabel outputs the formula in <strong>Hill notation</strong>: carbon first, hydrogen
-     second, then all other elements alphabetically. <code>H8N2O4S</code> and
-     <code>(NH4)2SO4</code> describe the same compound.</p>
-  <h3>Does it account for charge or isotopes?</h3>
-  <p>No — the calculation treats every atom as its neutral, naturally abundant isotope. Use a
-     dedicated monoisotopic mass calculator for isotope-labelled compounds or high-resolution mass
-     spectrometry.</p>
+  <h3>What does this page return that a format converter does not?</h3>
+  <p>The average molecular weight in g/mol, the Hill-notation formula, the atom count and the
+     mass percent of each element. It does not write MOL, SDF or InChI. For logP, TPSA and
+     hydrogen-bond counts, use the <a href="/properties">molecular property calculator</a>.</p>
+  <h3>Can I start from a structure instead of a formula?</h3>
+  <p>Yes. Choose “From structure” and paste SMILES, MOL, SDF, PDB or InChI. OpenBabel perceives
+     the formula first, so salts, explicit hydrogens and disconnected fragments are included,
+     and this page then sums the atomic weights.</p>
+  <h3>Why does the formula come back in a different order?</h3>
+  <p>The structure path prints <strong>Hill notation</strong>: carbon, then hydrogen, then the
+     other elements alphabetically. <code>H8N2O4S</code> and <code>(NH4)2SO4</code> are the same
+     composition. The formula was not converted into another file format.</p>
+  <h3>Should I compare this number with a mass spectrum?</h3>
+  <p>No. The result uses natural isotopic abundances, the mass you want when weighing a sample
+     or making a solution. A high-resolution m/z should be compared with the monoisotopic mass.
+     The <a href="/guides/molecular-weight-average-vs-monoisotopic">average vs monoisotopic mass
+     guide</a> shows the difference with worked numbers.</p>
   <h3>What is the difference between molecular weight and molar mass?</h3>
-  <p>For practical purposes they are the same number. Molecular weight is dimensionless and is
-     often reported in daltons (Da); molar mass is the mass of one mole and is reported in g/mol.
-     This calculator reports g/mol.</p>
-  <h3>Why is the molecular weight of a protein different?</h3>
-  <p>Proteins are polymers of amino acids, so their mass is the sum of residue masses plus water.
-     A formula string is not a practical way to enter a protein; use the
-     <a href="/protein-molecular-weight-calculator">protein molecular weight calculator</a>
-     with the amino-acid sequence instead.</p>
+  <p>For laboratory work they are the same number. Molecular weight is often quoted in daltons;
+     molar mass is the mass of one mole, in g/mol. This calculator reports g/mol.</p>
+  <h3>Why not paste a protein or a DNA sequence here?</h3>
+  <p>A formula box is the wrong input for a polymer. Residue masses, terminal groups and, for
+     DNA, single- versus double-stranded mass are handled by the
+     <a href="/protein-molecular-weight-calculator">protein molecular weight calculator</a> and
+     the <a href="/dna-molecular-weight-calculator">DNA molecular weight calculator</a>.</p>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How do you calculate molecular weight from a formula?","acceptedAnswer":{"@type":"Answer","text":"Multiply the atomic weight of each element by the number of atoms of that element in the formula, then add the results. For glucose, six carbon atoms contribute 72.066, twelve hydrogens contribute 12.096 and six oxygens contribute 95.994, for a total of 180.156 g/mol."}},
-{"@type":"Question","name":"Can I calculate molecular weight from a SMILES string?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to From structure, paste the SMILES and run the calculation. The structure is converted to a formula first, so salts, explicit hydrogens and disconnected fragments are included in the total."}},
-{"@type":"Question","name":"Why does the formula change after conversion?","acceptedAnswer":{"@type":"Answer","text":"OpenBabel outputs the formula in Hill notation: carbon first, hydrogen second, then all other elements alphabetically. H8N2O4S and (NH4)2SO4 describe the same compound."}},
-{"@type":"Question","name":"Does it account for charge or isotopes?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation treats every atom as its neutral, naturally abundant isotope. Use a dedicated monoisotopic mass calculator for isotope-labelled compounds or high-resolution mass spectrometry."}},
-{"@type":"Question","name":"What is the difference between molecular weight and molar mass?","acceptedAnswer":{"@type":"Answer","text":"For practical purposes they are the same number. Molecular weight is dimensionless and is often reported in daltons; molar mass is the mass of one mole and is reported in g/mol. This calculator reports g/mol."}},
-{"@type":"Question","name":"Why is the molecular weight of a protein different?","acceptedAnswer":{"@type":"Answer","text":"Proteins are polymers of amino acids, so their mass is the sum of residue masses plus water. A formula string is not a practical way to enter a protein; a sequence-based protein molecular weight calculator is the right tool for that case."}}
+{"@type":"Question","name":"What does this page return that a format converter does not?","acceptedAnswer":{"@type":"Answer","text":"The average molecular weight in g/mol, the Hill-notation formula, the atom count and the mass percent of each element. It does not write MOL, SDF or InChI. For logP, TPSA and hydrogen-bond counts, use the molecular property calculator."}},
+{"@type":"Question","name":"Can I start from a structure instead of a formula?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose From structure and paste SMILES, MOL, SDF, PDB or InChI. OpenBabel perceives the formula first, so salts, explicit hydrogens and disconnected fragments are included, and this page then sums the atomic weights."}},
+{"@type":"Question","name":"Why does the formula come back in a different order?","acceptedAnswer":{"@type":"Answer","text":"The structure path prints Hill notation: carbon, then hydrogen, then the other elements alphabetically. H8N2O4S and (NH4)2SO4 are the same composition. The formula was not converted into another file format."}},
+{"@type":"Question","name":"Should I compare this number with a mass spectrum?","acceptedAnswer":{"@type":"Answer","text":"No. The result uses natural isotopic abundances, the mass you want when weighing a sample or making a solution. A high-resolution m/z should be compared with the monoisotopic mass. The average vs monoisotopic mass guide shows the difference with worked numbers."}},
+{"@type":"Question","name":"What is the difference between molecular weight and molar mass?","acceptedAnswer":{"@type":"Answer","text":"For laboratory work they are the same number. Molecular weight is often quoted in daltons; molar mass is the mass of one mole, in g/mol. This calculator reports g/mol."}},
+{"@type":"Question","name":"Why not paste a protein or a DNA sequence here?","acceptedAnswer":{"@type":"Answer","text":"A formula box is the wrong input for a polymer. Residue masses, terminal groups and, for DNA, single- versus double-stranded mass are handled by the protein molecular weight calculator and the DNA molecular weight calculator."}}
 ]}
 </script>
 {% endblock %}
