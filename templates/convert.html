@@ -2,8 +2,9 @@
 
 {% block content %}
 <h1 class="page-title">Chemical File Format Converter</h1>
-<p class="lead">Convert between SMILES, InChI, InChIKey, MOL, SDF, PDB, XYZ, CML, MOL2 and
-   more than 190 other chemical formats. Paste your data or upload a file.</p>
+<p class="lead">Choose any readable format and any writable format — more than 190, including
+   pairs with no dedicated page. Paste a structure or upload a file, then turn on 3D coordinates,
+   canonical SMILES, explicit hydrogens or deduplication only when that output needs them.</p>
 
 <div class="card">
   <div class="grid">
@@ -18,7 +19,7 @@
   </div>
   <div style="margin-top:12px">
     <label for="conv-input">Molecule data (paste or upload a file)</label>
-    <textarea id="conv-input" placeholder="e.g. CC(=O)Oc1ccccc1C(=O)O"></textarea>
+    <textarea id="conv-input" placeholder="e.g. CN1C=NC2=C1C(=O)N(C(=O)N2C)C"></textarea>
     <div class="row">
       <input type="file" id="conv-file" data-target="#conv-input" style="font-size:13px"
              accept=".smi,.can,.sdf,.sd,.mol,.mdl,.mol2,.pdb,.xyz,.cml,.inchi,.txt,.csv" />
@@ -119,12 +120,14 @@
   </ul>
 
   <h2>Worked example</h2>
-  <p>Take aspirin, <code>CC(=O)Oc1ccccc1C(=O)O</code>. Converting to MOL gives a V2000 block you
-     can open in ChemDraw; converting to InChI gives
-     <code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code>; converting
-     to SDF with 3D coordinates gives a multi-purpose structure file for a viewer or a modelling
-     pipeline. The connectivity is the same in all three; what changes is the representation and
-     the amount of metadata.</p>
+  <p>Paste caffeine as <code>CN1C=NC2=C1C(=O)N(C(=O)N2C)C</code>, set the input to SMILES and the
+     output to InChI. The result is
+     <code>InChI=1S/C8H10N4O2/c1-10-4-9-6-5(10)7(13)12(3)8(14)11(6)2/h4H,1-3H3</code>.
+     Switch the output menu to XYZ when you need Cartesian coordinates, or to SVG when you need a
+     figure: the structure stays the same and you do not open another page. A one-click converter
+     such as <a href="/smiles-to-inchi">SMILES to InChI</a> is fixed to that pair and explains only
+     that pair. Use it for the write-up, and use this page when the pair is unusual or you are
+     still choosing the output.</p>
 
   <h2>Limitations</h2>
   <ul>
@@ -139,36 +142,45 @@
   </ul>
 
   <h2>Frequently asked questions</h2>
-  <h3>How many formats are supported?</h3>
-  <p>More than 190, limited by the OpenBabel build on the server. The dropdown lists the formats
-     that can be read or written.</p>
-  <h3>Does conversion preserve stereochemistry?</h3>
-  <p>Yes, when the source format and the target format both represent it. A source without stereo
-     information cannot produce a stereo-defined output.</p>
-  <h3>Why is my SDF larger than my SMILES?</h3>
-  <p>SDF stores an explicit atom table, bond table and coordinates; SMILES is a compact graph
-     notation. The extra bytes are the structure data and metadata.</p>
-  <h3>Can I convert a whole library?</h3>
-  <p>Use the <a href="/batch">batch converter</a> for up to 5,000 records, or the
-     <a href="/api">API</a> for programmatic access.</p>
-  <h3>Can I convert to an image?</h3>
-  <p>Yes — choose PNG or SVG. For a larger raster or a different layout, use the
-     <a href="/smiles-to-png">PNG</a> or <a href="/depict">SVG</a> tool.</p>
-  <h3>Why does the conversion fail for some inputs?</h3>
-  <p>The input may be malformed, unsupported or missing a required block (for example, a MOL file
-     without an atom table). Check the error message and the source file.</p>
+  <h3>When should I use this page instead of a one-click converter?</h3>
+  <p>A one-click page fixes both formats and explains that single pair. Use this page when the
+     pair has no dedicated page, when you want to try more than one output, or when you need
+     “Add hydrogens” or “Deduplicate”, which the one-click pages do not offer.</p>
+  <h3>What if my format is not in the one-click list?</h3>
+  <p>If this server's OpenBabel build can read it and write the target, both appear in the
+     dropdowns. The one-click list is only the common pairs. An unlisted pair is still converted
+     here.</p>
+  <h3>Do the checkboxes apply to every output?</h3>
+  <p>No. 3D coordinates matter for coordinate formats such as MOL, SDF, PDB, XYZ and MOL2.
+     Canonicalize asks for the canonical SMILES from OpenBabel when the output is SMILES; InChI
+     is already a standard identifier and does not need that flag. Add hydrogens and remove
+     hydrogens change explicit hydrogen atoms. Deduplicate drops repeated structures in a
+     multi-record paste.</p>
+  <h3>Will a round trip return the same text?</h3>
+  <p>Connectivity and defined stereochemistry survive when both formats can store them. The exact
+     SMILES string can still change, because canonical SMILES is toolkit-specific. Coordinates
+     disappear in SMILES or InChI and are generated again if you later choose a 3D format.</p>
+  <h3>Can I convert more than one molecule here?</h3>
+  <p>A short SDF or a few SMILES lines pasted together will convert. For a library of up to
+     5,000 records, use the <a href="/batch">batch converter</a>. For a script, use the
+     <a href="/api">API</a>.</p>
+  <h3>Why does conversion fail for some inputs?</h3>
+  <p>The text may not match the input format you selected, or a required block may be missing
+     (for example a MOL file without an atom table). A protein PDB converted to a small-molecule
+     line notation can also come back disconnected; convert the ligand fragment instead. The
+     status line quotes OpenBabel's message.</p>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How many chemical formats does the converter support?","acceptedAnswer":{"@type":"Answer","text":"More than 190, limited by the OpenBabel build on the server. The dropdown lists the formats that can be read or written."}},
-{"@type":"Question","name":"Does chemical format conversion preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the source format and the target format both represent it. A source without stereo information cannot produce a stereo-defined output."}},
-{"@type":"Question","name":"Why is my SDF larger than my SMILES?","acceptedAnswer":{"@type":"Answer","text":"SDF stores an explicit atom table, bond table and coordinates; SMILES is a compact graph notation. The extra bytes are the structure data and metadata."}},
-{"@type":"Question","name":"Can I convert a whole compound library?","acceptedAnswer":{"@type":"Answer","text":"Use the batch converter for up to 5,000 records, or the API for programmatic access."}},
-{"@type":"Question","name":"Can I convert a molecule to an image?","acceptedAnswer":{"@type":"Answer","text":"Yes, choose PNG or SVG. For a larger raster or a different layout, use the PNG or SVG tool."}},
-{"@type":"Question","name":"Why does the conversion fail for some inputs?","acceptedAnswer":{"@type":"Answer","text":"The input may be malformed, unsupported or missing a required block, for example a MOL file without an atom table. Check the error message and the source file."}}
+{"@type":"Question","name":"When should I use this page instead of a one-click converter?","acceptedAnswer":{"@type":"Answer","text":"A one-click page fixes both formats and explains that single pair. Use this page when the pair has no dedicated page, when you want to try more than one output, or when you need Add hydrogens or Deduplicate, which the one-click pages do not offer."}},
+{"@type":"Question","name":"What if my format is not in the one-click list?","acceptedAnswer":{"@type":"Answer","text":"If this server's OpenBabel build can read it and write the target, both appear in the dropdowns. The one-click list is only the common pairs. An unlisted pair is still converted here."}},
+{"@type":"Question","name":"Do the checkboxes apply to every output?","acceptedAnswer":{"@type":"Answer","text":"No. 3D coordinates matter for coordinate formats such as MOL, SDF, PDB, XYZ and MOL2. Canonicalize asks for the canonical SMILES from OpenBabel when the output is SMILES; InChI is already a standard identifier and does not need that flag. Add hydrogens and remove hydrogens change explicit hydrogen atoms. Deduplicate drops repeated structures in a multi-record paste."}},
+{"@type":"Question","name":"Will a round trip return the same text?","acceptedAnswer":{"@type":"Answer","text":"Connectivity and defined stereochemistry survive when both formats can store them. The exact SMILES string can still change, because canonical SMILES is toolkit-specific. Coordinates disappear in SMILES or InChI and are generated again if you later choose a 3D format."}},
+{"@type":"Question","name":"Can I convert more than one molecule here?","acceptedAnswer":{"@type":"Answer","text":"A short SDF or a few SMILES lines pasted together will convert. For a library of up to 5,000 records, use the batch converter. For a script, use the API."}},
+{"@type":"Question","name":"Why does conversion fail for some inputs?","acceptedAnswer":{"@type":"Answer","text":"The text may not match the input format you selected, or a required block may be missing, for example a MOL file without an atom table. A protein PDB converted to a small-molecule line notation can also come back disconnected; convert the ligand fragment instead. The status line quotes OpenBabel's message."}}
 ]}
 </script>
 {% endblock %}

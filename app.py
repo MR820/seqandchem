@@ -924,6 +924,13 @@ def _legacy_iupac_redirect():
     return redirect(target, code=301)
 
 
+def _slashless_redirect(target):
+    """301 one exact trailing-slash URL to its slashless canonical path."""
+    if request.query_string:
+        target += "?" + request.query_string.decode()
+    return redirect(target, code=301)
+
+
 @app.get("/iupac")
 @app.get("/iupac/")
 def page_iupac_legacy():
@@ -974,6 +981,11 @@ def page_about():
     return _render("about")
 
 
+@app.get("/about/")
+def page_about_trailing():
+    return _slashless_redirect("/about")
+
+
 @app.get("/guides/")
 def page_guides_index():
     return render_template("guides_index.html",
@@ -998,6 +1010,11 @@ EMBED_LABELS = {
 @app.get("/embed")
 def page_embed():
     return _render("embed")
+
+
+@app.get("/embed/")
+def page_embed_trailing():
+    return _slashless_redirect("/embed")
 
 
 @app.get("/embed/convert")
