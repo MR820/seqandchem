@@ -102,8 +102,9 @@
   <h2>Worked example</h2>
   <p>Paste ibuprofen, <code>CC(C)CC1=CC=C(C=C1)C(C)C(=O)O</code>, and choose Generate 3D. The
      viewer shows one conformer of the arylpropionic acid: MMFF94 when OpenBabel has parameters
-     for it, otherwise UFF. That SMILES does not mark the chiral centre, so the conformer does
-     not invent an enantiomer. Download SDF to open those coordinates in PyMOL, Avogadro or a
+     for it, otherwise UFF. That SMILES does not mark the chiral centre, so do not treat the 3D
+     geometry as a specified enantiomer; the generator still has to place that centre in some
+     configuration. Download SDF to open those coordinates in PyMOL, Avogadro or a
      docking program. <a href="/smiles-to-sdf">SMILES to SDF</a> can write a 3D file as well, but
      it does not give you this viewer or the stick, sphere and line styles.</p>
 
