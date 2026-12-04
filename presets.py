@@ -8,8 +8,11 @@ PRESETS = {
         "description": "Convert a SMILES string into an MDL MOL file online. Get 2D coordinates "
                        "or a 3D conformer, ready for ChemDraw, Marvin, Avogadro and other "
                        "structure editors.",
-        "lead": "Turn a one-line SMILES into a 2D or 3D MOL file you can open in ChemDraw, "
-                "Marvin, Avogadro or any V2000-compatible structure editor.",
+        "lead": "Turn a one-line SMILES into an MDL MOL file with a 2D layout, ready to open in "
+                "ChemDraw, Marvin, Avogadro or any V2000-compatible structure editor. Tick “3D "
+                "coordinates” only when you need a force-field conformer for a viewer or a "
+                "calculation — not for a drawing. For a multi-molecule library, use SMILES to SDF; "
+                "for docking files with atom types, use SMILES to MOL2.",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
         "prose": """
 <h2>What this SMILES to MOL converter does</h2>
@@ -42,8 +45,10 @@ PRESETS = {
     <li><strong>Bond block</strong> — atom indices and bond order (single, double, triple,
         aromatic/Kekulé).</li>
   </ul>
-  <p>Hydrogens are implicit by default. If you need explicit hydrogens, use the converter options
-     or add them in your downstream tool.</p>
+  <p>Hydrogens are implicit by default. This page has a “Remove hydrogens” option; it does not
+     offer “Add hydrogens”. If you need explicit hydrogens in the MOL file, add them in your
+     structure editor, or use the <a href="/convert">chemical format converter</a>, which includes
+     that flag.</p>
 
   <h2>2D vs 3D MOL files</h2>
   <p>By default the converter writes a 2D layout, which is what you want for a drawing or a
@@ -65,11 +70,11 @@ PRESETS = {
   </ul>
 
   <h2>Worked example</h2>
-  <p>Take aspirin, <code>CC(=O)Oc1ccccc1C(=O)O</code>. Paste it into the converter and the output
-     begins with a MOL header, followed by a counts line and the atom/bond tables for the
-     nine-carbon, eight-hydrogen, four-oxygen structure. The exact coordinates depend on the 2D
-     layout algorithm, but the connectivity is preserved. To go back the other way, use
-     <a href="/mol-to-smiles">MOL to SMILES</a>.</p>
+  <p>You have aspirin as <code>CC(=O)Oc1ccccc1C(=O)O</code> from a paper or a script. Convert it
+     here and open the MOL file in ChemDraw or Marvin: you should see the acetyl group, the
+     aromatic ring and the carboxylic acid, with a 2D layout already in the atom block. The exact
+     coordinates depend on the layout algorithm; the connectivity is preserved. To go back the
+     other way, use <a href="/mol-to-smiles">MOL to SMILES</a>.</p>
 
   <h2>Common uses</h2>
   <ul>
@@ -1095,8 +1100,11 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "SMILES to MOL2 Converter — For Docking and Modelling",
         "description": "Convert SMILES to Tripos MOL2 files with 3D coordinates, ready for docking "
                        "and molecular modelling tools.",
-        "lead": "MOL2 is the Tripos format used by docking preparation and molecular mechanics tools. "
-                "This conversion also generates a 3D conformer.",
+        "lead": "Convert a ligand SMILES into a Tripos MOL2 file with SYBYL atom types, partial "
+                "charges and a 3D conformer. That is the format many docking-preparation and "
+                "molecular-mechanics tools expect. It is not a ChemDraw exchange file — use SMILES "
+                "to MOL for a 2D editor — and it is not an AutoDock Vina ligand; use SMILES to "
+                "PDBQT for that.",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
         "prose": """
 <h2>What MOL2 adds over MOL</h2>
@@ -1105,12 +1113,17 @@ print(Chem.MolToSmiles(mol))</code></pre>
    also supports multiple named substructures per record, so a protein–ligand complex can live in
    one file.</p>
 <h2>3D geometry is required</h2>
-<p>MOL2 is used almost exclusively for three-dimensional work. This converter generates a
-   conformer, so the output has real coordinates rather than a flat 2D layout.</p>
+<p>MOL2 is used almost exclusively for three-dimensional work. On this page, “3D coordinates”
+   is on by default, so the conversion writes a conformer rather than a flat 2D layout. Leave
+   that option on unless you already know you want a planar file.</p>
 <h2>Check before docking</h2>
 <ul>
-  <li>Hydrogens should be explicit — enable the option if they are missing.</li>
-  <li>Charges from atom typing are preliminary; most docking tools re-assign them.</li>
+  <li>Hydrogens — with “3D coordinates” left on, the MOL2 typically includes explicit hydrogens,
+      which docking and force-field work usually need. There is no “Add hydrogens” checkbox on
+      this page; use “Remove hydrogens” only if you want them stripped.</li>
+  <li>Charges from the conversion are preliminary; most docking tools re-assign them. On a typical
+      run the MOL2 header is labelled GASTEIGER. SMILES does not contain original partial charges,
+      so they cannot be preserved from the input.</li>
 </ul>
 """,
     },

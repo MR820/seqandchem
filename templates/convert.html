@@ -4,7 +4,10 @@
 <h1 class="page-title">Chemical File Format Converter</h1>
 <p class="lead">Choose any readable format and any writable format — more than 190, including
    pairs with no dedicated page. Paste a structure or upload a file, then turn on 3D coordinates,
-   canonical SMILES, explicit hydrogens or deduplication only when that output needs them.</p>
+   canonical SMILES, explicit hydrogens or deduplication only when that output needs them. This
+   is the format switchboard: use a one-click converter when you want a write-up of a single
+   pair, the 3D generator when you need to inspect a conformer, and the molecular weight
+   calculator when you need a mass, not a file.</p>
 
 <div class="card">
   <div class="grid">
@@ -103,7 +106,9 @@
     <li><strong>For a database or a script</strong> — SMILES or InChI. InChI is canonical by
         standard; SMILES is compact and widely accepted.</li>
     <li><strong>For a structure editor</strong> — MOL or SDF with 2D coordinates.</li>
-    <li><strong>For docking</strong> — SDF or PDBQT, depending on the docking program.</li>
+    <li><strong>For docking</strong> — SDF, MOL2 or PDBQT, depending on the docking program. Use
+        MOL2 for many modelling packages; use the <a href="/smiles-to-pdbqt">SMILES to PDBQT</a>
+        page for AutoDock Vina.</li>
     <li><strong>For a viewer</strong> — PDB, SDF or MOL2 with 3D coordinates.</li>
     <li><strong>For a paper or slide</strong> — SVG (scalable) or PNG (raster).</li>
   </ul>

@@ -51,11 +51,11 @@
   </ul>
 
   <h2>Worked example</h2>
-  <p>Aspirin drawn in ChemDraw or downloaded as a MOL file has the connectivity of
-     <code>CC(=O)Oc1ccccc1C(=O)O</code>. Paste the MOL file into the converter and you get a SMILES
-     with the same acetyl, aromatic ring and carboxylic acid groups. The exact string may differ
-     from the one in a database because SMILES is not unique; the molecule is the same. To go back
-     the other way, use <a href="/smiles-to-mol">SMILES to MOL</a>.</p>
+  <p>You drew aspirin in ChemDraw and exported a MOL file. Paste that file here to get a SMILES
+     such as <code>CC(=O)Oc1ccccc1C(=O)O</code>, then use that string to search a database or a
+     similarity tool. The exact SMILES text may differ from a catalogue entry because SMILES is
+     not unique; the molecule is the same. To go back the other way, use
+     <a href="/smiles-to-mol">SMILES to MOL</a>.</p>
 
   <h2>MOL, SDF and other formats</h2>
   <p>SDF is essentially a MOL file followed by data fields and a <code>$$$$</code> separator, so
@@ -65,10 +65,6 @@
      and more.</p>
 
   <h2>Frequently asked questions</h2>
-  <h3>MOL vs SDF — what is the difference?</h3>
-  <p>SDF is essentially a MOL file followed by data fields and a <code>$$$$</code> separator, so
-     one SDF file can hold many molecules while a MOL file holds exactly one. If your file has
-     multiple records, use <a href="/sdf-to-smiles">SDF to SMILES</a> instead.</p>
   <h3>Why is my SMILES different from the original?</h3>
   <p>SMILES is not a unique string: the same molecule can be written in many valid ways. The
      converter may produce a different valid SMILES from the one you started with. Compare
@@ -93,7 +89,6 @@
 {% block scripts %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"MOL vs SDF — what is the difference?","acceptedAnswer":{"@type":"Answer","text":"SDF is essentially a MOL file followed by data fields and a record separator, so one SDF file can hold many molecules while a MOL file holds exactly one. If your file has multiple records, use the SDF to SMILES converter instead."}},
 {"@type":"Question","name":"Why is my SMILES different from the original?","acceptedAnswer":{"@type":"Answer","text":"SMILES is not a unique string: the same molecule can be written in many valid ways. The converter may produce a different valid SMILES from the one you started with. Compare connectivity and stereochemistry, not string equality."}},
 {"@type":"Question","name":"Does the MOL to SMILES converter preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the MOL file has wedge or hash bonds or atom stereo flags. A flat 2D MOL file without stereo information cannot define stereochemistry, so the output will be unspecified."}},
 {"@type":"Question","name":"Can I convert multiple MOL files at once?","acceptedAnswer":{"@type":"Answer","text":"This page converts one MOL record. For a multi-record SDF file, use the SDF to SMILES converter; for a library, use the batch converter or the API."}},

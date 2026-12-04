@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="page-title">Molecular Weight Calculator</h1>
-<p class="lead">Sum IUPAC atomic weights for a formula such as C6H12O6, or for a structure, and
-   read off the average molecular weight plus the mass percent of each element. This page does
-   not convert chemical file formats. Protein and DNA masses belong on the sequence
+<p class="lead">Sum IUPAC average atomic weights for a formula such as C6H12O6, or for a structure,
+   and read off the average molecular weight in g/mol. When you enter a formula, you also get
+   the mass percent of each element — the numbers you need to weigh a sample or prepare a
+   solution. This page does not convert chemical file formats, and it does not report
+   monoisotopic mass for spectrum matching. Protein and DNA masses belong on the sequence
    calculators.</p>
 
 <div class="card">
@@ -44,10 +46,11 @@
 
 <div class="prose">
   <h2>What this molecular weight calculator does</h2>
-  <p>Enter a formula such as <code>C6H12O6</code> or a structure in SMILES, MOL, SDF, PDB or
-     InChI format. The calculator returns the <strong>average molecular weight</strong> in g/mol,
-     the <strong>Hill-notation formula</strong>, the total atom count and the
-     <strong>elemental composition</strong> as a mass percentage for each element.</p>
+  <p>Enter a formula such as <code>C6H12O6</code>. The calculator returns the average molecular
+     weight in g/mol, the formula, the total atom count, and the elemental composition as a mass
+     percentage for each element. Choose “From structure” to paste SMILES, MOL, SDF, PDB or
+     InChI; OpenBabel perceives the formula first, and this page then reports the formula and
+     average molecular weight for each record.</p>
   <p>For logP, TPSA, hydrogen-bond donors and acceptors, and rotatable bonds, use the
      <a href="/properties">molecular property calculator</a>. For 3D coordinates, use
      <a href="/3d">SMILES to 3D</a>. To convert between chemical file formats, use the
@@ -62,6 +65,9 @@
         = 180.156 g/mol</code></pre>
   <p>When you enter a structure, the formula is first perceived by OpenBabel and then summed.
      Explicit hydrogens, salts and disconnected fragments are included in the total.</p>
+  <p>Typical workflow: to prepare 10 mL of a 1 mM glucose solution, use the average molecular
+     weight 180.156 g/mol. Amount required = 0.010 L × 0.001 mol/L × 180.156 g/mol = 1.802 mg.
+     Compare a high-resolution m/z with monoisotopic mass, not with this number.</p>
 
   <h2>Common molecular weights</h2>
   <p>These are average molecular weights for weighing a sample or preparing a solution. They are

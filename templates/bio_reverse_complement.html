@@ -66,6 +66,11 @@
      reverse primer is designed from the reverse complement of the target's 3′ end:
      <code>5′-ACGCAT-3′</code>. Getting the orientation wrong is a common reason a PCR reaction
      produces no product.</p>
+  <p>Typical primer workflow: keep the forward primer as a 5′→3′ sequence from the start of the
+     target. For the reverse primer, paste the 3′ end of the target here and use the reverse
+     complement, also written 5′→3′, as the oligo to order. Then check melting temperature on the
+     <a href="/primer-tm-calculator">primer Tm calculator</a>; this page only returns the
+     sequence.</p>
 
   <h2>Common uses</h2>
   <ul>
@@ -100,9 +105,9 @@ print(reverse_complement)          # GCCAT</code></pre>
 
   <h2>Frequently asked questions</h2>
   <h3>Is reverse complement the same as reverse?</h3>
-  <p>No. Reverse only changes the order of the bases. Reverse complement changes the order and
-     replaces each base with its partner (A↔T, G↔C), which is what the opposite DNA strand
-     contains.</p>
+  <p>No. Reverse only changes the order of the bases. Reverse complement also replaces each base
+     with its partner, which is what the opposite DNA strand contains. The table above shows
+     complement, reverse and reverse complement side by side.</p>
   <h3>How do I reverse complement a primer?</h3>
   <p>Paste the primer sequence in the 5′→3′ direction and run the tool. The output is the reverse
      complement, also written 5′→3′. For a primer order, enter the sequence exactly as you want it
@@ -122,9 +127,9 @@ print(reverse_complement)          # GCCAT</code></pre>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is reverse complement the same as reverse?","acceptedAnswer":{"@type":"Answer","text":"No. Reverse only changes the order of the bases. Reverse complement changes the order and replaces each base with its partner (A to T, G to C), which is what the opposite DNA strand contains."}},
+{"@type":"Question","name":"Is reverse complement the same as reverse?","acceptedAnswer":{"@type":"Answer","text":"No. Reverse only changes the order of the bases. Reverse complement also replaces each base with its partner, which is what the opposite DNA strand contains. The table above shows complement, reverse and reverse complement side by side."}},
 {"@type":"Question","name":"How do I reverse complement a primer?","acceptedAnswer":{"@type":"Answer","text":"Paste the primer sequence in the 5-prime to 3-prime direction and run the tool. The output is the reverse complement, also written 5-prime to 3-prime. For a primer order, enter the sequence exactly as you want it synthesized."}},
-{"@type":"Question","name":"Does it work with RNA?","acceptedAnswer":{"@type":"Answer","text":"The tool is designed for DNA and complements A with T. If you are working with RNA, take the DNA result and replace T with U."}},
+{"@type":"Question","name":"Does it work with RNA?","acceptedAnswer":{"@type":"Answer","text":"The tool accepts U in the input and complements it to A. The output strand uses T for DNA; if you need an RNA string, replace T with U in the result and check that your downstream tool expects RNA."}},
 {"@type":"Question","name":"What happens to lowercase or masked bases?","acceptedAnswer":{"@type":"Answer","text":"Lowercase bases are complemented to lowercase and reversed with the rest of the sequence, so masked regions stay masked in the output."}},
 {"@type":"Question","name":"Can I process multiple sequences at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a multi-record FASTA file; each record is processed independently and the headers are preserved. For a large file, use the API with the revcomp operation."}}
 ]}

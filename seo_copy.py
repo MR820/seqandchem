@@ -116,12 +116,23 @@ PRESET_EXTRAS = {
    open the result in your modelling package, inspect the protonation and atom typing, and only
    then prepare the ligand for docking. Treat the converter's charges as a starting point: most
    docking programs re-assign charges and atom types before scoring.</p>
+<h2>Worked example</h2>
+<p>Suppose you are preparing alanine as a ligand and care about the physiological protonation
+   state. The neutral SMILES <code>C[C@@H](N)C(=O)O</code> and the zwitterion
+   <code>C[C@@H]([NH3+])C(=O)[O-]</code> are different inputs: they produce different SYBYL types
+   (for example N.3 versus N.4, and a carboxylic acid versus a carboxylate). Both forms have a net
+   formal charge of zero, so the distinction is the protonation and the atom typing, not a change
+   in total charge. Paste the form that matches your assay pH, leave “3D coordinates” on, and
+   convert. Open the MOL2 in your modelling package, check the protonation and the atom types,
+   then continue to the docking program. If the engine is AutoDock Vina, use the
+   <a href="/smiles-to-pdbqt">SMILES to PDBQT</a> converter instead of sending MOL2 to Vina.</p>
 <h2>What to verify</h2>
 <ul>
   <li><strong>Protonation state</strong> — SMILES normally represents the neutral form; adjust
       the input if your target requires a specific ionisation state.</li>
   <li><strong>Hydrogens</strong> — docking and force-field workflows usually need explicit
-      hydrogens; enable the option when converting.</li>
+      hydrogens; leave “3D coordinates” on so they are written into the MOL2, and do not tick
+      “Remove hydrogens”.</li>
   <li><strong>Geometry</strong> — the generated conformer is a reasonable starting point, but a
       dedicated conformer search may be needed for flexible ligands.</li>
   <li><strong>Formal charge</strong> — check that the total charge matches the expected ligand
@@ -135,8 +146,15 @@ PRESET_EXTRAS = {
 <p>MOL2 supports named substructures for complexes. A single small molecule normally becomes one
    substructure; if you need a protein–ligand complex, build it in your modelling package.</p>
 <h3>What is the smallest input I can use?</h3>
-<p>Any valid SMILES, including a single atom or a small fragment. The converter will add
-   hydrogens and generate coordinates as needed.</p>
+<p>Any valid SMILES, including a single atom or a small fragment. The converter typically adds
+   hydrogens and generates coordinates as needed.</p>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I preserve the original charges?","acceptedAnswer":{"@type":"Answer","text":"No. SMILES does not contain partial charges, so they cannot survive a SMILES to MOL2 round trip. Start from a MOL2 or SDF file that already has them if charges must be exact."}},
+{"@type":"Question","name":"Why does my MOL2 file have multiple substructures?","acceptedAnswer":{"@type":"Answer","text":"MOL2 supports named substructures for complexes. A single small molecule normally becomes one substructure; if you need a protein-ligand complex, build it in your modelling package."}},
+{"@type":"Question","name":"What is the smallest input I can use?","acceptedAnswer":{"@type":"Answer","text":"Any valid SMILES, including a single atom or a small fragment. The converter typically adds hydrogens and generates coordinates as needed."}}
+]}
+</script>
 """,
     "smiles-to-inchikey": """
 <h2>How to use the key</h2>

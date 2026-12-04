@@ -52,6 +52,13 @@
     <li>Sharing a molecule in a chat or issue tracker without sending a structure file.</li>
   </ul>
 
+  <h2>Worked example</h2>
+  <p>Paste paracetamol as <code>CC(=O)Nc1ccc(O)cc1</code> and convert. You get a 300 × 300 PNG of
+     the 2D structure, suitable for a slide comparing analogues or for a catalogue thumbnail. The
+     canvas size is fixed and the background is white. If the same figure will be printed or
+     scaled, generate SVG from the <a href="/depict">2D structure generator</a> instead of
+     enlarging this PNG.</p>
+
   <h2>Limitations</h2>
   <ul>
     <li><strong>Fixed size</strong> — the output is 300 × 300 pixels. For a larger raster, render
@@ -64,9 +71,6 @@
   </ul>
 
   <h2>Frequently asked questions</h2>
-  <h3>Why is the image small?</h3>
-  <p>The default canvas is 300 × 300 pixels. For a larger figure, use the SVG output and scale it,
-     or render at higher resolution with a local OpenBabel install.</p>
   <h3>Can I get a transparent background?</h3>
   <p>The PNG output has a white background. SVG output keeps a transparent background.</p>
   <h3>Can I change the image size?</h3>
@@ -76,24 +80,15 @@
   <h3>Does it show stereochemistry?</h3>
   <p>Yes, when the SMILES defines it with <code>@</code> or <code>@@</code>. The depiction uses
      wedge and hash bonds for defined chiral centres.</p>
-  <h3>Does it show hydrogens?</h3>
-  <p>Hydrogens are implicit and are not drawn by default. They may appear when needed to show
-     stereochemistry or a charged group.</p>
-  <h3>PNG or SVG — which should I use?</h3>
-  <p>Use PNG for slides, chat and quick documents. Use SVG for papers, posters and anything that
-     will be printed or scaled. The <a href="/depict">2D structure generator</a> produces SVG.</p>
 </div>
 {% endblock %}
 
 {% block scripts %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why is the SMILES to PNG image small?","acceptedAnswer":{"@type":"Answer","text":"The default canvas is 300 by 300 pixels. For a larger figure, use the SVG output and scale it, or render at higher resolution with a local OpenBabel install."}},
 {"@type":"Question","name":"Can I get a transparent background?","acceptedAnswer":{"@type":"Answer","text":"The PNG output has a white background. SVG output keeps a transparent background."}},
 {"@type":"Question","name":"Can I change the image size?","acceptedAnswer":{"@type":"Answer","text":"This page uses a fixed 300 by 300 canvas. For a different size, use the SVG depiction tool and set the dimensions in your document, or run OpenBabel locally with your preferred options."}},
-{"@type":"Question","name":"Does the image show stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the SMILES defines it with at-signs. The depiction uses wedge and hash bonds for defined chiral centres."}},
-{"@type":"Question","name":"Does the image show hydrogens?","acceptedAnswer":{"@type":"Answer","text":"Hydrogens are implicit and are not drawn by default. They may appear when needed to show stereochemistry or a charged group."}},
-{"@type":"Question","name":"PNG or SVG — which should I use?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for slides, chat and quick documents. Use SVG for papers, posters and anything that will be printed or scaled. The 2D structure generator produces SVG."}}
+{"@type":"Question","name":"Does the image show stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the SMILES defines it with at-signs. The depiction uses wedge and hash bonds for defined chiral centres."}}
 ]}
 </script>
 {% endblock %}

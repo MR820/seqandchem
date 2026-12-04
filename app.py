@@ -541,8 +541,11 @@ PAGE_META.update({
                        "charges and defined stereochemistry; works with ChemDraw, Marvin, "
                        "Avogadro and V2000/V3000 files.",
         "h1": "MOL to SMILES Converter",
-        "lead": "Convert a single-molecule MDL MOL file into a SMILES string, ready for "
-                "database search or modelling.",
+        "lead": "Turn one MDL MOL record — the single-structure file ChemDraw, Marvin and "
+                "Avogadro export — into a SMILES string you can search, paste into a script, or "
+                "store in a spreadsheet. SMILES keeps connectivity, formal charges and defined "
+                "stereochemistry; it does not keep the 2D or 3D coordinates from the MOL file. If "
+                "the file has more than one record, use SDF to SMILES instead.",
         "from_fmt": "mol", "to_fmt": "smi",
         "placeholder": "Paste the contents of a .mol file or upload it",
     },
@@ -564,8 +567,10 @@ PAGE_META.update({
                        "molecule depiction tool with a white background; use SVG for scalable "
                        "figures.",
         "h1": "SMILES to PNG",
-        "lead": "Render a SMILES string as a 300 × 300 PNG structure image you can paste into a "
-                "slide or a report.",
+        "lead": "Render a SMILES string as a 300 × 300 PNG structure image with a white "
+                "background, ready to paste into a slide, a chat message or a compound thumbnail. "
+                "This is a picture, not a structure file, and it is not a scalable vector: for a "
+                "paper or a poster, use the SVG depiction tool; for coordinates, use SMILES to MOL.",
         "from_fmt": "smi", "to_fmt": "png",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
     },
@@ -778,8 +783,11 @@ BIO_PAGES = {
         "description": "Calculate the reverse complement of a DNA sequence online. Supports IUPAC "
                        "ambiguity codes, lowercase bases and multi-record FASTA input.",
         "h1": "Reverse Complement Calculator",
-        "lead": "Paste a DNA sequence or FASTA file to get its reverse complement in the 5′→3′ "
-                "direction, with IUPAC ambiguity codes handled correctly.",
+        "lead": "Paste a DNA sequence or FASTA file to get its reverse complement, written "
+                "5′→3′, with IUPAC ambiguity codes handled correctly. Use this when you are "
+                "designing a reverse primer, checking an oligo, or reading the opposite strand — "
+                "not when you only want the sequence reversed, and not as a substitute for a Tm "
+                "calculator.",
         "input_label": "DNA sequence or FASTA", "action": "Reverse complement", "show_frame": False,
         "placeholder": "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
     },
@@ -847,10 +855,10 @@ PAGE_META.update({
     },
     "formula": {
         "page": "formula", "template": "formula.html",
-        "title": "Molecular Weight Calculator — Formula, SMILES & Exact Mass",
-        "description": "Calculate molecular weight and elemental composition from a chemical "
-                       "formula or SMILES string. Includes average vs monoisotopic mass, worked "
-                       "examples and common molecular weights.",
+        "title": "Molecular Weight Calculator — Average MW from Formula or SMILES",
+        "description": "Calculate average molecular weight and elemental composition from a chemical "
+                       "formula, or from a structure in SMILES, MOL, SDF, PDB or InChI. For weighing "
+                       "a sample or preparing a solution, not for monoisotopic mass or file conversion.",
     },
     "iupac": {
         "page": "iupac", "template": "iupac.html",
