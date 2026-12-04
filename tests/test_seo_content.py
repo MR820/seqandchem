@@ -250,6 +250,10 @@ def test_copy_batch_three_pages():
     assert PRESETS["pdb-to-smiles"]["description"] == pdb_description
     assert PRESETS["pdb-to-smiles"]["h1"] == "PDB to SMILES Converter"
     assert "UHFFFFFFF" not in PRESETS["inchi-to-inchikey"]["prose"]
+    assert "UHFFFAFFSA" not in PRESETS["inchi-to-inchikey"]["prose"]
+    assert "UHFFFAFF" not in PRESETS["inchi-to-inchikey"]["prose"]
+    assert "UHFFFAOYSA" in PRESETS["inchi-to-inchikey"]["prose"]
+    assert "UHFFFAOY" in PRESETS["inchi-to-inchikey"]["prose"]
     assert len(PRESETS["pdb-to-smiles"]["prose"]) >= 3500
     assert len(PRESETS["inchi-to-inchikey"]["prose"]) >= 3000
 
@@ -360,7 +364,10 @@ def test_copy_batch_three_pages():
 
     inchikey = client.get("/inchi-to-inchikey").data.decode()
     assert "UHFFFFFFF" not in inchikey
-    assert "UHFFFAFFSA" in inchikey and "UHFFFAFF" in inchikey
+    assert "UHFFFAFFSA" not in inchikey
+    assert "UHFFFAFF" not in inchikey
+    assert "UHFFFAOYSA" in inchikey
+    assert "UHFFFAOY" in inchikey
     assert "BSYNRYMUTXBXSQ-UHFFFAOYSA-N" in inchikey
     assert "is a check character" not in inchikey
     assert "is not a check character" in inchikey
