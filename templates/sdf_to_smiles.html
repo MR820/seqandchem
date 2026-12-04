@@ -57,10 +57,16 @@
      library, this page is the right tool.</p>
 
   <h2>Worked example</h2>
-  <p>An SDF with two records — aspirin followed by caffeine — produces two lines: the aspirin
-     SMILES on line 1 and the caffeine SMILES on line 2. The property fields attached to each
-     record are not included. If you enable “Canonicalize”, the output uses a canonical SMILES
-     form, which is useful for deduplication but may differ from the SMILES you started with.</p>
+  <p>An SDF with two records — aspirin then caffeine — converts to two SMILES lines, in that
+     order:</p>
+  <pre><code>CC(=O)Oc1ccccc1C(=O)O
+Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
+  <p>The property fields attached to each record are not included. If you enable Canonicalize,
+     the same two records come back as <code>OC(=O)c1c(OC(=O)C)cccc1</code> and
+     <code>c1nc2c(n1C)c(=O)n(c(=O)n2C)C</code>. That canonical form is useful for deduplication,
+     but it is toolkit-specific and may differ from the SMILES you started with. For a longer
+     list, the SDF template on the <a href="/batch">batch converter</a> flattens the same way:
+     one line per record, same order.</p>
 
   <h2>Common uses</h2>
   <ul>
@@ -73,10 +79,6 @@
   </ul>
 
   <h2>Frequently asked questions</h2>
-  <h3>Are SDF properties lost?</h3>
-  <p>Yes — SMILES only stores the structure. Any SDF data fields are dropped. If you need to keep
-     them, convert to a format that preserves annotations, or join the SMILES back to your source
-     table by record order.</p>
   <h3>Which SMILES flavour is produced?</h3>
   <p>A standard OpenBabel SMILES. Enable “Canonicalize” if you need the canonical form for
      deduplication. Canonical SMILES is toolkit-specific, so do not compare strings produced by
@@ -102,7 +104,6 @@
 {% block scripts %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Are SDF properties lost when converting to SMILES?","acceptedAnswer":{"@type":"Answer","text":"Yes. SMILES only stores the structure, so any SDF data fields are dropped. If you need to keep them, convert to a format that preserves annotations, or join the SMILES back to your source table by record order."}},
 {"@type":"Question","name":"Which SMILES flavour does the converter produce?","acceptedAnswer":{"@type":"Answer","text":"A standard OpenBabel SMILES. Enable Canonicalize if you need the canonical form for deduplication. Canonical SMILES is toolkit-specific, so do not compare strings produced by different toolkits."}},
 {"@type":"Question","name":"Does the SDF to SMILES converter preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the SDF record defines it through wedge or hash bonds or atom stereo flags. A flat 2D record without stereo information cannot produce a stereo-defined SMILES."}},
 {"@type":"Question","name":"Can I convert a large SDF file?","acceptedAnswer":{"@type":"Answer","text":"The web page is intended for interactive files. For a large library, use the batch converter or call the API with the SDF as the input and SMILES as the output."}},

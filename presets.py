@@ -216,8 +216,18 @@ PRESETS = {
         "title": "InChI to InChIKey Converter — Free Online Chemistry Tool",
         "description": "Convert InChI strings into the fixed 27-character InChIKey hash, ready to "
                        "use as a database primary key or search term.",
-        "lead": "InChI is long and not index-friendly. The InChIKey is a fixed 27-character hash of "
-                "the same structure — perfect for databases, URLs and search.",
+        "lead": "Derive the InChIKey — a fixed 27-character, case-sensitive hash — from an InChI "
+                "string. This is not a structure-format conversion and it is not reversible: you "
+                "cannot get the InChI back from the key. Paste one InChI, or one per line, and you "
+                "get one InChIKey per line in the same order. To build an InChI from a structure "
+                "first, use SMILES to InChI; to go from a SMILES straight to a key, use SMILES to "
+                "InChIKey.",
+        "lead_html": "Derive the InChIKey — a fixed 27-character, case-sensitive hash — from an InChI "
+                "string. This is not a structure-format conversion and it is not reversible: you "
+                "cannot get the InChI back from the key. Paste one InChI, or one per line, and you "
+                "get one InChIKey per line in the same order. To build an InChI from a structure "
+                "first, use <a href=\"/smiles-to-inchi\">SMILES to InChI</a>; to go from a SMILES "
+                "straight to a key, use <a href=\"/smiles-to-inchikey\">SMILES to InChIKey</a>.",
         "placeholder": "e.g. InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
         "prose": """
 <h2>What this InChI to InChIKey converter does</h2>
@@ -242,11 +252,12 @@ PRESETS = {
 </table>
 
 <h2>What the three blocks mean</h2>
-<p>An InChIKey has three blocks separated by hyphens. The first block (14 characters) encodes the
-   molecular skeleton: connectivity and formula. The second block (8 characters) encodes
-   stereochemistry, charge and isotope layers. The final character is a check character. Two
-   molecules with the same first block but different second blocks are constitutional isomers or
-   differ in stereo/charge/isotopes.</p>
+<p>An InChIKey has three blocks separated by hyphens, in the pattern AAAAAAAAAAAAAA-BBBBBBBBFV-P. The first block (14 characters) is a hash of the molecular skeleton: connectivity and formula. The second block is 10 characters: the first eight hash the stereochemistry, charge and isotope layers; the ninth character is S for a standard InChI; the tenth is the InChI version (A for version 1). The final character is a protonation flag, not a check character: N means a neutral structure (0 protons). Two molecules with the same first block but different second blocks are constitutional isomers or differ in stereo, charge or isotopes.</p>
+
+<h2>Worked example</h2>
+<p>Paste the aspirin InChI:</p>
+<p><code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code></p>
+<p>The converter returns the 27-character key <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. Split on the hyphens, that is <code>BSYNRYMUTXBXSQ</code> (14 characters), <code>UHFFFAFFSA</code> (10 characters) and <code>N</code> (1 character). In the InChI Trust pattern <code>AAAAAAAAAAAAAA-BBBBBBBBFV-P</code>, the first eight characters of the second block, <code>UHFFFAFF</code>, are the usual hash for a form with no stereochemistry and no isotopes; S marks a standard InChI and A is version 1. The final character, N, is the protonation flag for a neutral structure (0 protons). It is not a check character. Keep the original InChI if you will need the structure again — the key cannot be decoded back into this string.</p>
 
 <h2>Where InChIKeys are used</h2>
 <ul>
@@ -270,8 +281,7 @@ PRESETS = {
 <p>No. The key is a hash and cannot be reversed. Search a database by InChIKey to find the
    corresponding InChI or SMILES.</p>
 <h3>Why is the InChIKey always 27 characters?</h3>
-<p>The format uses two fixed-length hash blocks and a check character, so every key has the same
-   length. That makes it easy to store and index.</p>
+<p>The format uses a 14-character skeleton hash, a 10-character second block and a one-character protonation flag, plus two hyphens, so every key is 27 characters. That makes it easy to store and index. The final character is not a check character.</p>
 <h3>Are InChIKeys case-sensitive?</h3>
 <p>Yes. Treat the key as a case-sensitive string; do not lowercase it in a database or a URL.</p>
 <h3>Can two different molecules have the same InChIKey?</h3>
@@ -286,7 +296,7 @@ PRESETS = {
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can I convert an InChIKey back to an InChI?","acceptedAnswer":{"@type":"Answer","text":"No. The key is a hash and cannot be reversed. Search a database by InChIKey to find the corresponding InChI or SMILES."}},
-{"@type":"Question","name":"Why is the InChIKey always 27 characters?","acceptedAnswer":{"@type":"Answer","text":"The format uses two fixed-length hash blocks and a check character, so every key has the same length. That makes it easy to store and index."}},
+{"@type":"Question","name":"Why is the InChIKey always 27 characters?","acceptedAnswer":{"@type":"Answer","text":"The format uses a 14-character skeleton hash, a 10-character second block and a one-character protonation flag, plus two hyphens, so every key is 27 characters. That makes it easy to store and index. The final character is not a check character."}},
 {"@type":"Question","name":"Are InChIKeys case-sensitive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Treat the key as a case-sensitive string; do not lowercase it in a database or a URL."}},
 {"@type":"Question","name":"Can two different molecules have the same InChIKey?","acceptedAnswer":{"@type":"Answer","text":"Hash collisions are possible in principle, although the InChIKey design makes them rare. For critical identity decisions, compare the full InChI or the structure, not only the key."}},
 {"@type":"Question","name":"Does the converter handle multiple InChI strings?","acceptedAnswer":{"@type":"Answer","text":"Yes, paste one InChI per line or upload a file. The output contains one InChIKey per line in the same order."}},
@@ -298,13 +308,22 @@ PRESETS = {
     "pdb-to-smiles": {
         "from_fmt": "pdb", "to_fmt": "smi",
         "h1": "PDB to SMILES Converter",
-        "title": "PDB to SMILES Converter — Free Online Ligand Extraction",
-        "description": "Convert a PDB structure to SMILES online. Extract ligands and cofactors "
-                       "from protein structures, with notes on bond orders, hydrogens, "
-                       "stereochemistry and RDKit/OpenBabel workflows.",
-        "lead": "Extract a ligand or cofactor from a PDB file and convert it to SMILES. The tool "
-                "infers bonds from the coordinates, so check bond orders and stereochemistry "
-                "against the original structure.",
+        "title": "PDB to SMILES Converter — Ligand Structures from PDB Files",
+        "description": "Convert a ligand or cofactor PDB fragment to SMILES online, with notes on "
+                       "bond orders, hydrogens and stereochemistry.",
+        "lead": "Convert a ligand or cofactor in PDB format to SMILES. This page converts the "
+                "records you paste; it does not extract a residue from a complete protein entry "
+                "for you. Keep the ligand's HETATM records (and matching CONECT records if they "
+                "are present), then convert that fragment. Bonds and bond orders are inferred "
+                "from the coordinates, so check the SMILES against the original structure. For a "
+                "single small-molecule file that is already a MOL record, use MOL to SMILES.",
+        "lead_html": "Convert a ligand or cofactor in PDB format to SMILES. This page converts the "
+                "records you paste; it does not extract a residue from a complete protein entry "
+                "for you. Keep the ligand's HETATM records (and matching CONECT records if they "
+                "are present), then convert that fragment. Bonds and bond orders are inferred "
+                "from the coordinates, so check the SMILES against the original structure. For a "
+                "single small-molecule file that is already a MOL record, use "
+                "<a href=\"/mol-to-smiles\">MOL to SMILES</a>.",
         "placeholder": "Paste the contents of a .pdb file or upload it",
         "prose": """
 <h2>What this PDB to SMILES converter does</h2>
@@ -330,6 +349,9 @@ PRESETS = {
 </ol>
 <p>Some PDB entries contain multiple models or alternate locations (<code>ALTLOC</code>). Keep one
    model and one altloc before converting, otherwise the output can contain duplicate atoms.</p>
+
+<h2>Worked example</h2>
+<p>Load example pastes a ligand-only PDB (<code>HETATM</code> and <code>CONECT</code> records, no protein <code>ATOM</code> lines). Convert it with the default PDB → SMILES settings and you get the aspirin SMILES <code>CC(=O)Oc1ccccc1C(=O)O</code>. That is the intended input: a fragment, not a whole biological assembly. If you paste an unedited PDB entry that still contains the protein chain, the SMILES can come back as one disconnected string of everything in the file. Enable Canonicalize only if you want the toolkit's canonical form; for this example that string is <code>OC(=O)c1c(OC(=O)C)cccc1</code>.</p>
 
 <h2>Command-line equivalents</h2>
 <p>OpenBabel:</p>
@@ -374,13 +396,6 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <h3>Does it work with mmCIF files?</h3>
 <p>The converter accepts PDB-format text. mmCIF is a different format; extract the ligand atoms
    into PDB format first, or use a tool that reads mmCIF directly.</p>
-<h3>How do I convert PDB to SMILES with RDKit?</h3>
-<p>Use <code>Chem.MolFromPDBFile</code> and <code>Chem.MolToSmiles</code> as shown above. RDKit
-   does not infer bond orders from scratch; for aromatic ligands, check the output or assign bond
-   orders from a template.</p>
-<h3>How do I convert PDB to SMILES with OpenBabel?</h3>
-<p>Run <code>obabel ligand.pdb -osmi</code>. OpenBabel perceives bonds and bond orders from
-   geometry and valence, which usually works well for organic ligands.</p>
 <h3>Can I convert many PDB files at once?</h3>
 <p>Yes — use the <a href="/batch">batch converter</a> or the API's batch endpoint. For a set of
    PDB entries, extract the ligand records first so each output is one molecule.</p>
@@ -391,8 +406,6 @@ print(Chem.MolToSmiles(mol))</code></pre>
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Why does my SMILES contain the whole protein?","acceptedAnswer":{"@type":"Answer","text":"Because you converted the whole PDB file. Keep only the ligand HETATM records and its CONECT records before converting."}},
 {"@type":"Question","name":"Does it work with mmCIF files?","acceptedAnswer":{"@type":"Answer","text":"The converter accepts PDB-format text. mmCIF is a different format; extract the ligand atoms into PDB format first, or use a tool that reads mmCIF directly."}},
-{"@type":"Question","name":"How do I convert PDB to SMILES with RDKit?","acceptedAnswer":{"@type":"Answer","text":"Use Chem.MolFromPDBFile and Chem.MolToSmiles. RDKit does not infer bond orders from scratch; for aromatic ligands, check the output or assign bond orders from a template."}},
-{"@type":"Question","name":"How do I convert PDB to SMILES with OpenBabel?","acceptedAnswer":{"@type":"Answer","text":"Run obabel ligand.pdb -osmi. OpenBabel perceives bonds and bond orders from geometry and valence, which usually works well for organic ligands."}},
 {"@type":"Question","name":"Can I convert many PDB files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the batch converter or the API batch endpoint. For a set of PDB entries, extract the ligand records first so each output is one molecule."}},
 {"@type":"Question","name":"Why is the stereochemistry missing?","acceptedAnswer":{"@type":"Answer","text":"PDB files often lack chiral flags, and a flat ligand cannot define stereochemistry. Use a 3D structure with coordinates, or specify the stereochemistry in the SMILES manually."}}
 ]}

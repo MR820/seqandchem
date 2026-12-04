@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="page-title">Batch Chemical Format Converter</h1>
-<p class="lead">Convert hundreds of molecules in one go. Upload an SDF or paste a list of
-   SMILES, choose an output format, and download the whole converted file.</p>
+<p class="lead">Convert a whole compound library in one run. Upload an SDF, or paste a list of
+   SMILES, choose one output format, and download every successful record in the same order.
+   This page is for many molecules at once; for a single structure, or to inspect one conversion
+   in detail, use <a href="/convert">the format converter</a>.</p>
 
 <div class="card">
   <div class="grid">
@@ -69,6 +71,10 @@
   <p>Most chemistry work happens on libraries, not single molecules. This tool runs OpenBabel
      over every record in your file in one pass, so a 1000-compound SDF becomes a clean SMILES
      list in seconds instead of 1000 manual conversions.</p>
+  <p>Use this page when the input is a library: an SD file, a long SMILES list, or another
+     multi-record file. The <a href="/convert">single-structure converter</a> is the better
+     starting point when you want to inspect one molecule, try a format pair, or preview a
+     single depiction.</p>
 
   <h2>How to run a batch</h2>
   <ol>
@@ -78,6 +84,20 @@
     <li>Select options: canonicalize, deduplicate, remove hydrogens or generate 3D.</li>
     <li>Run the conversion and download the output. The result keeps the input record order.</li>
   </ol>
+
+  <h2>Worked example</h2>
+  <p>An SDF built in the same multi-record style as the template linked on this page flattens to
+     one SMILES per record in input order. That linked template is a short list of common small
+     molecules (ethanol, ethylamine, phenol, acetic acid and cyclohexane). A separately prepared
+     two-record file of aspirin then caffeine returns:</p>
+  <pre><code>CC(=O)Oc1ccccc1C(=O)O
+Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
+  <p>Load example pastes a five-molecule SMILES list (phenol, aspirin, cyclohexane, acetic acid
+     and ethanol) and switches the input format to SMILES; the same five structures come back in
+     that order. Enable Canonicalize if you want the toolkit's canonical form for deduplication —
+     on that list, phenol is written as <code>Oc1ccccc1</code> rather than <code>c1ccccc1O</code>.
+     One run still has one target format; a large library that exceeds the limits below belongs
+     in more than one request, or on the API.</p>
 
   <h2>Supported inputs</h2>
   <ul>

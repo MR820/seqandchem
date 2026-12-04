@@ -2,7 +2,7 @@
 {% block content %}
 <div id="bio-tool" data-op="{{ op }}">
 <h1 class="page-title">{{ h1 }}</h1>
-<p class="lead">{{ lead }}</p>
+<p class="lead">{% block lead %}{{ lead }}{% endblock %}</p>
 
 <div class="card">
   <label for="bio-input">{{ input_label }}</label>

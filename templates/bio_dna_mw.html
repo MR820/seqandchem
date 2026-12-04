@@ -1,4 +1,5 @@
 {% extends "bio_tool.html" %}
+{% block lead %}Paste a DNA or RNA sequence to get the single-stranded and double-stranded molecular weight, the base composition and the GC content. Masses are calculated from nucleotide residue averages for the strand you paste, not from a chemical formula, so this is not the <a href="/formula">small-molecule molecular weight calculator</a>. Melting temperature belongs on the <a href="/primer-tm-calculator">primer Tm calculator</a>; this page reports mass and composition only.{% endblock %}
 {% block prose %}
 <div class="prose">
   <h2>What this DNA molecular weight calculator does</h2>
@@ -16,11 +17,9 @@
      molecule, because a water molecule is lost when the phosphodiester bond forms. The chain has
      one free 5′ end and one free 3′ end, so one water molecule is added back:</p>
   <p><code>ssMW = Σ(nucleotide residue masses) + H₂O</code></p>
-  <p>For a double-stranded molecule, the complementary strand has the same base composition and the
-     same length, so:</p>
+  <p>The calculator reports the double-stranded mass as twice the single-stranded mass:</p>
   <p><code>dsMW = 2 × ssMW</code></p>
-  <p>This is the standard approximation for a perfectly complementary duplex. It does not include
-     counter-ions, modified bases or a 5′ phosphate that is absent from the residue model.</p>
+  <p>That is the figure this page uses for a duplex of the same length. It does not build a separate complementary-strand composition, so the ds value is not a residue-by-residue sum of the sequence plus its complement. The masses shown on this page are rounded to two decimal places, so twice the displayed single-stranded mass can differ from the displayed double-stranded mass by 0.01 Da. For the 39-base example, 2 × 12,192.89 = 24,385.78, and the calculator reports 24,385.77. The result still excludes counter-ions, modified bases and a 5′ phosphate that is not part of the residue model.</p>
 
   <h2>Worked example</h2>
   <p>The 39-base sequence
@@ -30,6 +29,7 @@
     <li><strong>Single-stranded DNA:</strong> 12,192.89 Da (12.193 kDa)</li>
     <li><strong>Double-stranded DNA:</strong> 24,385.77 Da (24.386 kDa)</li>
   </ul>
+  <p>The masses shown on this page are rounded to two decimal places, so twice the displayed single-stranded mass can differ from the displayed double-stranded mass by 0.01 Da. For the 39-base example, 2 × 12,192.89 = 24,385.78, and the calculator reports 24,385.77.</p>
   <p>The same sequence with U instead of T is RNA: the single-stranded RNA mass is
      12,704.65 Da and the double-stranded RNA mass is 25,409.29 Da. The difference comes from the
      extra oxygen in the ribose and the different base masses.</p>
@@ -69,8 +69,7 @@
 
   <h2>Frequently asked questions</h2>
   <h3>What is the difference between ssDNA and dsDNA molecular weight?</h3>
-  <p>ssDNA is one strand; dsDNA is the duplex of the sequence and its complement. For a perfectly
-     complementary duplex of equal length, the dsDNA mass is exactly twice the ssDNA mass.</p>
+  <p>ssDNA is one strand; dsDNA is reported as a duplex of the same length. This calculator gives the double-stranded mass as twice the single-stranded mass. It does not sum a separately composed complementary strand. The masses shown on this page are rounded to two decimal places, so twice the displayed single-stranded mass can differ from the displayed double-stranded mass by 0.01 Da. For the 39-base example, 2 × 12,192.89 = 24,385.78, and the calculator reports 24,385.77.</p>
   <h3>Does it handle RNA?</h3>
   <p>Yes. If the sequence contains U and no T, it is treated as RNA and the RNA residue masses are
      used. A sequence containing both T and U is rejected.</p>
@@ -91,7 +90,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is the difference between ssDNA and dsDNA molecular weight?","acceptedAnswer":{"@type":"Answer","text":"ssDNA is one strand; dsDNA is the duplex of the sequence and its complement. For a perfectly complementary duplex of equal length, the dsDNA mass is exactly twice the ssDNA mass."}},
+{"@type":"Question","name":"What is the difference between ssDNA and dsDNA molecular weight?","acceptedAnswer":{"@type":"Answer","text":"ssDNA is one strand; dsDNA is reported as a duplex of the same length. This calculator gives the double-stranded mass as twice the single-stranded mass. It does not sum a separately composed complementary strand. The masses shown on this page are rounded to two decimal places, so twice the displayed single-stranded mass can differ from the displayed double-stranded mass by 0.01 Da. For the 39-base example, 2 × 12,192.89 = 24,385.78, and the calculator reports 24,385.77."}},
 {"@type":"Question","name":"Does the DNA molecular weight calculator handle RNA?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the sequence contains U and no T, it is treated as RNA and the RNA residue masses are used. A sequence containing both T and U is rejected."}},
 {"@type":"Question","name":"What about N and other ambiguous bases?","acceptedAnswer":{"@type":"Answer","text":"They are counted as unknown, excluded from the mass, and reported separately. The GC percentage still uses the full sequence length, so N bases lower the reported GC content."}},
 {"@type":"Question","name":"Why does my vendor's molecular weight differ?","acceptedAnswer":{"@type":"Answer","text":"Vendors may include counter-ions, usually sodium, a 5-prime phosphate, modified bases or a different terminal group. Check whether the vendor reports the sodium salt, the free acid or a modified oligo, and compare the same form."}},
