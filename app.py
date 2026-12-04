@@ -772,8 +772,11 @@ BIO_PAGES = {
                        "or RNA sequences. Includes the GC formula, primer guidance and "
                        "multi-FASTA support.",
         "h1": "GC Content Calculator",
-        "lead": "Get GC content, AT content, length, ambiguous base count and skew statistics for "
-                "each sequence in a FASTA file, with the formula and primer guidance below.",
+        "lead": "Calculate GC content, AT content, length, N and other ambiguous-base counts, and "
+                "GC/AT skew for each DNA or RNA record in a FASTA file. The GC percentage uses "
+                "every base in the denominator, including N, so a gappy sequence reports a lower "
+                "GC content than the same sequence with the Ns removed. Use this for composition "
+                "and primer GC checks; melting temperature belongs on the primer Tm calculator.",
         "input_label": "FASTA input", "action": "Calculate statistics", "show_frame": False,
         "placeholder": ">seq1\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
     },
@@ -794,11 +797,15 @@ BIO_PAGES = {
     "bio-translate": {
         "path": "/bio/translate", "op": "translate", "template": "bio_translate.html",
         "title": "DNA to Protein Translation — Codon Chart & Amino Acid Decoder",
-        "description": "Translate DNA or RNA sequences to amino acids in all three reading frames. "
-                       "Includes a full codon chart, amino acid decoder and multi-FASTA support.",
+        "description": "Translate a DNA or RNA sequence into amino acids in a chosen forward "
+                       "reading frame, using the standard genetic code. Includes a codon chart and "
+                       "an amino acid decoder. It does not search for the first start codon.",
         "h1": "DNA to Protein Translation",
-        "lead": "Translate nucleotide sequences into amino acid chains using the standard genetic "
-                "code, with a full codon chart and amino acid decoder below.",
+        "lead": "Translate a DNA or RNA sequence into amino acids with the standard genetic code, "
+                "in the forward reading frame you select (+1, +2 or +3). The tool starts at the "
+                "first base of that frame; it does not search for an ATG or predict an open "
+                "reading frame. A codon chart and an amino acid decoder are below. For the "
+                "opposite strand, reverse-complement the sequence first.",
         "input_label": "DNA or RNA sequence", "action": "Translate", "show_frame": True,
         "placeholder": ">seq1\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
     },
@@ -862,7 +869,7 @@ PAGE_META.update({
     },
     "iupac": {
         "page": "iupac", "template": "iupac.html",
-        "title": "IUPAC Name Generator — Convert Name to Structure Online",
+        "title": "IUPAC Name to Structure — SMILES, InChI and a 2D Drawing",
         "description": "Convert an IUPAC name or common chemical name into a structure: SMILES, "
                        "InChI, InChIKey and a 2D image. Powered by OPSIN with a PubChem fallback. "
                        "Free online name-to-structure tool.",

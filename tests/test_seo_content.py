@@ -78,7 +78,12 @@ def test_third_batch_pages_have_substantive_copy():
     iupac = (ROOT / "templates" / "iupac.html").read_text(encoding="utf-8")
     for term in ("IUPAC Name to Structure Generator", "Example names", "FAQPage"):
         assert term in iupac
-    assert PAGE_META["iupac"]["title"].startswith("IUPAC Name Generator")
+    assert PAGE_META["iupac"]["title"] == (
+        "IUPAC Name to Structure — SMILES, InChI and a 2D Drawing"
+    )
+    assert "molecular formula" not in PAGE_META["iupac"]["description"].lower()
+    assert "start codon" in BIO_PAGES["bio-translate"]["description"]
+    assert "all three reading frames" not in BIO_PAGES["bio-translate"]["description"]
 
     converter_checks = {
         "mol_to_smiles.html": ("What can go wrong", "FAQPage", "V3000"),

@@ -15,8 +15,8 @@
      same sequence with the Ns removed. If you need the GC percentage of the known bases only,
      remove the ambiguous positions first.</p>
   <p>Example: the 39-base sequence
-     <code>ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code> contains 22 G/C bases, so its GC
-     content is 22 ÷ 39 × 100 = <strong>56.4%</strong>.</p>
+     <code>ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code> contains 22 G/C bases. The calculator
+     reports a GC content of 56.41% (22 ÷ 39 × 100, rounded to two decimal places).</p>
 
   <h2>How to interpret GC content</h2>
   <table>
@@ -42,15 +42,25 @@
      reverse primer once the forward sequence is chosen, and the
      <a href="/primer-tm-calculator">primer Tm calculator</a> estimates melting temperature from
      the sequence.</p>
+  <p>Typical check: paste a primer or a short amplicon and read GC % and length first. A 40–60% GC
+     content is a common starting point for PCR primers; a short all-GC stretch is a different
+     problem from a long coding sequence in the same range. The load example includes a 20-base
+     G/C-only record that the calculator reports as 100.0% GC — the kind of high-GC fragment that
+     can form stable secondary structure. Then use the
+     <a href="/primer-tm-calculator">primer Tm calculator</a> for melting temperature; this page
+     does not compute Tm.</p>
 
   <h2>Other metrics reported</h2>
   <ul>
-    <li><strong>Length</strong> — number of bases in the record.</li>
+    <li><strong>Length</strong> — number of bases in the record, including ambiguous codes.</li>
     <li><strong>AT content</strong> — the complementary percentage (A + T + U).</li>
-    <li><strong>N count</strong> — ambiguous bases, usually assembly gaps.</li>
+    <li><strong>N</strong> — count of N bases, usually assembly gaps or unresolved positions.</li>
+    <li><strong>Ambiguous</strong> — N plus other IUPAC ambiguity codes such as R or Y. These
+        codes count toward the length in the denominator; they are not assigned to G or C in the
+        numerator.</li>
     <li><strong>GC skew</strong> — (G − C) / (G + C), used to locate origins of replication and
         strand asymmetries.</li>
-    <li><strong>AT skew</strong> — (A − T) / (A + T), the same idea for the other pair.</li>
+    <li><strong>AT skew</strong> — (A − T) / (A + T), the same idea for adenine and thymine.</li>
   </ul>
   <p>GC skew is a ratio, not a percentage: a value near 0 means G and C are balanced, a positive
      value means G is more frequent, and a negative value means C is more frequent.</p>
@@ -66,38 +76,25 @@
 
   <h2>Frequently asked questions</h2>
   <h3>Does it handle RNA?</h3>
-  <p>Yes. U is counted the same way as T for the AT statistic, so an RNA sequence is processed
-     without conversion. The GC calculation itself is unchanged.</p>
+  <p>Yes. U is included with T in the AT content, and the GC percentage is unchanged. AT skew on this page is (A minus T) divided by (A plus T) and does not treat U as T, so an RNA record can show a different AT skew from the same sequence written with T.</p>
   <h3>Can I analyse a whole genome?</h3>
   <p>Yes, as long as the pasted text stays under the input limit. For multi-FASTA files, each
      record is reported separately, which is useful for comparing contigs or chromosomes.</p>
-  <h3>What is a good GC content?</h3>
-  <p>There is no universal answer. For PCR primers, 40–60% is a common range; for a whole genome,
-     the expected value depends on the organism. Compare your sequence with the appropriate
-     reference set rather than applying one cutoff everywhere.</p>
-  <h3>Why is GC-rich DNA more stable?</h3>
-  <p>G–C pairs form three hydrogen bonds, while A–T pairs form two. More hydrogen bonds mean more
-     energy is needed to separate the strands, so GC-rich duplexes generally have higher melting
-     temperatures.</p>
   <h3>What is GC skew?</h3>
   <p>GC skew is (G − C) / (G + C). It highlights strand asymmetry: a positive value means G is
      more frequent than C on the analysed strand, a negative value means C is more frequent. In
      bacterial genomes, skew changes are often used to locate the origin and terminus of
      replication.</p>
   <h3>Are ambiguous bases included?</h3>
-  <p>Yes. N and other ambiguous codes count toward the sequence length in the denominator, so they
-     lower the reported GC percentage. Remove them first if you want GC content over known bases
-     only.</p>
+  <p>Yes. N and other ambiguous codes count toward the sequence length in the denominator, so they lower the reported GC percentage. The table lists N and Ambiguous as separate columns: N counts N bases, while Ambiguous also includes codes such as R and Y. Remove those positions first if you want GC content over known bases only.</p>
 </div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does the GC content calculator handle RNA?","acceptedAnswer":{"@type":"Answer","text":"Yes. U is counted the same way as T for the AT statistic, so an RNA sequence is processed without conversion. The GC calculation itself is unchanged."}},
+{"@type":"Question","name":"Does the GC content calculator handle RNA?","acceptedAnswer":{"@type":"Answer","text":"Yes. U is included with T in the AT content, and the GC percentage is unchanged. AT skew on this page is (A minus T) divided by (A plus T) and does not treat U as T, so an RNA record can show a different AT skew from the same sequence written with T."}},
 {"@type":"Question","name":"Can I analyse a whole genome?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as the pasted text stays under the input limit. For multi-FASTA files, each record is reported separately, which is useful for comparing contigs or chromosomes."}},
-{"@type":"Question","name":"What is a good GC content?","acceptedAnswer":{"@type":"Answer","text":"There is no universal answer. For PCR primers, 40 to 60 percent is a common range; for a whole genome, the expected value depends on the organism. Compare your sequence with the appropriate reference set rather than applying one cutoff everywhere."}},
-{"@type":"Question","name":"Why is GC-rich DNA more stable?","acceptedAnswer":{"@type":"Answer","text":"G-C pairs form three hydrogen bonds, while A-T pairs form two. More hydrogen bonds mean more energy is needed to separate the strands, so GC-rich duplexes generally have higher melting temperatures."}},
 {"@type":"Question","name":"What is GC skew?","acceptedAnswer":{"@type":"Answer","text":"GC skew is (G minus C) divided by (G plus C). It highlights strand asymmetry: a positive value means G is more frequent than C on the analysed strand, a negative value means C is more frequent."}},
-{"@type":"Question","name":"Are ambiguous bases included?","acceptedAnswer":{"@type":"Answer","text":"Yes. N and other ambiguous codes count toward the sequence length in the denominator, so they lower the reported GC percentage. Remove them first if you want GC content over known bases only."}}
+{"@type":"Question","name":"Are ambiguous bases included?","acceptedAnswer":{"@type":"Answer","text":"Yes. N and other ambiguous codes count toward the sequence length in the denominator, so they lower the reported GC percentage. The table lists N and Ambiguous as separate columns: N counts N bases, while Ambiguous also includes codes such as R and Y. Remove those positions first if you want GC content over known bases only."}}
 ]}
 </script>
 {% endblock %}

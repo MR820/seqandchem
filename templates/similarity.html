@@ -2,8 +2,11 @@
 
 {% block content %}
 <h1 class="page-title">Tanimoto Similarity Calculator</h1>
-<p class="lead">Compare two molecules and get their Tanimoto similarity using FP2, FP3, FP4 or
-   MACCS fingerprints. A score of 1.0 means identical fingerprints; 0.0 means no overlap.</p>
+<p class="lead">Compare two molecules and read their Tanimoto coefficient from an FP2, FP3, FP4 or
+   MACCS fingerprint. The score is 1.0000 when the fingerprints are identical and 0.0000 when they
+   share no bits. This page compares a pair — it does not search a compound database, and it does
+   not test whether a SMARTS pattern is present. For that filter, use the
+   <a href="/substructure">SMARTS substructure search</a>.</p>
 
 <div class="card">
   <div class="grid">
@@ -87,11 +90,14 @@
   <h2>Worked example</h2>
   <p>The default pair is aspirin (<code>CC(=O)Oc1ccccc1C(=O)O</code>) and its methyl ester
      (<code>CC(=O)Oc1ccccc1C(=O)OC</code>). They share the aromatic ring, the acetate group and
-     most of the skeleton; they differ at the carboxylic acid. The Tanimoto score is therefore
-     high — typically above 0.8 with FP2 — but not 1.0, because the acid and ester produce
-     different fingerprint bits.</p>
-  <p>This is the intended use of the score: it tells you that two structures are closely related,
-     not that they are interchangeable. Check the structures before treating them as duplicates.</p>
+     most of the skeleton; they differ at the carboxylic acid. With the default fingerprint, FP2,
+     the Tanimoto score is 0.9138 (53 bits in common, union 58). That is high, but it is not
+     1.0000, because the acid and the ester set different bits.</p>
+  <p>The same pair is not “high” with every fingerprint on this page: FP3 returns 0.5833, FP4
+     returns 0.9167, and MACCS returns 0.8696. A score of 0.85 with one fingerprint is not the
+     same evidence as 0.85 with another. Always report which fingerprint produced the number, and
+     look at the two structures before treating them as duplicates or as interchangeable
+     analogues.</p>
 
   <h2>Limitations</h2>
   <ul>
@@ -128,9 +134,6 @@
   <p>Both compare binary fingerprints. Tanimoto divides the intersection by the union; cosine
      divides the intersection by the geometric mean of the set sizes. They are related but not
      identical, and the ranking of a library can differ.</p>
-  <h3>Which fingerprint is best?</h3>
-  <p>FP2 is a good general default. MACCS is more interpretable, FP4 emphasises functional groups
-     and FP3 is faster. Try more than one fingerprint when the decision is important.</p>
   <h3>Can I compare more than two molecules?</h3>
   <p>This page compares a pair. For a library, use the <a href="/api">API</a> or a script that
      computes the fingerprint matrix once and then compares all pairs.</p>
@@ -148,7 +151,6 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is a good Tanimoto score?","acceptedAnswer":{"@type":"Answer","text":"There is no universal cutoff. In many virtual-screening workflows, 0.7 to 0.8 is used as a similar threshold and 0.85 or higher as a very similar threshold. The right cutoff depends on the fingerprint and the diversity of your library."}},
 {"@type":"Question","name":"What is the difference between Tanimoto and cosine similarity?","acceptedAnswer":{"@type":"Answer","text":"Both compare binary fingerprints. Tanimoto divides the intersection by the union; cosine divides the intersection by the geometric mean of the set sizes. They are related but not identical, and the ranking of a library can differ."}},
-{"@type":"Question","name":"Which fingerprint is best?","acceptedAnswer":{"@type":"Answer","text":"FP2 is a good general default. MACCS is more interpretable, FP4 emphasises functional groups and FP3 is faster. Try more than one fingerprint when the decision is important."}},
 {"@type":"Question","name":"Can I compare more than two molecules?","acceptedAnswer":{"@type":"Answer","text":"This page compares a pair. For a library, use the API or a script that computes the fingerprint matrix once and then compares all pairs."}},
 {"@type":"Question","name":"Does the score consider 3D conformation?","acceptedAnswer":{"@type":"Answer","text":"No. The fingerprints are derived from the 2D connection table. Use a 3D shape-similarity tool if conformation matters."}},
 {"@type":"Question","name":"Why do I get different scores with different fingerprints?","acceptedAnswer":{"@type":"Answer","text":"Each fingerprint encodes different structural features. FP2 uses paths, FP4 uses SMARTS patterns and MACCS uses predefined keys, so the same pair can produce different numbers."}}

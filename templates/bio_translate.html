@@ -3,10 +3,11 @@
 <div class="prose">
   <h2>What this DNA to protein converter does</h2>
   <p>Paste a DNA or RNA sequence and translate it into amino acids using the standard genetic
-     code. The tool reports all three forward reading frames, preserves FASTA headers for
-     multi-record input and marks stop codons as <code>*</code>. It translates the sequence from
-     the first base of the selected frame — it does not search for the first ATG or predict open
-     reading frames.</p>
+     code, in the forward frame you have selected. The output preserves FASTA headers for
+     multi-record input and marks stop codons as <code>*</code>. Translation starts at the first
+     base of that frame; the tool does not search for the first ATG, and it does not write all
+     three frames in one result. Choose +1, +2 or +3 and run again if the correct frame is
+     unknown.</p>
   <p>For the opposite strand, use the <a href="/bio/reverse-complement">reverse complement
      tool</a> first, then translate the result. For sequence composition, use the
      <a href="/bio/gc-content">GC content calculator</a>.</p>
@@ -103,6 +104,18 @@
   <p>This tool translates from the beginning of the selected frame. It does not search for an
      open reading frame (ORF), and it does not trim the sequence to the first ATG. If you need ORF
      prediction, use a dedicated annotation tool and then paste the ORF here.</p>
+
+  <h2>Worked example</h2>
+  <p>Paste the example sequence <code>ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code>, or use Load
+     example. Frame +1 (the default) returns <code>MAIVMGR*KGAR*</code>. The first codon ATG is
+     methionine, TGA is written as <code>*</code>, and the bases after that stop are still
+     translated (<code>KGAR*</code>), ending at the final TAG. If you want only the peptide up to
+     the first stop, trim the output to <code>MAIVMGR</code>.</p>
+  <p>The other two frames are different proteins, not slight variants of the first: frame +2
+     returns <code>WPL*WAAERVPD</code>, and frame +3 returns <code>GHCNGPLKGCPI</code>. The same
+     sequence written as RNA, with U in place of T, gives the same frame +1 translation. This page
+     still uses the standard genetic code; it will not apply a mitochondrial or other alternative
+     code.</p>
 
   <h2>Codon usage is not considered</h2>
   <p>Translation uses the standard genetic code and treats every codon equally. Codon usage bias,
