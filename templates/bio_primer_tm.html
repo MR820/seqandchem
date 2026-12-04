@@ -6,7 +6,7 @@
      returns the length, GC content, Wallace melting temperature, salt-adjusted melting temperature
      and the GC content of the last five bases at the 3′ end. It is intended for quick primer
      checks, not as a replacement for a nearest-neighbor design tool.</p>
-  <p>The salt-adjusted estimate assumes 50 mM Na⁺ by default. The page does not add Mg²⁺, dNTPs or
+  <p>The salt-adjusted estimate uses 50 mM Na⁺ (0.05 M). The page does not add Mg²⁺, dNTPs or
      primer concentration to the calculation; those factors can shift the real Tm by several
      degrees.</p>
 
@@ -43,6 +43,10 @@
     <li>Salt-adjusted Tm at 50 mM Na⁺: 52.5 °C</li>
     <li>3′ end (last five bases, <code>GGCCG</code>): 5/5 GC</li>
   </ul>
+  <p>Load example also includes a second 20-nucleotide primer, <code>CGATCGATCGATCGATCGAT</code>,
+     which the calculator reports as 50.0% GC, Wallace 60.0 °C, salt-adjusted 50.4 °C, and 2/5 GC
+     at the 3′ end (<code>TCGAT</code>). Comparing the two Tm values is the usual way to check that
+     a forward and reverse primer will anneal in the same temperature window.</p>
   <p>The two estimates differ because they model the duplex differently. The Wallace rule counts
      only base composition; the salt-adjusted formula includes the sodium concentration and the
      length term. A 3′ end with five G/C bases is also a warning sign: it can promote non-specific
@@ -81,9 +85,6 @@
   </ul>
 
   <h2>Frequently asked questions</h2>
-  <h3>What is primer Tm?</h3>
-  <p>Tm is the melting temperature — the temperature at which half of the primer–template duplexes
-     are separated. PCR annealing temperatures are usually set a few degrees below the primer Tm.</p>
   <h3>Which formula should I use?</h3>
   <p>Use the Wallace rule for short primers (about 14–20 nt) and the salt-adjusted formula for
      14–30 nt. For critical design, use a nearest-neighbor calculator; both formulas here are
@@ -105,7 +106,6 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is primer Tm?","acceptedAnswer":{"@type":"Answer","text":"Tm is the melting temperature, the temperature at which half of the primer-template duplexes are separated. PCR annealing temperatures are usually set a few degrees below the primer Tm."}},
 {"@type":"Question","name":"Which Tm formula should I use?","acceptedAnswer":{"@type":"Answer","text":"Use the Wallace rule for short primers of about 14 to 20 nucleotides and the salt-adjusted formula for 14 to 30 nucleotides. For critical design, use a nearest-neighbor calculator; both formulas here are approximations."}},
 {"@type":"Question","name":"What salt concentration does the primer Tm calculator assume?","acceptedAnswer":{"@type":"Answer","text":"The salt-adjusted estimate uses 50 mM sodium. If your buffer has a different sodium concentration, the Tm will differ; use a tool that accepts your exact buffer composition."}},
 {"@type":"Question","name":"Does it account for magnesium?","acceptedAnswer":{"@type":"Answer","text":"No. Magnesium stabilizes the duplex and raises the Tm. The calculator does not include magnesium, dNTPs or primer concentration, so treat the result as an estimate."}},

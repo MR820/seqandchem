@@ -529,8 +529,12 @@ PAGE_META.update({
                        "are supported — one SMILES per molecule in the same order, with "
                        "stereochemistry preserved and an optional canonical output.",
         "h1": "SDF to SMILES Converter",
-        "lead": "Flatten an SDF / SD compound library into one SMILES per molecule. Paste a "
-                "multi-record file or upload it — the order is preserved.",
+        "lead": "Flatten an SDF / SD compound library into one SMILES string per molecule, in the "
+                "same order as the file. Paste a multi-record file (records end with $$$$) or "
+                "upload it. This page is for a library, not a single MOL file — use MOL to SMILES "
+                "when the input is one molecule. Coordinates and SDF data fields are not written "
+                "into the SMILES; join any property table back by record order if you still need "
+                "those values.",
         "from_fmt": "sdf", "to_fmt": "smi",
         "placeholder": "Paste SDF records (separated by $$$$) or upload a .sdf file",
     },
@@ -616,6 +620,7 @@ for _slug, _cfg in PRESETS.items():
         "page": "convert", "nav": "", "template": "preset.html",
         "title": _cfg["title"], "description": _cfg["description"],
         "h1": _cfg["h1"], "lead": _cfg["lead"],
+        "lead_html": _cfg.get("lead_html", ""),
         "from_fmt": _cfg["from_fmt"], "to_fmt": _cfg["to_fmt"],
         "placeholder": _cfg["placeholder"], "prose": _cfg["prose"],
         "gen3d_default": _cfg.get("gen3d_default", False),
@@ -817,8 +822,11 @@ BIO_PAGES = {
                        "peptide from its amino acid sequence or FASTA file. Free online calculator "
                        "with worked examples and ambiguity notes.",
         "h1": "Protein Molecular Weight Calculator",
-        "lead": "Paste a protein or peptide sequence in one-letter code or FASTA to get its "
-                "average and monoisotopic molecular weight in Da and kDa.",
+        "lead": "Paste a protein or peptide sequence, in one-letter code or FASTA, to get the "
+                "average molecular weight and the monoisotopic mass in Da and kDa. The result is "
+                "the reduced, unmodified chain: no disulfide subtraction, and no post-translational "
+                "modifications. For a small-molecule formula or SMILES, use the molecular weight "
+                "calculator; for a DNA or RNA oligo, use the DNA molecular weight calculator.",
         "input_label": "Protein sequence (one-letter code or FASTA)",
         "action": "Calculate molecular weight", "show_frame": False,
         "placeholder": ">peptide\nDRVYIHPF",
@@ -831,8 +839,12 @@ BIO_PAGES = {
                        "or RNA from a sequence, with base composition and GC content. Free online "
                        "calculator with worked examples.",
         "h1": "DNA Molecular Weight Calculator",
-        "lead": "Paste a DNA or RNA sequence to get single-stranded and double-stranded molecular "
-                "weights, base composition and GC content.",
+        "lead": "Paste a DNA or RNA sequence to get the single-stranded and double-stranded "
+                "molecular weight, the base composition and the GC content. Masses are calculated "
+                "from nucleotide residue averages for the strand you paste, not from a chemical "
+                "formula, so this is not the small-molecule molecular weight calculator. Melting "
+                "temperature belongs on the primer Tm calculator; this page reports mass and "
+                "composition only.",
         "input_label": "DNA or RNA sequence", "action": "Calculate molecular weight",
         "show_frame": False,
         "placeholder": "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
@@ -846,7 +858,12 @@ BIO_PAGES = {
                        "support. Free online primer design calculator.",
         "h1": "Primer Tm Calculator",
         "lead": "Paste one or more primer sequences to estimate melting temperature with the "
-                "Wallace and salt-adjusted formulas, along with GC content and 3′ end GC.",
+                "Wallace rule and a salt-adjusted formula, and to read GC content and the GC "
+                "count of the last five bases at the 3′ end. This page is a Tm estimate, not a "
+                "nearest-neighbor design tool, and it is not a substitute for the GC content "
+                "calculator when you only need composition. The salt-adjusted value on this page "
+                "uses 50 mM Na⁺; the widget does not take a different salt concentration, and it "
+                "does not include Mg²⁺, dNTPs or primer concentration.",
         "input_label": "Primer sequence (one per line or FASTA)",
         "action": "Calculate Tm", "show_frame": False,
         "placeholder": "ATGGCCATTGTAATGGGCCG",

@@ -202,6 +202,193 @@ def test_under_500_pages_expanded():
         assert "FAQPage" in prose
 
 
+def test_copy_batch_three_pages():
+    import json
+    import re
+
+    from markupsafe import escape
+
+    dna_ss = (
+        "ssDNA is one strand; dsDNA is reported as a duplex of the same length. "
+        "This calculator gives the double-stranded mass as twice the single-stranded mass. "
+        "It does not sum a separately composed complementary strand. The masses shown on "
+        "this page are rounded to two decimal places, so twice the displayed single-stranded "
+        "mass can differ from the displayed double-stranded mass by 0.01 Da. For the 39-base "
+        "example, 2 × 12,192.89 = 24,385.78, and the calculator reports 24,385.77."
+    )
+    inchikey_27 = (
+        "The format uses a 14-character skeleton hash, a 10-character second block and a "
+        "one-character protonation flag, plus two hyphens, so every key is 27 characters. "
+        "That makes it easy to store and index. The final character is not a check character."
+    )
+    pdb_title = "PDB to SMILES Converter — Ligand Structures from PDB Files"
+    pdb_description = (
+        "Convert a ligand or cofactor PDB fragment to SMILES online, with notes on "
+        "bond orders, hydrogens and stereochemistry."
+    )
+    unchanged_titles = {
+        "/batch": "Batch Chemical Converter — Convert Hundreds of Molecules",
+        "/primer-tm-calculator": "Primer Tm Calculator — Melting Temperature & GC Content",
+        "/dna-molecular-weight-calculator": "DNA Molecular Weight Calculator — ssDNA & dsDNA",
+        "/protein-molecular-weight-calculator": "Protein Molecular Weight Calculator — Sequence to kDa",
+        "/codon-chart": "Codon Chart — Printable DNA & RNA Codon Table",
+        "/sdf-to-smiles": "SDF to SMILES Converter — Free Online Chemistry Tool",
+        "/inchi-to-inchikey": "InChI to InChIKey Converter — Free Online Chemistry Tool",
+    }
+    h1s = {
+        "/batch": "Batch Chemical Format Converter",
+        "/primer-tm-calculator": "Primer Tm Calculator",
+        "/dna-molecular-weight-calculator": "DNA Molecular Weight Calculator",
+        "/protein-molecular-weight-calculator": "Protein Molecular Weight Calculator",
+        "/codon-chart": "Codon Chart",
+        "/pdb-to-smiles": "PDB to SMILES Converter",
+        "/sdf-to-smiles": "SDF to SMILES Converter",
+        "/inchi-to-inchikey": "InChI to InChIKey Converter",
+    }
+
+    assert PRESETS["pdb-to-smiles"]["title"] == pdb_title
+    assert PRESETS["pdb-to-smiles"]["description"] == pdb_description
+    assert PRESETS["pdb-to-smiles"]["h1"] == "PDB to SMILES Converter"
+    assert "UHFFFFFFF" not in PRESETS["inchi-to-inchikey"]["prose"]
+    assert len(PRESETS["pdb-to-smiles"]["prose"]) >= 3500
+    assert len(PRESETS["inchi-to-inchikey"]["prose"]) >= 3000
+
+    client = app_module.app.test_client()
+
+    def faq_page(html):
+        blocks = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+        )
+        pages = [json.loads(block) for block in blocks if '"FAQPage"' in block]
+        assert len(pages) == 1
+        return pages[0]
+
+    def visible_answer(html, question):
+        match = re.search(
+            r"<h3>" + re.escape(question) + r"</h3>\s*<p>(.*?)</p>", html, re.S
+        )
+        assert match, question
+        return re.sub(r"\s+", " ", match.group(1)).strip()
+
+    for path, title in unchanged_titles.items():
+        html = client.get(path).data.decode()
+        shown = escape(title)
+        assert f"<title>{shown}</title>" in html
+        assert f'<meta property="og:title" content="{shown}">' in html
+        assert f'<meta name="twitter:title" content="{shown}">' in html
+        assert f'<link rel="canonical" href="http://localhost{path}">' in html
+        assert f'<h1 class="page-title">{h1s[path]}</h1>' in html
+
+    pdb = client.get("/pdb-to-smiles").data.decode()
+    shown_title = escape(pdb_title)
+    shown_description = escape(pdb_description)
+    assert f"<title>{shown_title}</title>" in pdb
+    assert f'<meta property="og:title" content="{shown_title}">' in pdb
+    assert f'<meta name="twitter:title" content="{shown_title}">' in pdb
+    assert f'<meta name="description" content="{shown_description}">' in pdb
+    assert f'<meta property="og:description" content="{shown_description}">' in pdb
+    assert f'<meta name="twitter:description" content="{shown_description}">' in pdb
+    assert '<link rel="canonical" href="http://localhost/pdb-to-smiles">' in pdb
+    assert f'<h1 class="page-title">{h1s["/pdb-to-smiles"]}</h1>' in pdb
+    assert "Ligand Extraction" not in pdb
+    assert "Extract ligands" not in pdb
+    assert 'href="/mol-to-smiles">MOL to SMILES</a>' in pdb
+    assert "CC(=O)Oc1ccccc1C(=O)O" in pdb
+    assert "How do I convert PDB to SMILES with RDKit?" not in pdb
+    assert "How do I convert PDB to SMILES with OpenBabel?" not in pdb
+    assert "RDKit" in pdb and "OpenBabel" in pdb
+    pdb_names = [q["name"] for q in faq_page(pdb)["mainEntity"]]
+    assert pdb_names == [
+        "Why does my SMILES contain the whole protein?",
+        "Does it work with mmCIF files?",
+        "Can I convert many PDB files at once?",
+        "Why is the stereochemistry missing?",
+    ]
+
+    dna = client.get("/dna-molecular-weight-calculator").data.decode()
+    assert "dsMW = 2 × ssMW" in dna
+    assert "same base composition" not in dna
+    assert "exactly twice" not in dna
+    assert "12,192.89" in dna and "24,385.77" in dna
+    assert "2 × 12,192.89 = 24,385.78" in dna
+    assert 'href="/formula">small-molecule molecular weight calculator</a>' in dna
+    assert 'href="/primer-tm-calculator">primer Tm calculator</a>' in dna
+    assert visible_answer(dna, "What is the difference between ssDNA and dsDNA molecular weight?") == dna_ss
+    dna_faq = faq_page(dna)
+    dna_json = next(
+        q["acceptedAnswer"]["text"] for q in dna_faq["mainEntity"]
+        if q["name"] == "What is the difference between ssDNA and dsDNA molecular weight?"
+    )
+    assert dna_json == dna_ss
+    assert len(dna_faq["mainEntity"]) == 6
+
+    primer = client.get("/primer-tm-calculator").data.decode()
+    assert "by default" not in primer
+    assert "uses 50 mM Na⁺" in primer
+    assert "What is primer Tm?" not in primer
+    assert "CGATCGATCGATCGATCGAT" in primer
+    assert len(faq_page(primer)["mainEntity"]) == 5
+
+    protein = client.get("/protein-molecular-weight-calculator").data.decode()
+    assert "1046.19" in protein and "1045.54" in protein
+    assert "GIVEQCCTSICSLYQLENYCN" in protein
+    assert "2383.71" in protein and "2382.0" in protein
+    assert "oxidised" in protein
+    assert len(faq_page(protein)["mainEntity"]) == 6
+
+    batch = client.get("/batch").data.decode()
+    batch_text = re.sub(r"\s+", " ", batch)
+    assert "64 MB" in batch and "5,000" in batch and "500" in batch
+    assert "200 records" in batch
+    assert "separately prepared two-record file" in batch_text
+    assert "ethanol, ethylamine, phenol, acetic acid and cyclohexane" in batch
+    assert 'href="/convert">the format converter</a>' in batch
+    assert len(faq_page(batch)["mainEntity"]) == 6
+
+    codon = client.get("/codon-chart").data.decode()
+    assert "How many codons are there?" not in codon
+    assert "What are the stop codons?" not in codon
+    assert "all three reading frames" not in codon
+    assert "+1, +2 or +3" in codon
+    assert 'href="/bio/translate">DNA to protein translator</a>' in codon
+    assert len(faq_page(codon)["mainEntity"]) == 4
+
+    sdf = client.get("/sdf-to-smiles").data.decode()
+    assert "Are SDF properties lost?" not in sdf
+    assert "Cn1cnc2c1c(=O)n(C)c(=O)n2C" in sdf
+    assert len(faq_page(sdf)["mainEntity"]) == 5
+
+    inchikey = client.get("/inchi-to-inchikey").data.decode()
+    assert "UHFFFFFFF" not in inchikey
+    assert "UHFFFAFFSA" in inchikey and "UHFFFAFF" in inchikey
+    assert "BSYNRYMUTXBXSQ-UHFFFAOYSA-N" in inchikey
+    assert "is a check character" not in inchikey
+    assert "is not a check character" in inchikey
+    assert "protonation flag" in inchikey
+    assert 'href="/smiles-to-inchi">SMILES to InChI</a>' in inchikey
+    assert 'href="/smiles-to-inchikey">SMILES to InChIKey</a>' in inchikey
+    assert visible_answer(inchikey, "Why is the InChIKey always 27 characters?") == inchikey_27
+    key_faq = faq_page(inchikey)
+    key_json = next(
+        q["acceptedAnswer"]["text"] for q in key_faq["mainEntity"]
+        if q["name"] == "Why is the InChIKey always 27 characters?"
+    )
+    assert key_json == inchikey_27
+    assert len(key_faq["mainEntity"]) == 6
+
+    # Shared lead rendering still leaves batch-1 and batch-2 leads as plain text.
+    for path, snippet in (
+        ("/smiles-to-mol", "Turn a one-line SMILES into an MDL MOL file"),
+        ("/bio/reverse-complement", "reverse complement"),
+        ("/bio/gc-content", "GC content"),
+        ("/formula", "average molecular weight"),
+    ):
+        html = client.get(path).data.decode()
+        lead = re.search(r'<p class="lead">(.*?)</p>', html, re.S).group(1)
+        assert "<a " not in lead
+        assert snippet in lead
+
+
 def test_error_pages_skip_cloudflare_analytics(monkeypatch):
     monkeypatch.setattr(app_module, "CF_BEACON_TOKEN", "test-token")
     client = app_module.app.test_client()
