@@ -257,7 +257,7 @@ PRESETS = {
 <h2>Worked example</h2>
 <p>Paste the aspirin InChI:</p>
 <p><code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code></p>
-<p>The converter returns the 27-character key <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. Split on the hyphens, that is <code>BSYNRYMUTXBXSQ</code> (14 characters), <code>UHFFFAFFSA</code> (10 characters) and <code>N</code> (1 character). In the InChI Trust pattern <code>AAAAAAAAAAAAAA-BBBBBBBBFV-P</code>, the first eight characters of the second block, <code>UHFFFAFF</code>, are the usual hash for a form with no stereochemistry and no isotopes; S marks a standard InChI and A is version 1. The final character, N, is the protonation flag for a neutral structure (0 protons). It is not a check character. Keep the original InChI if you will need the structure again — the key cannot be decoded back into this string.</p>
+<p>The converter returns the 27-character key <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. Split on the hyphens, that is <code>BSYNRYMUTXBXSQ</code> (14 characters), <code>UHFFFAOYSA</code> (10 characters) and <code>N</code> (1 character). In the InChI Trust pattern <code>AAAAAAAAAAAAAA-BBBBBBBBFV-P</code>, the first eight characters of the second block, <code>UHFFFAOY</code>, are the usual hash for a form with no stereochemistry and no isotopes; S marks a standard InChI and A is version 1. The final character, N, is the protonation flag for a neutral structure (0 protons). It is not a check character. Keep the original InChI if you will need the structure again — the key cannot be decoded back into this string.</p>
 
 <h2>Where InChIKeys are used</h2>
 <ul>
