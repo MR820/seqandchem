@@ -2,9 +2,12 @@
 
 {% block content %}
 <h1 class="page-title">Molecular Property Calculator</h1>
-<p class="lead">Calculate molecular weight, formula, logP, TPSA, hydrogen bond donors and
-   acceptors, rotatable bonds, molar refractivity, canonical SMILES, InChI and InChIKey — all
-   from a SMILES or structure file, with no database lookup.</p>
+<p class="lead">Calculate a descriptor table from a SMILES string or a structure file: molecular
+   weight, formula, logP, TPSA, hydrogen-bond donors and acceptors, rotatable bonds, molar
+   refractivity, canonical SMILES, InChI and InChIKey. Values are computed from the structure by
+   OpenBabel, with no database lookup. For a pass/fail Lipinski verdict use the
+   <a href="/lipinski">drug-likeness checker</a>; for average molecular weight and elemental
+   composition only, use the <a href="/formula">molecular weight calculator</a>.</p>
 
 <div class="card">
   <div class="grid">
@@ -48,7 +51,7 @@
       <tr><th>Descriptor</th><th>What it means</th><th>Typical use</th></tr>
     </thead>
     <tbody>
-      <tr><td>Molecular weight (MW)</td><td>Average mass in g/mol from IUPAC atomic weights</td><td>Concentration calculations, size filters</td></tr>
+      <tr><td>Molecular weight (MW)</td><td>Mass in g/mol as returned by OpenBabel for the parsed structure</td><td>Size filters, concentration calculations. For a composition table from a formula, use the <a href="/formula">molecular weight calculator</a>; the two numbers can differ slightly.</td></tr>
       <tr><td>Formula</td><td>Molecular formula in Hill notation</td><td>Registration, reporting</td></tr>
       <tr><td>logP</td><td>Octanol/water partition coefficient (predicted)</td><td>Lipophilicity, permeability, rule of five</td></tr>
       <tr><td>TPSA</td><td>Topological polar surface area in Å²</td><td>Membrane permeability, oral absorption</td></tr>
@@ -80,17 +83,19 @@
     <tbody>
       <tr><td>Molecular weight</td><td>180.157 g/mol</td></tr>
       <tr><td>Formula</td><td>C9H8O4</td></tr>
-      <tr><td>logP</td><td>1.31</td></tr>
+      <tr><td>logP</td><td>1.3101</td></tr>
       <tr><td>TPSA</td><td>63.6 Å²</td></tr>
       <tr><td>Hydrogen bond donors</td><td>1</td></tr>
       <tr><td>Hydrogen bond acceptors</td><td>4</td></tr>
       <tr><td>Rotatable bonds</td><td>3</td></tr>
-      <tr><td>Molar refractivity</td><td>44.90</td></tr>
+      <tr><td>Molar refractivity</td><td>44.9003</td></tr>
       <tr><td>InChIKey</td><td>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</td></tr>
     </tbody>
   </table>
-  <p>These are the values returned by this calculator. A different toolkit may report a slightly
-     different logP or TPSA depending on its atom-typing rules.</p>
+  <p>These are the values this calculator returns for that input. The
+     <a href="/formula">molecular weight calculator</a> reports 180.159 g/mol for C9H8O4, so do not
+     treat the two tools as interchangeable to the last decimal. A different cheminformatics
+     toolkit may also report a slightly different logP or TPSA.</p>
 
   <h2>Drug-likeness and the rule of five</h2>
   <p>The descriptor table contains everything needed to check Lipinski's rule of five:

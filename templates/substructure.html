@@ -2,8 +2,11 @@
 
 {% block content %}
 <h1 class="page-title">SMARTS Substructure Search</h1>
-<p class="lead">Paste a list of molecules and a SMARTS pattern. Every structure containing
-   the pattern is returned — ideal for filtering screening libraries by functional group.</p>
+<p class="lead">Paste a list of molecules and one SMARTS pattern. Every structure that contains
+   the pattern is returned; structures that do not are dropped. The result is a filtered list, not
+   a similarity score — use the <a href="/similarity">Tanimoto similarity calculator</a> when you
+   want to know how alike two molecules are, not whether a functional group, ring or atom
+   environment is present.</p>
 
 <div class="card">
   <div class="grid">
@@ -80,6 +83,15 @@
     <li><code>[R]</code> — any atom in a ring</li>
   </ul>
 
+  <h2>Worked example</h2>
+  <p>Load the example set (phenol, aspirin and cyclohexane) and keep the default SMARTS pattern
+     <code>c1ccccc1</code>, a benzene ring. The search returns two matches, phenol and aspirin, and
+     drops cyclohexane. Tighten the same list with the carboxylic-acid pattern already listed
+     above, <code>[CX3](=O)[OX2H1]</code>, and only aspirin remains. A valid pattern that hits
+     nothing — for example <code>[F,Cl,Br,I]</code> on this set — comes back as zero matches, which
+     is not the same as a SMARTS string the toolkit cannot parse; an invalid pattern is reported
+     as an error, not as an empty hit list.</p>
+
   <h2>How matching works</h2>
   <p>The matcher looks for a subgraph isomorphism: every atom and bond in the pattern must map to
      a distinct atom and bond in the molecule, respecting the atom and bond constraints. Aromatic
@@ -110,10 +122,6 @@
   </ul>
 
   <h2>Frequently asked questions</h2>
-  <h3>What is the difference between SMILES and SMARTS?</h3>
-  <p>SMILES describes one molecule; SMARTS describes a query. A SMARTS pattern can include wildcards,
-     atom properties, charge, ring membership and logical operators, so it matches a family of
-     structures rather than one exact molecule.</p>
   <h3>Why does my pattern not match a molecule that looks right?</h3>
   <p>Check aromaticity, explicit hydrogens and charge. A pattern written for a Kekulé structure may
      not match an aromatic representation, and a pattern that requires an explicit hydrogen will
@@ -136,7 +144,6 @@
 {% block scripts %}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is the difference between SMILES and SMARTS?","acceptedAnswer":{"@type":"Answer","text":"SMILES describes one molecule; SMARTS describes a query. A SMARTS pattern can include wildcards, atom properties, charge, ring membership and logical operators, so it matches a family of structures rather than one exact molecule."}},
 {"@type":"Question","name":"Why does my SMARTS pattern not match a molecule that looks right?","acceptedAnswer":{"@type":"Answer","text":"Check aromaticity, explicit hydrogens and charge. A pattern written for a Kekule structure may not match an aromatic representation, and a pattern that requires an explicit hydrogen will not match implicit hydrogens."}},
 {"@type":"Question","name":"Can I search multiple SMARTS patterns at once?","acceptedAnswer":{"@type":"Answer","text":"This page runs one pattern per query. For multiple patterns, run the search again or use a script with the API."}},
 {"@type":"Question","name":"Does the substructure search return the matching atoms?","acceptedAnswer":{"@type":"Answer","text":"The page returns the molecules that match. Use a structure editor or a dedicated substructure highlighter if you need the matched atoms highlighted."}},
