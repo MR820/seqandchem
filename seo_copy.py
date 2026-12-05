@@ -63,7 +63,9 @@ PRESET_EXTRAS = {
 <p>Paste a SMILES string, choose XYZ as the output and convert. The converter first builds a
    starting conformer, then runs a force-field optimisation before writing the coordinates. The
    result is a single XYZ record with the atom count, a comment line and one coordinate line per
-   atom.</p>
+   atom. 3D coordinates is enabled by default on this page because an XYZ file without a generated
+   conformer is not a useful QM starting point. Clear that option only if you already know you do
+   not want OpenBabel to build a conformer here.</p>
 <p>For a publication or a reproducible calculation, record the force field and version used by
    OpenBabel alongside the file. A conformer is a starting geometry, not a unique answer: a
    different force field or starting conformer can produce a different local minimum.</p>
@@ -76,6 +78,20 @@ PRESET_EXTRAS = {
   <li>If the molecule is flexible, generate more than one conformer or use a dedicated conformer
       search rather than relying on a single force-field minimum.</li>
 </ul>
+<h2>Worked example</h2>
+<p>Paste ethanol, <code>CCO</code>, with 3D coordinates enabled. The converter returns an XYZ whose
+   first line is 9 (two carbons, one oxygen and six explicit hydrogens), followed by a comment line
+   and nine coordinate lines — for example:</p>
+<pre><code>9
+
+C          0.92881        0.04713       -0.03648
+C          2.44310        0.04765       -0.04370
+O          2.92479        0.85404       -1.10851
+…</code></pre>
+<p>There are no bond lines; charge and multiplicity still belong in your QM input deck. The
+   coordinates are one force-field conformer, not a unique global minimum — record the toolkit if
+   you need a reproducible starting geometry. For aspirin,
+   <code>CC(=O)Oc1ccccc1C(=O)O</code>, the same path returns an XYZ with atom count 21.</p>
 <h2>Frequently asked questions</h2>
 <h3>Is this a conformer ensemble?</h3>
 <p>No. The converter writes one low-energy conformer. Use a conformer generator if you need to
@@ -166,7 +182,8 @@ PRESET_EXTRAS = {
 <p>Aspirin has the SMILES <code>CC(=O)Oc1ccccc1C(=O)O</code> and the InChIKey
    <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. The same key is returned by PubChem and ChEMBL for
    the same structure, which is why it is useful as a join key between databases. The key does not
-   tell you the molecular formula or the name; keep those in separate columns.</p>
+   tell you the molecular formula or the name; keep those in separate columns. If you need the full
+   layered InChI instead, use <a href="/smiles-to-inchi">SMILES to InChI</a>.</p>
 <h2>Frequently asked questions</h2>
 <h3>Does the key include stereochemistry?</h3>
 <p>Yes, in the second block. Two enantiomers have the same skeleton block but different full

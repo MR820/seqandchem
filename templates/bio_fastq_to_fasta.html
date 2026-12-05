@@ -1,4 +1,5 @@
 {% extends "bio_tool.html" %}
+{% block lead %}Strip per-base quality scores from FASTQ reads and keep clean FASTA sequences for alignment, assembly or BLAST. Headers stay (with @ changed to &gt;); the sequence is unchanged; the + line and the quality string are discarded. This is the one-way cleanup after you already have reads — not the <a href="/bio/fasta-to-fastq">placeholder FASTA→FASTQ tool</a>, and not a trimmer or adapter remover.{% endblock %}
 {% block prose %}
 <div class="prose">
   <h2>What this FASTQ to FASTA converter does</h2>
@@ -29,6 +30,18 @@
       <tr><td>Second header line (<code>+</code>)</td><td>Discarded</td></tr>
     </tbody>
   </table>
+
+  <h2>Worked example</h2>
+  <p>Load example pastes a single four-line FASTQ record for
+     <code>ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code> with a matching run of I qualities. The
+     converter returns:</p>
+  <pre><code>&gt;read1
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code></pre>
+  <p>A two-record FASTQ (<code>@r1</code> / ATGC and <code>@r2</code> / GGGG) returns
+     <code>&gt;r1</code> and <code>&gt;r2</code> in that order with the qualities removed. A record
+     whose quality string is the wrong length is rejected (for example sequence ATGC with quality
+     II fails with sequence length 4, quality length 2). Keep the original FASTQ if you may need
+     the scores again.</p>
 
   <h2>Supported FASTQ variants</h2>
   <p>The converter reads standard four-line FASTQ: header, sequence, a line starting with

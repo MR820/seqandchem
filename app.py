@@ -506,8 +506,19 @@ PAGE_META.update({
         "description": "Convert a SMILES string to standard InChI and InChIKey online. "
                        "Canonical, IUPAC-standard identifier for database lookup and deduplication.",
         "h1": "SMILES to InChI Converter",
-        "lead": "Turn a SMILES string into a standard InChI — the canonical, IUPAC-maintained "
-                "identifier used by PubChem, ChEMBL and patent databases.",
+        "lead": "Turn a SMILES string into a standard InChI — the layered, canonical IUPAC "
+                "identifier used for registration, deduplication and database lookup. Different "
+                "valid SMILES for the same structure produce the same InChI. This page returns the "
+                "full InChI string, not the 27-character InChIKey hash; use SMILES to InChIKey when "
+                "you only need the key, or InChI to SMILES when you already have an InChI and need "
+                "an editable structure line.",
+        "lead_html": "Turn a SMILES string into a standard InChI — the layered, canonical IUPAC "
+                "identifier used for registration, deduplication and database lookup. Different "
+                "valid SMILES for the same structure produce the same InChI. This page returns the "
+                "full InChI string, not the 27-character InChIKey hash; use "
+                "<a href=\"/smiles-to-inchikey\">SMILES to InChIKey</a> when you only need the key, "
+                "or <a href=\"/inchi-to-smiles\">InChI to SMILES</a> when you already have an InChI "
+                "and need an editable structure line.",
         "from_fmt": "smi", "to_fmt": "inchi",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
     },
@@ -517,8 +528,16 @@ PAGE_META.update({
         "description": "Convert InChI identifiers back to SMILES strings online with OpenBabel. "
                        "Free, instant, no registration required.",
         "h1": "InChI to SMILES Converter",
-        "lead": "Recover a usable SMILES string from an InChI identifier so you can feed it to "
-                "a viewer, editor, model or script.",
+        "lead": "Recover a usable SMILES string from an InChI so you can paste it into a viewer, "
+                "editor, model or script. Connectivity and defined stereochemistry come back; the "
+                "exact SMILES text may differ from the string that originally produced the InChI. "
+                "This page starts from InChI, not from SMILES to InChI, and it does not decode an "
+                "InChIKey — keys are one-way.",
+        "lead_html": "Recover a usable SMILES string from an InChI so you can paste it into a viewer, "
+                "editor, model or script. Connectivity and defined stereochemistry come back; the "
+                "exact SMILES text may differ from the string that originally produced the InChI. "
+                "This page starts from InChI, not from <a href=\"/smiles-to-inchi\">SMILES to InChI</a>, "
+                "and it does not decode an InChIKey — keys are one-way.",
         "from_fmt": "inchi", "to_fmt": "smi",
         "placeholder": "e.g. InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
     },
@@ -754,8 +773,12 @@ BIO_PAGES = {
         "description": "Convert FASTA sequences to FASTQ format by adding placeholder quality scores. "
                        "Free online bioinformatics converter, multi-record files supported.",
         "h1": "FASTA to FASTQ Converter",
-        "lead": "Add a uniform quality score to every base so your FASTA file becomes valid FASTQ "
-                "that any sequencing pipeline will accept.",
+        "lead": "Turn FASTA into valid FASTQ by adding a uniform placeholder quality score to every "
+                "base. Sequence letters are unchanged; headers become @ headers; each record becomes "
+                "the standard four-line FASTQ layout. This page invents qualities for pipelines that "
+                "insist on FASTQ — it is not a sequencer, and it is not the reverse converter that "
+                "strips qualities from real reads. The page always writes the character I (Phred 40 "
+                "on the Sanger / Illumina 1.8+ scale); there is no quality-score control on the widget.",
         "input_label": "FASTA input", "action": "Convert to FASTQ", "show_frame": False,
         "placeholder": ">seq1\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG",
     },
@@ -765,8 +788,11 @@ BIO_PAGES = {
         "description": "Convert FASTQ sequencing reads to FASTA by removing quality scores. "
                        "Free online bioinformatics tool, multi-record files supported.",
         "h1": "FASTQ to FASTA Converter",
-        "lead": "Strip per-base quality scores from sequencing reads and keep clean FASTA "
-                "sequences for alignment, assembly or BLAST.",
+        "lead": "Strip per-base quality scores from FASTQ reads and keep clean FASTA sequences for "
+                "alignment, assembly or BLAST. Headers stay (with @ changed to >); the sequence is "
+                "unchanged; the + line and the quality string are discarded. This is the one-way "
+                "cleanup after you already have reads — not the placeholder FASTA to FASTQ tool, "
+                "and not a trimmer or adapter remover.",
         "input_label": "FASTQ input", "action": "Convert to FASTA", "show_frame": False,
         "placeholder": "@read1\nATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG\n+\nIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
     },

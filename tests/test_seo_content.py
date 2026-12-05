@@ -396,6 +396,208 @@ def test_copy_batch_three_pages():
         assert snippet in lead
 
 
+def test_copy_batch_four_pages():
+    import json
+    import re
+
+    from markupsafe import escape
+
+    key = "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
+    skeleton, mid, proton = key.split("-")
+    head = mid[:8]
+    assert [len(skeleton), len(mid), len(proton)] == [14, 10, 1]
+    assert mid == key.split("-")[1]
+    assert head == key.split("-")[1][:8]
+    assert [ord(char) for char in mid] == [85, 72, 70, 70, 70, 65, 79, 89, 83, 65]
+    assert [ord(char) for char in head] == [85, 72, 70, 70, 70, 65, 79, 89]
+    # These spellings are the live typo and the all-F mistranscription. They must
+    # not appear as the correct second block.
+    forbidden_mid_spellings = (
+        "UHFFFAFFSA",
+        "UHFFFAFF",
+        "UHFFFFFFSA",
+        "UHFFFFFF",
+    )
+
+    pages = {
+        "/smiles-to-pdbqt": {
+            "title": "SMILES to PDBQT Converter — AutoDock Ligand Preparation",
+            "description": (
+                "Convert SMILES to PDBQT for AutoDock Vina and AutoDock 4. Generates 3D "
+                "coordinates and rotatable-bond torsions, with notes on charges, "
+                "protonation and receptor preparation."
+            ),
+            "h1": "SMILES to PDBQT Converter",
+        },
+        "/bio/fasta-to-fastq": {
+            "title": "FASTA to FASTQ Converter — Free Online Bioinformatics Tool",
+            "description": (
+                "Convert FASTA sequences to FASTQ format by adding placeholder quality scores. "
+                "Free online bioinformatics converter, multi-record files supported."
+            ),
+            "h1": "FASTA to FASTQ Converter",
+        },
+        "/bio/fastq-to-fasta": {
+            "title": "FASTQ to FASTA Converter — Free Online Bioinformatics Tool",
+            "description": (
+                "Convert FASTQ sequencing reads to FASTA by removing quality scores. "
+                "Free online bioinformatics tool, multi-record files supported."
+            ),
+            "h1": "FASTQ to FASTA Converter",
+        },
+        "/smiles-to-inchi": {
+            "title": "SMILES to InChI Converter — Free Online Chemistry Tool",
+            "description": (
+                "Convert a SMILES string to standard InChI and InChIKey online. "
+                "Canonical, IUPAC-standard identifier for database lookup and deduplication."
+            ),
+            "h1": "SMILES to InChI Converter",
+        },
+        "/inchi-to-smiles": {
+            "title": "InChI to SMILES Converter — Free Online Chemistry Tool",
+            "description": (
+                "Convert InChI identifiers back to SMILES strings online with OpenBabel. "
+                "Free, instant, no registration required."
+            ),
+            "h1": "InChI to SMILES Converter",
+        },
+        "/smiles-to-inchikey": {
+            "title": "SMILES to InChIKey Converter — 27-Character Compound Key",
+            "description": (
+                "Convert SMILES directly to the 27-character InChIKey hash online. Ideal for "
+                "database keys and structure lookup."
+            ),
+            "h1": "SMILES to InChIKey Converter",
+        },
+        "/smiles-to-xyz": {
+            "title": "SMILES to XYZ Converter — 3D Coordinates for QM",
+            "description": (
+                "Convert SMILES to XYZ coordinate files with generated 3D geometry. Ready as "
+                "input for quantum chemistry calculations."
+            ),
+            "h1": "SMILES to XYZ Converter",
+        },
+        "/xyz-to-sdf": {
+            "title": "XYZ to SDF Converter — Add Bonds to Coordinates",
+            "description": (
+                "Convert XYZ coordinate files to SDF online. Bonds are inferred from geometry "
+                "so the result opens as a proper structure."
+            ),
+            "h1": "XYZ to SDF Converter",
+        },
+    }
+    coord_faq = (
+        "The SDF includes 3D coordinates for each atom, but they are not guaranteed to match "
+        "the input XYZ line-for-line. In public checks with water and ethanol, OpenBabel "
+        "rewrote the positions while inferring bonds. If you must keep the exact input "
+        "coordinates, verify the output or use a local toolkit workflow that you have tested "
+        "for that guarantee."
+    )
+
+    client = app_module.app.test_client()
+
+    def faq_page(html):
+        blocks = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+        )
+        pages_ld = [json.loads(block) for block in blocks if '"FAQPage"' in block]
+        assert len(pages_ld) == 1
+        return pages_ld[0]
+
+    def visible_answer(html, question):
+        match = re.search(
+            r"<h3>" + re.escape(question) + r"</h3>\s*<p>(.*?)</p>", html, re.S
+        )
+        assert match, question
+        return re.sub(r"\s+", " ", match.group(1)).strip()
+
+    for path, meta in pages.items():
+        html = client.get(path).data.decode()
+        shown_title = escape(meta["title"])
+        shown_description = escape(meta["description"])
+        assert f"<title>{shown_title}</title>" in html
+        assert f'<meta property="og:title" content="{shown_title}">' in html
+        assert f'<meta name="twitter:title" content="{shown_title}">' in html
+        assert f'<meta name="description" content="{shown_description}">' in html
+        assert f'<meta property="og:description" content="{shown_description}">' in html
+        assert f'<meta name="twitter:description" content="{shown_description}">' in html
+        assert f'<link rel="canonical" href="http://localhost{path}">' in html
+        assert f'<h1 class="page-title">{meta["h1"]}</h1>' in html
+
+    pdbqt = client.get("/smiles-to-pdbqt").data.decode()
+    assert "5 active torsions" in pdbqt and "TORSDOF 4" in pdbqt
+    assert "+0.000" in pdbqt
+    assert 'href="/smiles-to-mol2">MOL2 export for modelling</a>' in pdbqt
+    assert 'href="/3d">interactive 3D viewer</a>' in pdbqt
+    assert len(faq_page(pdbqt)["mainEntity"]) == 6
+
+    fasta = client.get("/bio/fasta-to-fastq").data.decode()
+    fasta_text = re.sub(r"\s+", " ", fasta)
+    assert "by default" not in fasta_text.lower()
+    assert "The page always writes the character I" in fasta_text
+    assert "The widget does not offer another quality character." in fasta_text
+    seq = "ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG"
+    assert len(seq) == 39
+    assert "I" * 39 in fasta
+    assert 'href="/bio/fastq-to-fasta">the reverse converter that strips qualities from real reads</a>' in fasta
+    assert len(faq_page(fasta)["mainEntity"]) == 6
+
+    fastq = client.get("/bio/fastq-to-fasta").data.decode()
+    assert "&gt;read1" in fastq
+    assert "sequence length 4, quality length 2" in fastq
+    assert 'href="/bio/fasta-to-fastq">placeholder FASTA→FASTQ tool</a>' in fastq
+    assert len(faq_page(fastq)["mainEntity"]) == 6
+
+    smiles_inchi = client.get("/smiles-to-inchi").data.decode()
+    assert "O=C(C)Oc1ccccc1C(=O)O" in smiles_inchi
+    assert f"The matching InChIKey is <code>{key}</code>" in smiles_inchi
+    assert 'href="/smiles-to-inchikey">SMILES to InChIKey</a>' in smiles_inchi
+    assert len(faq_page(smiles_inchi)["mainEntity"]) == 6
+
+    inchi_smiles = client.get("/inchi-to-smiles").data.decode()
+    assert "The converter returns <code>CC(=O)Oc1ccccc1C(=O)O</code>" in inchi_smiles
+    assert "Enabling Canonicalize for this" in inchi_smiles
+    assert 'href="/smiles-to-inchi">SMILES to InChI</a>' in inchi_smiles
+    assert len(faq_page(inchi_smiles)["mainEntity"]) == 6
+
+    inchikey = client.get("/smiles-to-inchikey").data.decode()
+    assert mid in inchikey and head in inchikey
+    assert f"<code>{mid}</code> (10)" in inchikey
+    assert f"<code>{head}</code> is the usual eight-character hash" in inchikey
+    assert "The second block is 10 characters" in inchikey
+    assert "8 characters" not in inchikey
+    assert "is a check character" not in inchikey
+    assert "not a check character" in inchikey
+    assert "protonation flag" in inchikey
+    for spelling in forbidden_mid_spellings:
+        assert spelling not in inchikey
+    prose = PRESETS["smiles-to-inchikey"]["prose"]
+    assert mid in prose and head in prose
+    assert mid == key.split("-")[1] and head == key.split("-")[1][:8]
+    for spelling in forbidden_mid_spellings:
+        assert spelling not in prose
+    assert len(faq_page(inchikey)["mainEntity"]) == 6
+
+    xyz = client.get("/smiles-to-xyz").data.decode()
+    assert "atom count 21" in xyz
+    assert "0.92881" in xyz
+    assert 'href="/3d">interactive 3D viewer</a>' in xyz
+
+    sdf = client.get("/xyz-to-sdf").data.decode()
+    lowered = sdf.lower()
+    assert "preserved exactly" not in lowered
+    assert "exactly as they appear" not in lowered
+    assert "same coordinates" not in lowered
+    assert "0.117300" in sdf and "3 atoms and 2 bonds" in sdf
+    assert visible_answer(sdf, "Are the coordinates preserved?") == coord_faq
+    sdf_json = next(
+        q["acceptedAnswer"]["text"] for q in faq_page(sdf)["mainEntity"]
+        if q["name"] == "Are the coordinates preserved?"
+    )
+    assert sdf_json == coord_faq
+    assert len(faq_page(sdf)["mainEntity"]) == 6
+
+
 def test_error_pages_skip_cloudflare_analytics(monkeypatch):
     monkeypatch.setattr(app_module, "CF_BEACON_TOKEN", "test-token")
     client = app_module.app.test_client()

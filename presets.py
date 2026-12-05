@@ -673,8 +673,18 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "SMILES to XYZ Converter — 3D Coordinates for QM",
         "description": "Convert SMILES to XYZ coordinate files with generated 3D geometry. Ready as "
                        "input for quantum chemistry calculations.",
-        "lead": "Generate a 3D starting geometry from SMILES in the plain XYZ format that quantum "
-                "chemistry packages accept.",
+        "lead": "Generate a 3D starting geometry from SMILES as a plain XYZ coordinate file for "
+                "quantum-chemistry packages. The page runs a force-field optimisation (3D "
+                "coordinates is enabled by default) and writes atom count, a comment line and "
+                "element + x/y/z lines — with no bonds, charge or multiplicity. This is a starting "
+                "geometry for a QM input deck, not the interactive 3D viewer and not an SDF with "
+                "a bond table.",
+        "lead_html": "Generate a 3D starting geometry from SMILES as a plain XYZ coordinate file for "
+                "quantum-chemistry packages. The page runs a force-field optimisation (3D "
+                "coordinates is enabled by default) and writes atom count, a comment line and "
+                "element + x/y/z lines — with no bonds, charge or multiplicity. This is a starting "
+                "geometry for a QM input deck, not the <a href=\"/3d\">interactive 3D viewer</a> "
+                "and not an SDF with a bond table.",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
         "prose": """
 <h2>Why XYZ for quantum chemistry?</h2>
@@ -1236,8 +1246,17 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "SMILES to InChIKey Converter — 27-Character Compound Key",
         "description": "Convert SMILES directly to the 27-character InChIKey hash online. Ideal for "
                        "database keys and structure lookup.",
-        "lead": "Skip the InChI step and go straight from SMILES to the fixed-length InChIKey used by "
-                "PubChem, ChEMBL and Wikidata.",
+        "lead": "Go straight from a SMILES string to the fixed-length, case-sensitive InChIKey used by "
+                "PubChem, ChEMBL and Wikidata. The converter builds the standard InChI internally and "
+                "returns only the 27-character key. Use SMILES to InChI when you need the layered "
+                "identifier itself, or InChI to InChIKey when you already have an InChI. The key "
+                "cannot be decoded back into a structure — keep the SMILES or InChI alongside it.",
+        "lead_html": "Go straight from a SMILES string to the fixed-length, case-sensitive InChIKey used by "
+                "PubChem, ChEMBL and Wikidata. The converter builds the standard InChI internally and "
+                "returns only the 27-character key. Use <a href=\"/smiles-to-inchi\">SMILES to InChI</a> "
+                "when you need the layered identifier itself, or "
+                "<a href=\"/inchi-to-inchikey\">InChI to InChIKey</a> when you already have an InChI. "
+                "The key cannot be decoded back into a structure — keep the SMILES or InChI alongside it.",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
         "prose": """
 <h2>What this SMILES to InChIKey converter does</h2>
@@ -1255,19 +1274,8 @@ print(Chem.MolToSmiles(mol))</code></pre>
    on how the SMILES was written.</p>
 
 <h2>What the three blocks mean</h2>
-<table>
-  <thead>
-    <tr><th>Block</th><th>Length</th><th>Encodes</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>First</td><td>14 characters</td><td>Molecular skeleton: connectivity and formula</td></tr>
-    <tr><td>Second</td><td>8 characters</td><td>Stereochemistry, charge and isotope layers</td></tr>
-    <tr><td>Check</td><td>1 character</td><td>Check character</td></tr>
-  </tbody>
-</table>
-<p>For aspirin, the SMILES <code>CC(=O)Oc1ccccc1C(=O)O</code> gives the InChIKey
-   <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. Two molecules with the same first block but a
-   different second block are constitutional isomers or differ in stereo, charge or isotopes.</p>
+<p>An InChIKey has three blocks separated by hyphens, in the pattern AAAAAAAAAAAAAA-BBBBBBBBFV-P. The first block (14 characters) is a hash of the molecular skeleton: connectivity and formula. The second block is 10 characters: the first eight hash the stereochemistry, charge and isotope layers; the ninth character is S for a standard InChI; the tenth is the InChI version (A for version 1). The final character is a protonation flag, not a check character: N means a neutral structure (0 protons). Two molecules with the same first block but different second blocks are constitutional isomers or differ in stereo, charge or isotopes.</p>
+<p>For aspirin, the SMILES <code>CC(=O)Oc1ccccc1C(=O)O</code> gives <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. Split on the hyphens, that is <code>BSYNRYMUTXBXSQ</code> (14), <code>UHFFFAOYSA</code> (10) and <code>N</code> (1). In the second block, <code>UHFFFAOY</code> is the usual eight-character hash for a form with no stereochemistry and no isotopes; S marks a standard InChI and A is version 1.</p>
 
 <h2>Where InChIKeys are used</h2>
 <ul>
@@ -1408,8 +1416,12 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "XYZ to SDF Converter — Add Bonds to Coordinates",
         "description": "Convert XYZ coordinate files to SDF online. Bonds are inferred from geometry "
                        "so the result opens as a proper structure.",
-        "lead": "XYZ gives you coordinates only. SDF adds the atom-to-atom bonding that most viewers "
-                "and databases need to render and index the structure.",
+        "lead": "XYZ stores coordinates only. This converter infers bonds from distances and valence "
+                "and writes an SDF with an explicit atom and bond table so viewers and editors can "
+                "open the geometry. Bond orders are a heuristic, not a guarantee — check aromatic "
+                "rings and unusual valences. Do not assume the written SDF coordinates are a "
+                "byte-for-byte copy of the input XYZ; the public converter may rewrite positions "
+                "while inferring connectivity.",
         "placeholder": "Paste XYZ coordinates or upload a .xyz file",
         "prose": """
 <h2>What this XYZ to SDF converter does</h2>
@@ -1433,7 +1445,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
     <tr><th>Information</th><th>Result</th></tr>
   </thead>
   <tbody>
-    <tr><td>Atom coordinates</td><td>Preserved exactly</td></tr>
+    <tr><td>Atom coordinates</td><td>Written into the SDF, but not guaranteed identical to the input XYZ; the toolkit may rewrite positions while perceiving bonds</td></tr>
     <tr><td>Element symbols</td><td>Preserved</td></tr>
     <tr><td>Connectivity</td><td>Inferred from geometry</td></tr>
     <tr><td>Bond orders</td><td>Inferred from valence</td></tr>
@@ -1451,18 +1463,25 @@ print(Chem.MolToSmiles(mol))</code></pre>
 </ul>
 
 <h2>Worked example</h2>
-<p>A water molecule in XYZ has three atoms and no bonds. The converter infers two O–H bonds and
-   writes an SDF record with the same coordinates. For an organic molecule, check the bond orders
-   after conversion, especially around aromatic rings and charged groups; the geometry alone does
-   not define them.</p>
+<p>A water XYZ with three atoms and no bonds:</p>
+<pre><code>3
+water
+O  0.000000  0.000000  0.117300
+H  0.000000  0.757200 -0.469200
+H  0.000000 -0.757200 -0.469200</code></pre>
+<p>converts to an SDF record with 3 atoms and 2 bonds (two O–H single bonds). Connectivity is
+   inferred as expected for this geometry. The coordinate numbers in the SDF are not the same as
+   the three input lines above — pairwise distances shifted slightly in the public API check — so
+   treat the SDF as a bonded structure derived from the XYZ, then verify geometry if exact input
+   coordinates matter. For an organic molecule, also check bond orders around aromatic rings and
+   charged groups.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Does XYZ contain bond information?</h3>
 <p>No. XYZ stores only atom coordinates. The converter infers bonds from distances and valence,
    which is why the result should be checked for unusual geometries.</p>
 <h3>Are the coordinates preserved?</h3>
-<p>Yes — the atom coordinates are written into the SDF record exactly as they appear in the XYZ
-   file.</p>
+<p>The SDF includes 3D coordinates for each atom, but they are not guaranteed to match the input XYZ line-for-line. In public checks with water and ethanol, OpenBabel rewrote the positions while inferring bonds. If you must keep the exact input coordinates, verify the output or use a local toolkit workflow that you have tested for that guarantee.</p>
 <h3>Why are the bond orders wrong?</h3>
 <p>Bond orders are inferred heuristically. A partially optimised geometry, a metal complex or an
    unusual valence can produce the wrong result. Check the structure and correct it in an editor
@@ -1479,7 +1498,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does XYZ contain bond information?","acceptedAnswer":{"@type":"Answer","text":"No. XYZ stores only atom coordinates. The converter infers bonds from distances and valence, which is why the result should be checked for unusual geometries."}},
-{"@type":"Question","name":"Are the coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"Yes, the atom coordinates are written into the SDF record exactly as they appear in the XYZ file."}},
+{"@type":"Question","name":"Are the coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"The SDF includes 3D coordinates for each atom, but they are not guaranteed to match the input XYZ line-for-line. In public checks with water and ethanol, OpenBabel rewrote the positions while inferring bonds. If you must keep the exact input coordinates, verify the output or use a local toolkit workflow that you have tested for that guarantee."}},
 {"@type":"Question","name":"Why are the bond orders wrong?","acceptedAnswer":{"@type":"Answer","text":"Bond orders are inferred heuristically. A partially optimised geometry, a metal complex or an unusual valence can produce the wrong result. Check the structure and correct it in an editor if needed."}},
 {"@type":"Question","name":"What about charge and multiplicity?","acceptedAnswer":{"@type":"Answer","text":"XYZ has nowhere to store them. Add the charge and multiplicity in your downstream calculation or modelling input; the converter does not infer them."}},
 {"@type":"Question","name":"Can I convert a multi-frame XYZ file?","acceptedAnswer":{"@type":"Answer","text":"The converter processes the records it reads; for a trajectory with many frames, split the frames and convert them separately or use a script with the API."}},
@@ -1592,8 +1611,19 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "description": "Convert SMILES to PDBQT for AutoDock Vina and AutoDock 4. Generates 3D "
                        "coordinates and rotatable-bond torsions, with notes on charges, "
                        "protonation and receptor preparation.",
-        "lead": "Prepare a ligand for AutoDock Vina: paste a SMILES, generate 3D coordinates and "
-                "download a PDBQT file. Check the torsions, protonation and charges before docking.",
+        "lead": "Prepare a small-molecule ligand for AutoDock 4 or AutoDock Vina: paste a SMILES, "
+                "generate 3D coordinates, and download a PDBQT file with AutoDock atom types and a "
+                "rotatable-bond tree. This page is ligand preparation in PDBQT form, not a MOL2 "
+                "export for modelling, not the interactive 3D viewer, and not receptor preparation. "
+                "Check the torsions, the protonation state and the charges before you dock — "
+                "OpenBabel may leave the charge column at zero.",
+        "lead_html": "Prepare a small-molecule ligand for AutoDock 4 or AutoDock Vina: paste a SMILES, "
+                "generate 3D coordinates, and download a PDBQT file with AutoDock atom types and a "
+                "rotatable-bond tree. This page is ligand preparation in PDBQT form, not a "
+                "<a href=\"/smiles-to-mol2\">MOL2 export for modelling</a>, not the "
+                "<a href=\"/3d\">interactive 3D viewer</a>, and not receptor preparation. "
+                "Check the torsions, the protonation state and the charges before you dock — "
+                "OpenBabel may leave the charge column at zero.",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
         "gen3d_default": True,
         "prose": """
@@ -1641,6 +1671,16 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>A ligand with no rotatable bonds has TORSDOF 0 and docks as a rigid body. A flexible ligand has
    one torsion per rotatable bond; too many torsions increase the search space and can slow the
    docking run.</p>
+
+<h2>Worked example</h2>
+<p>Load example pastes the aspirin SMILES <code>CC(=O)Oc1ccccc1C(=O)O</code>. With 3D coordinates
+   enabled (the page default), the converter returns a PDBQT that includes ROOT and BRANCH records,
+   AutoDock atom types such as A, C, HD and OA, and a TORSDOF line. For this molecule the file
+   remarks 5 active torsions and writes TORSDOF 4; every partial-charge field in the ATOM lines is
+   +0.000. Treat that zero-charge column as a starting point, not a finished preparation — assign
+   charges with Meeko, AutoDockTools or your docking pipeline before a production run. If you clear
+   the 3D coordinates option, the writer can still emit PDBQT, but the ATOM coordinates are flat
+   (z = 0), which is not usable for docking.</p>
 
 <h2>Receptor preparation is separate</h2>
 <p>This page prepares the ligand. The receptor also needs a PDBQT file: remove waters and
