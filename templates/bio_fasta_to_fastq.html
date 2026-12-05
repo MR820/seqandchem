@@ -1,4 +1,5 @@
 {% extends "bio_tool.html" %}
+{% block lead %}Turn FASTA into valid FASTQ by adding a uniform placeholder quality score to every base. Sequence letters are unchanged; headers become @ headers; each record becomes the standard four-line FASTQ layout. This page invents qualities for pipelines that insist on FASTQ — it is not a sequencer, and it is not <a href="/bio/fastq-to-fasta">the reverse converter that strips qualities from real reads</a>. The page always writes the character I (Phred 40 on the Sanger / Illumina 1.8+ scale); there is no quality-score control on the widget.{% endblock %}
 {% block prose %}
 <div class="prose">
   <h2>What this FASTA to FASTQ converter does</h2>
@@ -11,8 +12,9 @@
      sequence letters are not changed.</p>
 
   <h2>What quality score is used?</h2>
-  <p>By default every base gets <code>I</code>, which is Phred score 40 in the standard Sanger
-     encoding — the highest quality a typical sequencer reports. Treat these as placeholder
+  <p>Every base gets <code>I</code>, which is Phred score 40 in the standard Sanger
+     encoding — the highest quality a typical sequencer reports. The widget does not offer another
+     quality character. Treat these as placeholder
      values, not real measurements. If a downstream step uses quality scores for trimming or
      variant calling, the placeholder will distort the result.</p>
   <p>FASTQ quality is encoded as ASCII: Phred 40 is the character <code>I</code> in the Sanger
@@ -32,6 +34,20 @@
       <tr><td>Quality scores</td><td>Generated as a uniform <code>I</code> per base</td></tr>
     </tbody>
   </table>
+
+  <h2>Worked example</h2>
+  <p>Load example pastes:</p>
+  <pre><code>&gt;seq1
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code></pre>
+  <p>The converter returns one FASTQ record. The header becomes <code>@seq1</code>, the 39-base
+     sequence is unchanged, the third line is <code>+</code>, and the quality string is 39 × I:</p>
+  <pre><code>@seq1
+ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
++
+IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII</code></pre>
+  <p>A two-record FASTA (<code>&gt;seq1</code> / ATGC then <code>&gt;seq2</code> / GGGG) returns two
+     FASTQ blocks in the same order, each with a four-character IIII quality string. Do not feed
+     these placeholders into variant calling or quality trimming.</p>
 
   <h2>When to use it</h2>
   <ul>

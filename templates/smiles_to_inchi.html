@@ -39,10 +39,12 @@
   </table>
 
   <h2>Worked example</h2>
-  <p>Aspirin, <code>CC(=O)Oc1ccccc1C(=O)O</code>, converts to
-     <code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code>. A
-     different SMILES for the same molecule produces the same InChI. The InChIKey for this
-     structure is <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>.</p>
+  <p>Aspirin, <code>CC(=O)Oc1ccccc1C(=O)O</code>, converts to:</p>
+  <p><code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code></p>
+  <p>An alternate SMILES for the same connectivity, <code>O=C(C)Oc1ccccc1C(=O)O</code>, returns the
+     same InChI. The matching InChIKey is <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code> — get that string from
+     <a href="/smiles-to-inchikey">SMILES to InChIKey</a> if you need the hash rather than the
+     layered identifier.</p>
 
   <h2>Salts, charges and tautomers</h2>
   <p>A salt appears as multiple components in the InChI. If you want the parent compound only,
