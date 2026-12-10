@@ -827,6 +827,193 @@ def test_copy_batch_five_pages():
         assert f"<h3>{question}</h3>" in cml
 
 
+def test_tool_pages_link_approved_guides():
+    import re
+
+    from markupsafe import escape
+
+    guide = "/guides/smiles-inchi-inchikey"
+    anchor = "SMILES vs InChI vs InChIKey"
+    sentences = {
+        "/smiles-to-inchi": (
+            "For when to choose SMILES, InChI or InChIKey — and why SMILES is a poor "
+            "database key — see SMILES vs InChI vs InChIKey."
+        ),
+        "/inchi-to-smiles": (
+            "For how InChI differs from SMILES and from the one-way InChIKey, see "
+            "SMILES vs InChI vs InChIKey."
+        ),
+        "/smiles-to-inchikey": (
+            "For why the key exists alongside InChI, and why a SMILES string is a poor "
+            "database key, see SMILES vs InChI vs InChIKey."
+        ),
+        "/inchi-to-inchikey": (
+            "For the difference between SMILES, InChI and InChIKey in a registration "
+            "pipeline, see SMILES vs InChI vs InChIKey."
+        ),
+    }
+    leads = {
+        "/smiles-to-inchi": (
+            "Turn a SMILES string into a standard InChI — the layered, canonical IUPAC "
+            "identifier used for registration, deduplication and database lookup. Different "
+            "valid SMILES for the same structure produce the same InChI. This page returns the "
+            "full InChI string, not the 27-character InChIKey hash; use SMILES to InChIKey when "
+            "you only need the key, or InChI to SMILES when you already have an InChI and need "
+            "an editable structure line. " + sentences["/smiles-to-inchi"]
+        ),
+        "/inchi-to-smiles": (
+            "Recover a usable SMILES string from an InChI so you can paste it into a viewer, "
+            "editor, model or script. Connectivity and defined stereochemistry come back; the "
+            "exact SMILES text may differ from the string that originally produced the InChI. "
+            "This page starts from InChI, not from SMILES to InChI, and it does not decode an "
+            "InChIKey — keys are one-way. " + sentences["/inchi-to-smiles"]
+        ),
+        "/smiles-to-inchikey": (
+            "Go straight from a SMILES string to the fixed-length, case-sensitive InChIKey used by "
+            "PubChem, ChEMBL and Wikidata. The converter builds the standard InChI internally and "
+            "returns only the 27-character key. Use SMILES to InChI when you need the layered "
+            "identifier itself, or InChI to InChIKey when you already have an InChI. The key "
+            "cannot be decoded back into a structure — keep the SMILES or InChI alongside it. "
+            + sentences["/smiles-to-inchikey"]
+        ),
+        "/inchi-to-inchikey": (
+            "Derive the InChIKey — a fixed 27-character, case-sensitive hash — from an InChI "
+            "string. This is not a structure-format conversion and it is not reversible: you "
+            "cannot get the InChI back from the key. Paste one InChI, or one per line, and you "
+            "get one InChIKey per line in the same order. To build an InChI from a structure "
+            "first, use SMILES to InChI; to go from a SMILES straight to a key, use SMILES to "
+            "InChIKey. " + sentences["/inchi-to-inchikey"]
+        ),
+        "/properties": (
+            "Calculate a descriptor table from a SMILES string or a structure file: molecular "
+            "weight, formula, logP, TPSA, hydrogen-bond donors and acceptors, rotatable bonds, "
+            "molar refractivity, canonical SMILES, InChI and InChIKey. Values are computed from "
+            "the structure by OpenBabel, with no database lookup. For a pass/fail Lipinski "
+            "verdict use the drug-likeness checker; for what the rule of five measures and when "
+            "to ignore it, see the practical guide to Lipinski's rule of five; for average "
+            "molecular weight and elemental composition only, use the molecular weight calculator."
+        ),
+    }
+    link_sets = {
+        "/smiles-to-inchi": [
+            ("/smiles-to-inchikey", "SMILES to InChIKey"),
+            ("/inchi-to-smiles", "InChI to SMILES"),
+            (guide, anchor),
+        ],
+        "/inchi-to-smiles": [
+            ("/smiles-to-inchi", "SMILES to InChI"),
+            (guide, anchor),
+        ],
+        "/smiles-to-inchikey": [
+            ("/smiles-to-inchi", "SMILES to InChI"),
+            ("/inchi-to-inchikey", "InChI to InChIKey"),
+            (guide, anchor),
+        ],
+        "/inchi-to-inchikey": [
+            ("/smiles-to-inchi", "SMILES to InChI"),
+            ("/smiles-to-inchikey", "SMILES to InChIKey"),
+            (guide, anchor),
+        ],
+        "/properties": [
+            ("/lipinski", "drug-likeness checker"),
+            ("/guides/lipinski-rule-of-five", "practical guide to Lipinski's rule of five"),
+            ("/formula", "molecular weight calculator"),
+        ],
+    }
+    meta = {
+        "/smiles-to-inchi": {
+            "title": "SMILES to InChI Converter — Free Online Chemistry Tool",
+            "description": (
+                "Convert a SMILES string to standard InChI and InChIKey online. "
+                "Canonical, IUPAC-standard identifier for database lookup and deduplication."
+            ),
+            "h1": "SMILES to InChI Converter",
+        },
+        "/inchi-to-smiles": {
+            "title": "InChI to SMILES Converter — Free Online Chemistry Tool",
+            "description": (
+                "Convert InChI identifiers back to SMILES strings online with OpenBabel. "
+                "Free, instant, no registration required."
+            ),
+            "h1": "InChI to SMILES Converter",
+        },
+        "/smiles-to-inchikey": {
+            "title": "SMILES to InChIKey Converter — 27-Character Compound Key",
+            "description": (
+                "Convert SMILES directly to the 27-character InChIKey hash online. Ideal for "
+                "database keys and structure lookup."
+            ),
+            "h1": "SMILES to InChIKey Converter",
+        },
+        "/inchi-to-inchikey": {
+            "title": "InChI to InChIKey Converter — Free Online Chemistry Tool",
+            "description": (
+                "Convert InChI strings into the fixed 27-character InChIKey hash, ready to "
+                "use as a database primary key or search term."
+            ),
+            "h1": "InChI to InChIKey Converter",
+        },
+        "/properties": {
+            "title": "Molecular Property Calculator — MW, logP, TPSA, HBD, HBA",
+            "description": (
+                "Calculate molecular weight, logP, TPSA, hydrogen bond donors and "
+                "acceptors, rotatable bonds, InChI and InChIKey from SMILES or a structure "
+                "file. Includes descriptor definitions and a worked example."
+            ),
+            "h1": "Molecular Property Calculator",
+        },
+    }
+
+    client = app_module.app.test_client()
+
+    def lead_html(html):
+        match = re.search(r'<p class="lead">(.*?)</p>', html, re.S)
+        assert match, "missing lead"
+        return match.group(1)
+
+    def lead_text(fragment):
+        text = re.sub(r"<[^>]+>", "", fragment)
+        return re.sub(r"\s+", " ", text).strip()
+
+    for path, expected in leads.items():
+        html = client.get(path).data.decode()
+        fragment = lead_html(html)
+        text = lead_text(fragment)
+        assert text == expected
+        assert text.endswith(sentences[path] if path != "/properties" else (
+            "For a pass/fail Lipinski verdict use the drug-likeness checker; for what the "
+            "rule of five measures and when to ignore it, see the practical guide to "
+            "Lipinski's rule of five; for average molecular weight and elemental composition "
+            "only, use the molecular weight calculator."
+        ))
+        anchors = re.findall(r'<a href="([^"]+)">([^<]+)</a>', fragment)
+        assert anchors == link_sets[path]
+        shown_title = escape(meta[path]["title"])
+        shown_description = escape(meta[path]["description"])
+        assert f"<title>{shown_title}</title>" in html
+        assert f'<meta property="og:title" content="{shown_title}">' in html
+        assert f'<meta name="twitter:title" content="{shown_title}">' in html
+        assert f'<meta name="description" content="{shown_description}">' in html
+        assert f'<meta property="og:description" content="{shown_description}">' in html
+        assert f'<meta name="twitter:description" content="{shown_description}">' in html
+        assert f'<link rel="canonical" href="http://localhost{path}">' in html
+        assert f'<h1 class="page-title">{meta[path]["h1"]}</h1>' in html
+        if path == "/properties":
+            assert html.count('href="/guides/lipinski-rule-of-five"') == 1
+            assert 'href="/guides/smiles-inchi-inchikey"' not in html
+            assert 'href="/guides/molecular-weight-average-vs-monoisotopic"' not in html
+        else:
+            assert html.count(f'href="{guide}"') == 1
+            assert "wrong thing to store" not in html
+            more = html.split("More converters", 1)[1]
+            assert guide not in more
+
+    assert "also output InChIKey" not in leads["/smiles-to-inchi"]
+    assert "returns the full InChI string, not the 27-character InChIKey hash" in (
+        leads["/smiles-to-inchi"]
+    )
+
+
 def test_error_pages_skip_cloudflare_analytics(monkeypatch):
     monkeypatch.setattr(app_module, "CF_BEACON_TOKEN", "test-token")
     client = app_module.app.test_client()

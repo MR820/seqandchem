@@ -221,13 +221,16 @@ PRESETS = {
                 "cannot get the InChI back from the key. Paste one InChI, or one per line, and you "
                 "get one InChIKey per line in the same order. To build an InChI from a structure "
                 "first, use SMILES to InChI; to go from a SMILES straight to a key, use SMILES to "
-                "InChIKey.",
+                "InChIKey. For the difference between SMILES, InChI and InChIKey in a registration "
+                "pipeline, see SMILES vs InChI vs InChIKey.",
         "lead_html": "Derive the InChIKey — a fixed 27-character, case-sensitive hash — from an InChI "
                 "string. This is not a structure-format conversion and it is not reversible: you "
                 "cannot get the InChI back from the key. Paste one InChI, or one per line, and you "
                 "get one InChIKey per line in the same order. To build an InChI from a structure "
                 "first, use <a href=\"/smiles-to-inchi\">SMILES to InChI</a>; to go from a SMILES "
-                "straight to a key, use <a href=\"/smiles-to-inchikey\">SMILES to InChIKey</a>.",
+                "straight to a key, use <a href=\"/smiles-to-inchikey\">SMILES to InChIKey</a>. "
+                "For the difference between SMILES, InChI and InChIKey in a registration pipeline, "
+                "see <a href=\"/guides/smiles-inchi-inchikey\">SMILES vs InChI vs InChIKey</a>.",
         "placeholder": "e.g. InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
         "prose": """
 <h2>What this InChI to InChIKey converter does</h2>
@@ -1339,13 +1342,17 @@ print(Chem.MolToSmiles(mol))</code></pre>
                 "PubChem, ChEMBL and Wikidata. The converter builds the standard InChI internally and "
                 "returns only the 27-character key. Use SMILES to InChI when you need the layered "
                 "identifier itself, or InChI to InChIKey when you already have an InChI. The key "
-                "cannot be decoded back into a structure — keep the SMILES or InChI alongside it.",
+                "cannot be decoded back into a structure — keep the SMILES or InChI alongside it. "
+                "For why the key exists alongside InChI, and why a SMILES string is a poor database "
+                "key, see SMILES vs InChI vs InChIKey.",
         "lead_html": "Go straight from a SMILES string to the fixed-length, case-sensitive InChIKey used by "
                 "PubChem, ChEMBL and Wikidata. The converter builds the standard InChI internally and "
                 "returns only the 27-character key. Use <a href=\"/smiles-to-inchi\">SMILES to InChI</a> "
                 "when you need the layered identifier itself, or "
                 "<a href=\"/inchi-to-inchikey\">InChI to InChIKey</a> when you already have an InChI. "
-                "The key cannot be decoded back into a structure — keep the SMILES or InChI alongside it.",
+                "The key cannot be decoded back into a structure — keep the SMILES or InChI alongside it. "
+                "For why the key exists alongside InChI, and why a SMILES string is a poor database key, "
+                "see <a href=\"/guides/smiles-inchi-inchikey\">SMILES vs InChI vs InChIKey</a>.",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
         "prose": """
 <h2>What this SMILES to InChIKey converter does</h2>
