@@ -1021,3 +1021,54 @@ def test_error_pages_skip_cloudflare_analytics(monkeypatch):
     for path in ("/no-such-page", "/panel/"):
         body = client.get(path).data.decode()
         assert "cloudflareinsights" not in body
+
+
+def test_homepage_links_mol2_to_smiles_without_changing_metadata():
+    import re
+
+    from markupsafe import escape
+
+    title = "SeqChem — Free Chemistry & Bioinformatics Tools"
+    description = (
+        "Free online chemistry and bioinformatics tools: convert SMILES, InChI, "
+        "MOL and SDF, compute properties, draw structures and process FASTA/FASTQ."
+    )
+    popular = [
+        '<li><a href="/smiles-to-inchi">SMILES to InChI converter</a> — canonical IUPAC identifier</li>',
+        '<li><a href="/inchi-to-smiles">InChI to SMILES converter</a> — recover an editable SMILES</li>',
+        '<li><a href="/sdf-to-smiles">SDF to SMILES converter</a> — flatten a compound library</li>',
+        '<li><a href="/mol-to-smiles">MOL to SMILES converter</a> — single-molecule MOL files</li>',
+        '<li><a href="/smiles-to-sdf">SMILES to SDF converter</a> — with 3D coordinates</li>',
+        '<li><a href="/smiles-to-png">SMILES to PNG</a> — structure images</li>',
+        '<li><a href="/lipinski">Lipinski rule of five calculator</a> — drug-likeness check</li>',
+        '<li><a href="/smiles-to-mol">SMILES to MOL converter</a> — open structures in ChemDraw / Marvin</li>',
+        '<li><a href="/pdb-to-smiles">PDB to SMILES converter</a> — extract ligands from crystal structures</li>',
+        '<li><a href="/smiles-to-pdbqt">SMILES to PDBQT converter</a> — AutoDock / Vina ligand preparation</li>',
+        '<li><a href="/protein-molecular-weight-calculator">Protein molecular weight calculator</a> — sequence to kDa</li>',
+        '<li><a href="/dna-molecular-weight-calculator">DNA molecular weight calculator</a> — ssDNA, dsDNA and RNA</li>',
+        '<li><a href="/primer-tm-calculator">Primer Tm calculator</a> — melting temperature and GC content</li>',
+        '<li><a href="/codon-chart">Codon chart</a> — printable genetic code reference</li>',
+        '<li><a href="/mol2-to-smiles">MOL2 to SMILES converter</a> — Tripos MOL2 files from docking and modelling tools</li>',
+        '<li><a href="/convert">All 27 converters</a></li>',
+    ]
+
+    client = app_module.app.test_client()
+    html = client.get("/").data.decode()
+    shown_title = escape(title)
+    shown_description = escape(description)
+    assert f"<title>{shown_title}</title>" in html
+    assert "<h1>Free online chemistry and sequence tools</h1>" in html
+    assert '<link rel="canonical" href="http://localhost">' in html
+    assert '<meta name="robots" content="index,follow">' in html
+    assert f'<meta name="description" content="{shown_description}">' in html
+    assert f'<meta property="og:title" content="{shown_title}">' in html
+    assert f'<meta property="og:description" content="{shown_description}">' in html
+    assert '<meta property="og:url" content="http://localhost">' in html
+    assert f'<meta name="twitter:title" content="{shown_title}">' in html
+    assert f'<meta name="twitter:description" content="{shown_description}">' in html
+    assert html.count('href="/mol2-to-smiles"') == 1
+
+    start = html.index("<h2>Popular conversions</h2>")
+    end = html.index("<h2>Guides</h2>")
+    items = re.findall(r"<li>.*?</li>", html[start:end])
+    assert items == popular
