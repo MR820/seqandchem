@@ -598,6 +598,235 @@ def test_copy_batch_four_pages():
     assert len(faq_page(sdf)["mainEntity"]) == 6
 
 
+def test_copy_batch_five_pages():
+    import html as html_lib
+    import json
+    import re
+
+    from markupsafe import escape
+
+    pages = {
+        "/smiles-to-cml": {
+            "title": "SMILES to CML Converter — Chemical Markup Language",
+            "description": (
+                "Convert SMILES to CML (Chemical Markup Language) XML online. CML is the "
+                "XML standard for chemical data interchange."
+            ),
+            "h1": "SMILES to CML Converter",
+        },
+        "/cml-to-smiles": {
+            "title": "CML to SMILES Converter — Chemical Markup Language",
+            "description": (
+                "Convert Chemical Markup Language (CML) XML files to SMILES strings online. "
+                "Useful for ELN exports, instrument data and chemistry XML pipelines."
+            ),
+            "h1": "CML to SMILES Converter",
+        },
+        "/mol-to-sdf": {
+            "title": "MOL to SDF Converter — Add SDF Record Separator",
+            "description": (
+                "Convert MOL files to SDF format online, adding the record delimiter needed "
+                "by SDF-aware tools."
+            ),
+            "h1": "MOL to SDF Converter",
+        },
+        "/sdf-to-mol": {
+            "title": "SDF to MOL Converter — Split Structure Files",
+            "description": (
+                "Convert SDF files to individual MOL files online. Each record becomes one "
+                "MOL structure."
+            ),
+            "h1": "SDF to MOL Converter",
+        },
+    }
+    cml_coord = (
+        "Yes. The CML document includes atom coordinates. In public checks the attributes "
+        "are x3, y3 and z3 rather than a flat x2/y2 layout, with or without the 3D "
+        "coordinates option enabled. Treat them as toolkit-generated positions for "
+        "interchange, then validate against the schema your downstream application expects."
+    )
+    mol_coord = (
+        "The SDF includes coordinates in the atom block, but they are not guaranteed to be "
+        "identical to the input MOL. In public checks with a water MOL at the origin and with "
+        "the site's aspirin example, OpenBabel rewrote the positions in the result. If you "
+        "must keep exact input coordinates, verify the file or use a local toolkit workflow "
+        "you have tested for that guarantee."
+    )
+    sdf_coord = (
+        "The MOL block includes coordinates, but they are not guaranteed to match the SDF "
+        "atom block exactly. Public checks with water and multi-record inputs showed rewritten "
+        "positions in the result. Verify the output if exact coordinates matter."
+    )
+    sdf_props = (
+        "Property blocks such as > <Name> are not kept as SDF data fields. A value may still "
+        "appear as the MOL title line (for example a Name of water becoming the header). Keep "
+        "the SDF if annotations are the system of record, or join MOL output back to the source "
+        "by record order."
+    )
+    sdf_multi = (
+        "Each SDF record becomes its own structure block, in the same order as the source. For "
+        "more than one record, inspect the output: blocks may be separated by $$$$ even though "
+        "this page's job is MOL-oriented packaging. Split on MOL headers or $$$$ if you need "
+        "separate files."
+    )
+    coordinate_claims = (
+        "carried exactly",
+        "coordinates are preserved",
+        "coordinates are carried",
+        "coordinates are retained",
+        "preserved exactly",
+        "are carried into",
+    )
+    chemical_reasons = (
+        "minimised",
+        "minimized",
+        "force field",
+        "force-field",
+        "bond length",
+        "because the geometry",
+        "because openbabel",
+    )
+
+    client = app_module.app.test_client()
+
+    def faq_pages(html):
+        blocks = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+        )
+        return [json.loads(block) for block in blocks if '"FAQPage"' in block]
+
+    def visible_answer(html, question):
+        match = re.search(
+            r"<h3>" + re.escape(question) + r"</h3>\s*<p>(.*?)</p>", html, re.S
+        )
+        assert match, question
+        text = html_lib.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+        return re.sub(r"\s+", " ", text).strip()
+
+    def json_answer(page_ld, name):
+        return next(
+            q["acceptedAnswer"]["text"]
+            for q in page_ld["mainEntity"]
+            if q["name"] == name
+        )
+
+    rendered = {}
+    for path, meta in pages.items():
+        html = client.get(path).data.decode()
+        rendered[path] = html
+        shown_title = escape(meta["title"])
+        shown_description = escape(meta["description"])
+        assert f"<title>{shown_title}</title>" in html
+        assert f'<meta property="og:title" content="{shown_title}">' in html
+        assert f'<meta name="twitter:title" content="{shown_title}">' in html
+        assert f'<meta name="description" content="{shown_description}">' in html
+        assert f'<meta property="og:description" content="{shown_description}">' in html
+        assert f'<meta name="twitter:description" content="{shown_description}">' in html
+        assert f'<link rel="canonical" href="http://localhost{path}">' in html
+        assert f'<h1 class="page-title">{meta["h1"]}</h1>' in html
+        slug = path.strip("/")
+        copy = (
+            PRESETS[slug]["lead"]
+            + PRESETS[slug].get("lead_html", "")
+            + PRESETS[slug]["prose"]
+        )
+        assert 'href="/guides' not in copy
+        assert "preview_sdf" not in copy
+        for spelling in ("modeling", "optimization", "optimizing", "oxidized", "behavior"):
+            assert spelling not in copy.lower()
+
+    smiles = rendered["/smiles-to-cml"]
+    assert not re.search(r"2D coordinates", smiles, re.I)
+    assert not re.search(r"2D layout", smiles, re.I)
+    assert "2D-only layout" in smiles
+    assert "x3, y3 and z3" in smiles
+    assert 'xmlns="http://www.xml-cml.org/schema"' in smiles
+    assert "21 atom elements" in smiles and "21 bond elements" in smiles
+    assert visible_answer(smiles, "Does the CML output include coordinates?") == cml_coord
+    smiles_ld = faq_pages(smiles)
+    assert len(smiles_ld) == 1 and len(smiles_ld[0]["mainEntity"]) == 6
+    assert json_answer(smiles_ld[0], "Does the CML output include coordinates?") == cml_coord
+    assert "x3" in cml_coord and "y3" in cml_coord and "z3" in cml_coord
+    assert "x2/y2" in cml_coord
+    assert "with or without the 3D coordinates option" in cml_coord
+
+    mol = rendered["/mol-to-sdf"]
+    mol_text = re.sub(r"\s+", " ", mol).lower()
+    for phrase in coordinate_claims:
+        assert phrase not in mol_text, phrase
+    assert "O at the origin" in mol
+    assert "3 atoms, 2 bonds" in mol
+    assert "No data fields are invented" in mol
+    assert "does not invent names, IDs or property values" in mol
+    assert "&lt;Name&gt;" not in mol and "> <Name>" not in mol
+    assert "not guaranteed to match your input MOL line-for-line" in re.sub(r"\s+", " ", mol)
+    mol_answer = visible_answer(mol, "Does it preserve coordinates?")
+    assert mol_answer == mol_coord
+    for phrase in chemical_reasons:
+        assert phrase not in mol_answer.lower()
+    mol_ld = faq_pages(mol)
+    assert len(mol_ld) == 1 and len(mol_ld[0]["mainEntity"]) == 6
+    assert json_answer(mol_ld[0], "Does it preserve coordinates?") == mol_coord
+    assert 'href="/mol-to-smiles">SMILES conversion</a>' in mol
+    assert 'href="/3d">interactive 3D viewer</a>' in mol
+
+    sdf = rendered["/sdf-to-mol"]
+    sdf_text = re.sub(r"\s+", " ", sdf).lower()
+    for phrase in coordinate_claims:
+        assert phrase not in sdf_text, phrase
+    for phrase in (
+        "separators are also removed",
+        "not a valid sdf",
+        "strips the record separator",
+        "separators are always removed",
+        "always a pure",
+    ):
+        assert phrase not in sdf_text, phrase
+    assert "do not assume a pure separator-free stream" in sdf
+    assert "without a trailing" in sdf
+    assert "M  END" in sdf
+    assert "then the second record" in sdf
+    assert "title line may read water" in sdf
+    assert "3 atoms" in sdf and "2 bonds" in sdf
+    assert visible_answer(sdf, "Are the coordinates preserved?") == sdf_coord
+    assert visible_answer(sdf, "Does it preserve SDF properties?") == sdf_props
+    assert visible_answer(sdf, "Why does the output look like several files concatenated?") == sdf_multi
+    for phrase in chemical_reasons:
+        assert phrase not in visible_answer(sdf, "Are the coordinates preserved?").lower()
+    sdf_ld = faq_pages(sdf)
+    assert len(sdf_ld) == 1 and len(sdf_ld[0]["mainEntity"]) == 6
+    assert json_answer(sdf_ld[0], "Are the coordinates preserved?") == sdf_coord
+    assert json_answer(
+        sdf_ld[0], "Does the SDF to MOL converter preserve SDF properties?"
+    ) == sdf_props
+    assert json_answer(
+        sdf_ld[0], "Why does the output look like several files concatenated?"
+    ) == sdf_multi
+    assert 'href="/mol-to-sdf">MOL→SDF</a>' in sdf
+    assert 'href="/sdf-to-smiles">SDF→SMILES</a>' in sdf
+
+    cml = rendered["/cml-to-smiles"]
+    plain = html_lib.unescape(cml)
+    softened = (
+        "XML ids, namespaces and atom-level <scalar> properties are lost. "
+        "A molecule title may appear in the optional SMILES name field after a tab; "
+        "do not treat that as structured metadata still being present."
+    )
+    assert softened in plain
+    assert "XML ids, namespaces, titles and atom-level" not in plain
+    assert "titles and atom-level <scalar> properties do not" not in plain
+    assert 'href="/smiles-to-cml">SMILES→CML emitter</a>' in cml
+    assert "CC(=O)Oc1ccccc1C(=O)O" in cml
+    assert "trailing tab" in plain
+    assert faq_pages(cml) == []
+    for question in (
+        "Does it preserve stereochemistry?",
+        "Can I get CML back from SMILES?",
+        "Why are there several output lines?",
+    ):
+        assert f"<h3>{question}</h3>" in cml
+
+
 def test_error_pages_skip_cloudflare_analytics(monkeypatch):
     monkeypatch.setattr(app_module, "CF_BEACON_TOKEN", "test-token")
     client = app_module.app.test_client()
