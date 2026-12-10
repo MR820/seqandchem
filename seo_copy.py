@@ -112,9 +112,12 @@ O          2.92479        0.85404       -1.10851
    document order. A malformed or truncated XML document cannot be repaired by a format
    conversion.</p>
 <h2>Properties and metadata</h2>
-<p>CML can store atom properties, scalar values and arbitrary metadata. SMILES has no place for
-   those fields, so they are dropped. If they matter, extract them first with XSLT or a small
-   XML parser and join them back to the output by molecule index.</p>
+<p>CML can store atom properties, scalar values and arbitrary metadata. SMILES has no structured
+   place for those fields. XML ids, namespaces and atom-level <code>&lt;scalar&gt;</code>
+   properties are lost. A molecule title may appear in the optional SMILES name field after a tab;
+   do not treat that as structured metadata still being present. If the original properties
+   matter, extract them first with XSLT or a small XML parser and join them back to the output by
+   molecule index.</p>
 <h2>Frequently asked questions</h2>
 <h3>Does it preserve stereochemistry?</h3>
 <p>Yes, when the CML atom or bond elements carry the relevant stereo information. A CML file
