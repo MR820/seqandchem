@@ -511,14 +511,17 @@ PAGE_META.update({
                 "valid SMILES for the same structure produce the same InChI. This page returns the "
                 "full InChI string, not the 27-character InChIKey hash; use SMILES to InChIKey when "
                 "you only need the key, or InChI to SMILES when you already have an InChI and need "
-                "an editable structure line.",
+                "an editable structure line. For when to choose SMILES, InChI or InChIKey — and why "
+                "SMILES is a poor database key — see SMILES vs InChI vs InChIKey.",
         "lead_html": "Turn a SMILES string into a standard InChI — the layered, canonical IUPAC "
                 "identifier used for registration, deduplication and database lookup. Different "
                 "valid SMILES for the same structure produce the same InChI. This page returns the "
                 "full InChI string, not the 27-character InChIKey hash; use "
                 "<a href=\"/smiles-to-inchikey\">SMILES to InChIKey</a> when you only need the key, "
                 "or <a href=\"/inchi-to-smiles\">InChI to SMILES</a> when you already have an InChI "
-                "and need an editable structure line.",
+                "and need an editable structure line. For when to choose SMILES, InChI or InChIKey "
+                "— and why SMILES is a poor database key — see "
+                "<a href=\"/guides/smiles-inchi-inchikey\">SMILES vs InChI vs InChIKey</a>.",
         "from_fmt": "smi", "to_fmt": "inchi",
         "placeholder": "e.g. CC(=O)Oc1ccccc1C(=O)O",
     },
@@ -532,12 +535,15 @@ PAGE_META.update({
                 "editor, model or script. Connectivity and defined stereochemistry come back; the "
                 "exact SMILES text may differ from the string that originally produced the InChI. "
                 "This page starts from InChI, not from SMILES to InChI, and it does not decode an "
-                "InChIKey — keys are one-way.",
+                "InChIKey — keys are one-way. For how InChI differs from SMILES and from the "
+                "one-way InChIKey, see SMILES vs InChI vs InChIKey.",
         "lead_html": "Recover a usable SMILES string from an InChI so you can paste it into a viewer, "
                 "editor, model or script. Connectivity and defined stereochemistry come back; the "
                 "exact SMILES text may differ from the string that originally produced the InChI. "
                 "This page starts from InChI, not from <a href=\"/smiles-to-inchi\">SMILES to InChI</a>, "
-                "and it does not decode an InChIKey — keys are one-way.",
+                "and it does not decode an InChIKey — keys are one-way. For how InChI differs from "
+                "SMILES and from the one-way InChIKey, see "
+                "<a href=\"/guides/smiles-inchi-inchikey\">SMILES vs InChI vs InChIKey</a>.",
         "from_fmt": "inchi", "to_fmt": "smi",
         "placeholder": "e.g. InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
     },
