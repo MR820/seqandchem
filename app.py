@@ -277,6 +277,19 @@ def _html_cache(resp):
     return resp
 
 
+@app.after_request
+def _api_noindex(resp):
+    """Noindex machine-readable /api/ responses on the main site.
+
+    The docs page is /api, which does not start with /api/, so it stays
+    indexable. api.seqandchem.com already sends this header from nginx.
+    """
+    host = request.host.partition(":")[0].lower()
+    if host != "api.seqandchem.com" and request.path.startswith("/api/"):
+        resp.headers["X-Robots-Tag"] = "noindex"
+    return resp
+
+
 MIME_BY_FORMAT = {
     "png": "image/png",
     "svg": "image/svg+xml",
@@ -1216,50 +1229,54 @@ def sitemap():
     lastmod = "2026-11-16"
     body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     special_lastmod = {
-        "/formula": "2026-11-24",
-        "/bio/reverse-complement": "2026-11-24",
-        "/pdb-to-smiles": "2026-11-24",
-        "/3d": "2026-11-24",
-        "/similarity": "2026-11-24",
-        "/lipinski": "2026-11-24",
-        "/bio/gc-content": "2026-11-24",
-        "/bio/translate": "2026-11-24",
-        "/properties": "2026-11-24",
+        "": "2026-12-10",
+        "/formula": "2026-12-04",
+        "/bio/reverse-complement": "2026-12-04",
+        "/pdb-to-smiles": "2026-12-04",
+        "/3d": "2026-12-04",
+        "/similarity": "2026-12-04",
+        "/lipinski": "2026-12-04",
+        "/bio/gc-content": "2026-12-04",
+        "/bio/translate": "2026-12-04",
+        "/properties": "2026-12-10",
         "/guides/lipinski-rule-of-five": "2026-11-24",
-        "/iupac-to-structure": "2026-11-24",
-        "/smiles-to-mol": "2026-11-24",
-        "/mol-to-smiles": "2026-11-24",
-        "/smiles-to-png": "2026-11-24",
-        "/sdf-to-smiles": "2026-11-24",
-        "/codon-chart": "2026-11-24",
-        "/protein-molecular-weight-calculator": "2026-11-24",
-        "/dna-molecular-weight-calculator": "2026-11-24",
-        "/primer-tm-calculator": "2026-11-24",
-        "/smiles-to-pdbqt": "2026-11-24",
-        "/sdf-to-mol": "2026-11-24",
+        "/iupac-to-structure": "2026-12-04",
+        "/smiles-to-mol": "2026-12-04",
+        "/mol-to-smiles": "2026-12-04",
+        "/smiles-to-png": "2026-12-04",
+        "/sdf-to-smiles": "2026-12-04",
+        "/codon-chart": "2026-12-04",
+        "/protein-molecular-weight-calculator": "2026-12-04",
+        "/dna-molecular-weight-calculator": "2026-12-04",
+        "/primer-tm-calculator": "2026-12-04",
+        "/smiles-to-pdbqt": "2026-12-05",
+        "/sdf-to-mol": "2026-12-10",
         "/inchi-to-mol": "2026-11-24",
         "/sdf-to-pdb": "2026-11-24",
         "/sdf-to-inchi": "2026-11-24",
         "/pdb-to-inchi": "2026-11-24",
-        "/mol-to-sdf": "2026-11-24",
-        "/inchi-to-inchikey": "2026-11-24",
+        "/mol-to-sdf": "2026-12-10",
+        "/inchi-to-inchikey": "2026-12-10",
         "/pdb-to-sdf": "2026-11-24",
-        "/smiles-to-cml": "2026-11-24",
+        "/smiles-to-cml": "2026-12-10",
+        "/cml-to-smiles": "2026-12-10",
         "/guides/smiles-to-pdbqt-autodock-vina": "2026-11-24",
         "/guides/molecular-weight-average-vs-monoisotopic": "2026-11-24",
-        "/depict": "2026-11-24",
-        "/substructure": "2026-11-24",
-        "/convert": "2026-11-24",
-        "/batch": "2026-11-24",
-        "/bio/fasta-to-fastq": "2026-11-24",
-        "/bio/fastq-to-fasta": "2026-11-24",
+        "/depict": "2026-12-04",
+        "/substructure": "2026-12-04",
+        "/convert": "2026-12-04",
+        "/batch": "2026-12-04",
+        "/bio/fasta-to-fastq": "2026-12-05",
+        "/bio/fastq-to-fasta": "2026-12-05",
         "/mol-to-inchi": "2026-11-24",
-        "/inchi-to-smiles": "2026-11-24",
+        "/inchi-to-smiles": "2026-12-10",
         "/smiles-to-sdf": "2026-11-24",
-        "/smiles-to-inchi": "2026-11-24",
+        "/smiles-to-inchi": "2026-12-10",
         "/mol2-to-sdf": "2026-11-24",
-        "/smiles-to-inchikey": "2026-11-24",
-        "/xyz-to-sdf": "2026-11-24",
+        "/smiles-to-inchikey": "2026-12-10",
+        "/smiles-to-mol2": "2026-12-04",
+        "/smiles-to-xyz": "2026-12-05",
+        "/xyz-to-sdf": "2026-12-05",
         "/about": "2026-11-26",
         "/privacy": "2026-11-24",
     }
