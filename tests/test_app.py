@@ -87,6 +87,178 @@ def test_sitemap_includes_privacy_and_new_lastmod():
     assert b"<lastmod>2026-11-16</lastmod>" in response.data
 
 
+def test_main_site_api_noindex_and_sitemap_lastmod():
+    c = client()
+    robots = c.get("/robots.txt")
+    assert robots.status_code == 200
+    assert robots.get_data(as_text=True) == (
+        "User-agent: *\nAllow: /\nSitemap: http://localhost/sitemap.xml\n"
+    )
+
+    formats = c.get("/api/v1/formats")
+    spec = c.get("/api/openapi.json")
+    assert formats.headers.get("X-Robots-Tag") == "noindex"
+    assert spec.headers.get("X-Robots-Tag") == "noindex"
+
+    docs = c.get("/api")
+    assert docs.status_code == 200
+    assert docs.headers.get("X-Robots-Tag") is None
+    assert '<meta name="robots" content="index,follow">' in docs.get_data(as_text=True)
+
+    for path in ("/api/v1/formats", "/api/openapi.json", "/api"):
+        api_host = c.get(path, headers={"Host": "api.seqandchem.com"})
+        assert api_host.headers.get("X-Robots-Tag") is None, path
+
+    widget = c.get("/embed/convert")
+    assert widget.status_code == 200
+    assert b'content="noindex"' in widget.data
+    assert widget.headers.get("X-Robots-Tag") is None
+    assert c.get("/").headers.get("X-Robots-Tag") is None
+
+    # Path, previous lastmod, new lastmod. Empty path is the homepage loc.
+    updated = {
+        "": ("2026-11-16", "2026-12-10"),
+        "/formula": ("2026-11-24", "2026-12-04"),
+        "/convert": ("2026-11-24", "2026-12-04"),
+        "/3d": ("2026-11-24", "2026-12-04"),
+        "/mol-to-smiles": ("2026-11-24", "2026-12-04"),
+        "/smiles-to-mol": ("2026-11-24", "2026-12-04"),
+        "/smiles-to-png": ("2026-11-24", "2026-12-04"),
+        "/bio/reverse-complement": ("2026-11-24", "2026-12-04"),
+        "/smiles-to-mol2": ("2026-11-16", "2026-12-04"),
+        "/lipinski": ("2026-11-24", "2026-12-04"),
+        "/similarity": ("2026-11-24", "2026-12-04"),
+        "/bio/gc-content": ("2026-11-24", "2026-12-04"),
+        "/substructure": ("2026-11-24", "2026-12-04"),
+        "/depict": ("2026-11-24", "2026-12-04"),
+        "/iupac-to-structure": ("2026-11-24", "2026-12-04"),
+        "/bio/translate": ("2026-11-24", "2026-12-04"),
+        "/batch": ("2026-11-24", "2026-12-04"),
+        "/primer-tm-calculator": ("2026-11-24", "2026-12-04"),
+        "/dna-molecular-weight-calculator": ("2026-11-24", "2026-12-04"),
+        "/protein-molecular-weight-calculator": ("2026-11-24", "2026-12-04"),
+        "/codon-chart": ("2026-11-24", "2026-12-04"),
+        "/pdb-to-smiles": ("2026-11-24", "2026-12-04"),
+        "/sdf-to-smiles": ("2026-11-24", "2026-12-04"),
+        "/bio/fasta-to-fastq": ("2026-11-24", "2026-12-05"),
+        "/bio/fastq-to-fasta": ("2026-11-24", "2026-12-05"),
+        "/smiles-to-xyz": ("2026-11-16", "2026-12-05"),
+        "/xyz-to-sdf": ("2026-11-24", "2026-12-05"),
+        "/smiles-to-pdbqt": ("2026-11-24", "2026-12-05"),
+        "/properties": ("2026-11-24", "2026-12-10"),
+        "/smiles-to-inchi": ("2026-11-24", "2026-12-10"),
+        "/inchi-to-smiles": ("2026-11-24", "2026-12-10"),
+        "/smiles-to-inchikey": ("2026-11-24", "2026-12-10"),
+        "/inchi-to-inchikey": ("2026-11-24", "2026-12-10"),
+        "/smiles-to-cml": ("2026-11-24", "2026-12-10"),
+        "/cml-to-smiles": ("2026-11-16", "2026-12-10"),
+        "/mol-to-sdf": ("2026-11-24", "2026-12-10"),
+        "/sdf-to-mol": ("2026-11-24", "2026-12-10"),
+    }
+    # Priority and changefreq stay on the pre-change sitemap.
+    meta = {
+        "": ("1.0", "weekly"),
+        "/convert": ("0.9", "monthly"),
+        "/properties": ("0.9", "monthly"),
+        "/depict": ("0.9", "monthly"),
+        "/3d": ("0.9", "monthly"),
+        "/substructure": ("0.8", "monthly"),
+        "/similarity": ("0.8", "monthly"),
+        "/smiles-to-inchi": ("0.8", "monthly"),
+        "/inchi-to-smiles": ("0.8", "monthly"),
+        "/sdf-to-smiles": ("0.8", "monthly"),
+        "/mol-to-smiles": ("0.8", "monthly"),
+        "/smiles-to-sdf": ("0.8", "monthly"),
+        "/smiles-to-png": ("0.8", "monthly"),
+        "/lipinski": ("0.8", "monthly"),
+        "/batch": ("0.8", "monthly"),
+        "/formula": ("0.9", "monthly"),
+        "/iupac-to-structure": ("0.9", "monthly"),
+        "/bio/": ("0.8", "weekly"),
+        "/bio/fasta-to-fastq": ("0.8", "monthly"),
+        "/bio/fastq-to-fasta": ("0.8", "monthly"),
+        "/bio/gc-content": ("0.8", "monthly"),
+        "/bio/reverse-complement": ("0.8", "monthly"),
+        "/bio/translate": ("0.8", "monthly"),
+        "/codon-chart": ("0.8", "monthly"),
+        "/protein-molecular-weight-calculator": ("0.8", "monthly"),
+        "/dna-molecular-weight-calculator": ("0.8", "monthly"),
+        "/primer-tm-calculator": ("0.8", "monthly"),
+        "/guides/": ("0.8", "monthly"),
+        "/guides/smiles-inchi-inchikey": ("0.8", "monthly"),
+        "/guides/lipinski-rule-of-five": ("0.8", "monthly"),
+        "/guides/fasta-vs-fastq": ("0.8", "monthly"),
+        "/guides/smiles-to-pdbqt-autodock-vina": ("0.8", "monthly"),
+        "/guides/molecular-weight-average-vs-monoisotopic": ("0.8", "monthly"),
+        "/api": ("0.8", "monthly"),
+        "/embed": ("0.7", "monthly"),
+        "/about": ("0.5", "yearly"),
+        "/privacy": ("0.3", "yearly"),
+    }
+    preset_priority = ("0.7", "monthly")
+    for slug in (
+        "smiles-to-mol", "mol-to-inchi", "inchi-to-inchikey", "pdb-to-smiles",
+        "smiles-to-cml", "sdf-to-inchi", "mol2-to-smiles", "xyz-to-smiles",
+        "smiles-to-xyz", "cml-to-smiles", "pdb-to-sdf", "inchi-to-mol",
+        "sdf-to-mol", "mol-to-sdf", "smiles-to-mol2", "pdb-to-inchi",
+        "smiles-to-inchikey", "mol2-to-sdf", "xyz-to-sdf", "sdf-to-pdb",
+        "smiles-to-pdbqt",
+    ):
+        meta[f"/{slug}"] = preset_priority
+    unchanged_lastmod = {
+        "/smiles-to-sdf": "2026-11-24",
+        "/bio/": "2026-11-16",
+        "/guides/": "2026-11-16",
+        "/guides/smiles-inchi-inchikey": "2026-11-16",
+        "/guides/lipinski-rule-of-five": "2026-11-24",
+        "/guides/fasta-vs-fastq": "2026-11-16",
+        "/guides/smiles-to-pdbqt-autodock-vina": "2026-11-24",
+        "/guides/molecular-weight-average-vs-monoisotopic": "2026-11-24",
+        "/api": "2026-11-16",
+        "/embed": "2026-11-16",
+        "/about": "2026-11-26",
+        "/privacy": "2026-11-24",
+        "/mol-to-inchi": "2026-11-24",
+        "/sdf-to-inchi": "2026-11-24",
+        "/pdb-to-inchi": "2026-11-24",
+        "/sdf-to-pdb": "2026-11-24",
+        "/mol2-to-smiles": "2026-11-16",
+        "/xyz-to-smiles": "2026-11-16",
+        "/pdb-to-sdf": "2026-11-24",
+        "/inchi-to-mol": "2026-11-24",
+        "/mol2-to-sdf": "2026-11-24",
+    }
+    assert len(updated) == 37
+    assert set(updated).isdisjoint(unchanged_lastmod)
+    assert set(meta) == set(updated) | set(unchanged_lastmod)
+
+    xml = c.get("/sitemap.xml").get_data(as_text=True)
+    rows = re.findall(
+        r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>"
+        r"<priority>(.*?)</priority><changefreq>(.*?)</changefreq>",
+        xml,
+    )
+    assert len(rows) == 58
+    seen = {}
+    for loc, lastmod, priority, freq in rows:
+        assert loc.startswith("http://localhost")
+        path = loc.removeprefix("http://localhost")
+        assert path not in seen
+        seen[path] = (lastmod, priority, freq)
+    assert set(seen) == set(meta)
+    changed = []
+    for path, (lastmod, priority, freq) in seen.items():
+        assert (priority, freq) == meta[path], path
+        if path in updated:
+            previous, new = updated[path]
+            assert lastmod == new, path
+            assert lastmod != previous
+            changed.append(path)
+        else:
+            assert lastmod == unchanged_lastmod[path], path
+    assert len(changed) == 37
+
+
 def test_formats_dir_filter(monkeypatch):
     fake = {
         "smi": {"desc": "SMILES", "read": True, "write": True},
