@@ -29,6 +29,9 @@ jobs:
           persist-credentials: false
 
       - name: Check public site and API
+        # UPTIME_PROBE_KEY stays on this step so only probe requests receive it.
+        env:
+          UPTIME_PROBE_KEY: ${{ secrets.UPTIME_PROBE_KEY }}
         run: |
           set -euo pipefail
           python3 deploy/external_uptime.py check \
