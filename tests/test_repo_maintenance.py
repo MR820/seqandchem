@@ -141,6 +141,7 @@ def test_uptime_workflow_is_secondary_best_effort():
     assert "persist-credentials: false" in text
     assert "secrets.FEISHU_WEBHOOK" in text
     assert "secrets.FEISHU_WEBHOOK_SECRET" in text
+    assert "secrets.UPTIME_PROBE_KEY" in text
     assert "FEISHU_APP_SECRET" not in text
     assert "CLOUDFLARE" not in text
     assert "deploy/external_uptime.py check" in text
@@ -148,5 +149,6 @@ def test_uptime_workflow_is_secondary_best_effort():
     assert "if: failure()" in text
     assert "timeout-minutes: 5" in text
     assert "seqchem-uptime" in text
-    # The failure alert stays on the existing custom-bot secrets; no second channel.
-    assert text.count("secrets.") == 2
+    # Failure alerts stay on the custom-bot secrets. UPTIME_PROBE_KEY is the
+    # check-step request header, not a second notification channel.
+    assert text.count("secrets.") == 3
