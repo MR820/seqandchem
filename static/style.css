@@ -48,6 +48,7 @@ nav{
 .nav-inner a.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
 main{max-width:1080px;margin:0 auto;padding:26px 24px 40px}
 h1.page-title{font-size:26px;margin:0 0 6px;line-height:1.25}
+h2[id],h3[id]{scroll-margin-top:56px}
 .lead{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:760px}
 .card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--radius);

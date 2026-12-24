@@ -117,16 +117,16 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
 
     # Path, previous lastmod, new lastmod. Empty path is the homepage loc.
     updated = {
-        "": ("2026-11-16", "2026-12-10"),
+        "": ("2026-12-10", "2026-12-24"),
         "/formula": ("2026-11-24", "2026-12-04"),
-        "/convert": ("2026-11-24", "2026-12-04"),
+        "/convert": ("2026-12-04", "2026-12-24"),
         "/3d": ("2026-11-24", "2026-12-04"),
         "/mol-to-smiles": ("2026-11-24", "2026-12-04"),
         "/smiles-to-mol": ("2026-11-24", "2026-12-04"),
         "/smiles-to-png": ("2026-11-24", "2026-12-04"),
         "/bio/reverse-complement": ("2026-11-24", "2026-12-04"),
         "/smiles-to-mol2": ("2026-11-16", "2026-12-04"),
-        "/lipinski": ("2026-11-24", "2026-12-04"),
+        "/lipinski": ("2026-12-04", "2026-12-24"),
         "/similarity": ("2026-11-24", "2026-12-04"),
         "/bio/gc-content": ("2026-11-24", "2026-12-04"),
         "/substructure": ("2026-11-24", "2026-12-04"),
@@ -141,19 +141,32 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
         "/pdb-to-smiles": ("2026-11-24", "2026-12-04"),
         "/sdf-to-smiles": ("2026-11-24", "2026-12-04"),
         "/bio/fasta-to-fastq": ("2026-11-24", "2026-12-05"),
-        "/bio/fastq-to-fasta": ("2026-11-24", "2026-12-05"),
+        "/bio/fastq-to-fasta": ("2026-12-05", "2026-12-24"),
         "/smiles-to-xyz": ("2026-11-16", "2026-12-05"),
         "/xyz-to-sdf": ("2026-11-24", "2026-12-05"),
         "/smiles-to-pdbqt": ("2026-11-24", "2026-12-05"),
-        "/properties": ("2026-11-24", "2026-12-10"),
+        "/properties": ("2026-12-10", "2026-12-24"),
         "/smiles-to-inchi": ("2026-11-24", "2026-12-10"),
         "/inchi-to-smiles": ("2026-11-24", "2026-12-10"),
         "/smiles-to-inchikey": ("2026-11-24", "2026-12-10"),
-        "/inchi-to-inchikey": ("2026-11-24", "2026-12-10"),
-        "/smiles-to-cml": ("2026-11-24", "2026-12-10"),
+        "/inchi-to-inchikey": ("2026-12-10", "2026-12-24"),
+        "/smiles-to-cml": ("2026-12-10", "2026-12-24"),
         "/cml-to-smiles": ("2026-11-16", "2026-12-10"),
-        "/mol-to-sdf": ("2026-11-24", "2026-12-10"),
+        "/mol-to-sdf": ("2026-12-10", "2026-12-24"),
         "/sdf-to-mol": ("2026-11-24", "2026-12-10"),
+        "/bio/": ("2026-11-16", "2026-12-24"),
+        "/guides/": ("2026-11-16", "2026-12-24"),
+        "/guides/lipinski-rule-of-five": ("2026-11-24", "2026-12-24"),
+        "/embed": ("2026-11-16", "2026-12-24"),
+        "/mol-to-inchi": ("2026-11-24", "2026-12-24"),
+        "/sdf-to-inchi": ("2026-11-24", "2026-12-24"),
+        "/pdb-to-inchi": ("2026-11-24", "2026-12-24"),
+        "/sdf-to-pdb": ("2026-11-24", "2026-12-24"),
+        "/mol2-to-smiles": ("2026-11-16", "2026-12-24"),
+        "/xyz-to-smiles": ("2026-11-16", "2026-12-24"),
+        "/pdb-to-sdf": ("2026-11-24", "2026-12-24"),
+        "/inchi-to-mol": ("2026-11-24", "2026-12-24"),
+        "/mol2-to-sdf": ("2026-11-24", "2026-12-24"),
     }
     # Priority and changefreq stay on the pre-change sitemap.
     meta = {
@@ -207,28 +220,15 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
         meta[f"/{slug}"] = preset_priority
     unchanged_lastmod = {
         "/smiles-to-sdf": "2026-11-24",
-        "/bio/": "2026-11-16",
-        "/guides/": "2026-11-16",
         "/guides/smiles-inchi-inchikey": "2026-11-16",
-        "/guides/lipinski-rule-of-five": "2026-11-24",
         "/guides/fasta-vs-fastq": "2026-11-16",
         "/guides/smiles-to-pdbqt-autodock-vina": "2026-11-24",
         "/guides/molecular-weight-average-vs-monoisotopic": "2026-11-24",
         "/api": "2026-11-16",
-        "/embed": "2026-11-16",
         "/about": "2026-11-26",
         "/privacy": "2026-11-24",
-        "/mol-to-inchi": "2026-11-24",
-        "/sdf-to-inchi": "2026-11-24",
-        "/pdb-to-inchi": "2026-11-24",
-        "/sdf-to-pdb": "2026-11-24",
-        "/mol2-to-smiles": "2026-11-16",
-        "/xyz-to-smiles": "2026-11-16",
-        "/pdb-to-sdf": "2026-11-24",
-        "/inchi-to-mol": "2026-11-24",
-        "/mol2-to-sdf": "2026-11-24",
     }
-    assert len(updated) == 37
+    assert len(updated) == 50
     assert set(updated).isdisjoint(unchanged_lastmod)
     assert set(meta) == set(updated) | set(unchanged_lastmod)
 
@@ -256,7 +256,7 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
             changed.append(path)
         else:
             assert lastmod == unchanged_lastmod[path], path
-    assert len(changed) == 37
+    assert len(changed) == 50
 
 
 def test_formats_dir_filter(monkeypatch):

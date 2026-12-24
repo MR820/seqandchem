@@ -71,7 +71,7 @@
   <p>Multiple molecules are accepted — one per line. For a full descriptor table rather than a
      pass/fail summary, use the <a href="/properties">molecular property calculator</a>. For a
      library, use the <a href="/batch">batch converter</a> or the
-     <a href="/api/v1/properties">properties API</a>.</p>
+     <a href="/api#ep-properties">properties API</a>.</p>
 
   <h2>Worked example: aspirin</h2>
   <p>SMILES: <code>CC(=O)Oc1ccccc1C(=O)O</code></p>
@@ -136,7 +136,7 @@
   <p>The pass/fail flag uses OpenBabel’s hydrogen-bond donor and acceptor descriptors (HBD and HBA1). The usual Lipinski interpretation counts N–H and O–H groups as donors and nitrogen and oxygen atoms as acceptors; treat the number on this page as the OpenBabel value, and do not assume it will match a hand count of every N and O atom on every structure.</p>
   <h3>Can I check a whole library?</h3>
   <p>Yes. Paste multiple SMILES, one per line, or use the <a href="/batch">batch converter</a>.
-     For large libraries, call the <a href="/api/v1/properties">API</a> and apply the thresholds in
+     For large libraries, call the <a href="/api#ep-properties">API</a> and apply the thresholds in
      your own spreadsheet.</p>
   <h3>Why does my logP differ from another calculator?</h3>
   <p>logP is predicted, not measured. Different implementations (OpenBabel, RDKit, Crippen,
