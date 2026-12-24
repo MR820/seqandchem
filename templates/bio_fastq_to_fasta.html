@@ -58,6 +58,15 @@ ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code></pre>
   </ul>
   <p>For the reverse direction, use <a href="/bio/fasta-to-fastq">FASTA to FASTQ</a>. For a full
      explanation of the formats, see the <a href="/guides/fasta-vs-fastq">FASTA vs FASTQ guide</a>.</p>
+  <p>After the qualities are gone, the usual next checks are sequence composition with the
+     <a href="/bio/gc-content">GC content calculator</a>, strand orientation with
+     <a href="/bio/reverse-complement">reverse complement</a>, and coding potential with
+     <a href="/bio/translate">DNA to protein translation</a>. Use the
+     <a href="/codon-chart">codon chart</a> to read the standard genetic code, the
+     <a href="/dna-molecular-weight-calculator">DNA molecular weight calculator</a> for oligo
+     mass, the <a href="/primer-tm-calculator">primer Tm calculator</a> when the FASTA record is
+     a primer, and the <a href="/protein-molecular-weight-calculator">protein molecular weight
+     calculator</a> after translation.</p>
 
   <h2>Frequently asked questions</h2>
   <h3>Which FASTQ variants are supported?</h3>

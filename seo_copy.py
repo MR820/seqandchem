@@ -211,14 +211,17 @@ O          2.92479        0.85404       -1.10851
    to invent it.</p>
 <h2>Frequently asked questions</h2>
 <h3>Does SDF preserve 3D coordinates?</h3>
-<p>Yes. The atom coordinates from the MOL2 file are written into the SDF atom block; this is the
-   main reason to choose SDF over SMILES for a modelled structure.</p>
+<p>The SDF includes an atom block with coordinates, but they are not guaranteed to match the MOL2
+   input line-for-line. Choose SDF over SMILES when a viewer needs a bond table; keep the MOL2 if
+   the modelled pose is the system of record.</p>
 <h3>What happens to multiple substructures?</h3>
 <p>Each molecule or substructure is written as a separate SDF record. Check the record count and
    the titles before loading the file into a database.</p>
 <h3>Can I go back to MOL2?</h3>
-<p>Use <a href="/sdf-to-mol2">SDF to MOL2</a>, but expect atom types and charges to be
-   re-perceived. The coordinates and connectivity are the parts that survive.</p>
+<p>Use the <a href="/convert">format converter</a> with MOL2 as the output, or
+   <a href="/smiles-to-mol2">SMILES to MOL2</a> after flattening the structure. Expect atom
+   types and charges to be re-perceived. Connectivity is the part that survives; coordinates
+   written by this site are not guaranteed to match the MOL2 input line-for-line.</p>
 """,
     "xyz-to-sdf": """
 <h2>Converting a quantum-chemistry geometry</h2>
@@ -277,7 +280,7 @@ GUIDE_EXTRAS = {
    Inspect the flags, then look at the structure and the intended target before deciding.</p>
 <p>For one molecule, use the <a href="/lipinski">Lipinski checker</a>. For a library, paste the
    structures into the <a href="/batch">batch converter</a> or call
-   <a href="/api/v1/properties">/api/v1/properties</a> and apply the thresholds in your own
+   <a href="/api#ep-properties">properties API</a> and apply the thresholds in your own
    spreadsheet. Keep the raw descriptor values so a later reviewer can see why a compound was
    flagged.</p>
 """,

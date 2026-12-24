@@ -1066,9 +1066,126 @@ def test_homepage_links_mol2_to_smiles_without_changing_metadata():
     assert '<meta property="og:url" content="http://localhost">' in html
     assert f'<meta name="twitter:title" content="{shown_title}">' in html
     assert f'<meta name="twitter:description" content="{shown_description}">' in html
-    assert html.count('href="/mol2-to-smiles"') == 1
+    assert html.count('href="/mol2-to-smiles"') == 2
 
     start = html.index("<h2>Popular conversions</h2>")
     end = html.index("<h2>Guides</h2>")
     items = re.findall(r"<li>.*?</li>", html[start:end])
     assert items == popular
+
+
+def test_indexed_pages_link_unknown_and_high_value_urls():
+    unknown = (
+        "/codon-chart",
+        "/protein-molecular-weight-calculator",
+        "/dna-molecular-weight-calculator",
+        "/primer-tm-calculator",
+        "/guides/smiles-to-pdbqt-autodock-vina",
+        "/mol2-to-smiles",
+    )
+    client = app_module.app.test_client()
+
+    home = client.get("/").data.decode()
+    for path in unknown:
+        assert f'href="{path}"' in home, path
+
+    fastq = client.get("/bio/fastq-to-fasta").data.decode()
+    for path in (
+        "/codon-chart",
+        "/protein-molecular-weight-calculator",
+        "/dna-molecular-weight-calculator",
+        "/primer-tm-calculator",
+        "/bio/translate",
+    ):
+        assert f'href="{path}"' in fastq, path
+
+    embed = client.get("/embed").data.decode()
+    assert 'href="/mol2-to-smiles"' in embed
+    assert 'href="/guides/smiles-to-pdbqt-autodock-vina"' in embed
+    assert 'href="/smiles-to-pdbqt"' in embed
+
+    mol_inchi = client.get("/mol-to-inchi").data.decode()
+    assert 'href="/pdb-to-inchi"' in mol_inchi
+    assert 'href="/sdf-to-inchi"' in mol_inchi
+
+    sdf_inchi = client.get("/sdf-to-inchi").data.decode()
+    assert 'href="/sdf-to-mol"' in sdf_inchi
+    assert 'href="/sdf-to-pdb"' in sdf_inchi
+    assert "InChI=1S/H2O/h1H2" in sdf_inchi
+
+    mol_sdf = client.get("/mol-to-sdf").data.decode()
+    assert 'href="/mol2-to-smiles"' in mol_sdf
+    assert 'href="/sdf-to-pdb"' in mol_sdf
+
+    bio = client.get("/bio/").data.decode()
+    for path in unknown[:4]:
+        assert f'href="{path}"' in bio, path
+
+    guides = client.get("/guides/").data.decode()
+    assert 'href="/guides/smiles-to-pdbqt-autodock-vina"' in guides
+    assert 'href="/mol2-to-smiles"' in guides
+    assert 'href="/codon-chart"' in guides
+
+
+def test_html_pages_do_not_link_post_api_endpoints():
+    import re
+
+    client = app_module.app.test_client()
+    sitemap = client.get("/sitemap.xml").data.decode()
+    paths = re.findall(r"<loc>http://localhost(.*?)</loc>", sitemap)
+    post_href = re.compile(
+        r'href="(/api/v1/(?:convert|properties|depict|gen3d|substructure|'
+        r'fingerprint|similarity|iupac|batch|formula|bio|name))"'
+    )
+    for path in paths:
+        html = client.get(path or "/").data.decode()
+        match = post_href.search(html)
+        assert match is None, f"{path} links to {match.group(1)}"
+        assert 'href="/sdf-to-mol2"' not in html, path
+        assert client.get("/api/v1/properties").status_code == 404
+        break
+
+    for path in ("/properties", "/lipinski", "/guides/lipinski-rule-of-five"):
+        html = client.get(path).data.decode()
+        assert 'href="/api/v1/properties"' not in html
+        assert 'href="/api#ep-properties"' in html
+
+
+def test_converter_pages_are_format_pair_specific():
+    client = app_module.app.test_client()
+
+    mol2 = client.get("/mol2-to-smiles").data.decode()
+    assert "GASTEIGER" in mol2
+    assert "*****" in mol2
+    assert "C[C@H](O)C(=O)O" in mol2
+    assert 'href="/mol2-to-sdf"' in mol2
+
+    pdb_inchi = client.get("/pdb-to-inchi").data.decode()
+    assert "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)" in pdb_inchi
+    assert "treated the file as one molecule" in pdb_inchi
+    assert 'href="/pdb-to-smiles"' in pdb_inchi
+
+    sdf_pdb = client.get("/sdf-to-pdb").data.decode()
+    assert "CONECT" in sdf_pdb
+    assert "HOH" in sdf_pdb
+    assert "UNL" in sdf_pdb
+    assert "MODEL" in sdf_pdb
+    assert 'href="/guides/smiles-to-pdbqt-autodock-vina"' in sdf_pdb
+
+    pdb_sdf = client.get("/pdb-to-sdf").data.decode()
+    assert "rewrote the positions" in pdb_sdf
+    assert "original PDB frame" not in pdb_sdf
+
+    mol2_sdf = client.get("/mol2-to-sdf").data.decode()
+    assert "not guaranteed to match the MOL2" in mol2_sdf
+    assert 'href="/sdf-to-mol2"' not in mol2_sdf
+
+    inchi_mol = client.get("/inchi-to-mol").data.decode()
+    assert "21 atoms and 21 bonds" in inchi_mol
+    assert "laid out in 2D" not in inchi_mol
+
+    inchikey = client.get("/inchi-to-inchikey").data.decode()
+    assert "RYYVLZVUVIJVGH-UHFFFAOYSA-N" in inchikey
+
+    xyz = client.get("/xyz-to-smiles").data.decode()
+    assert "O\twater" in xyz or ">O\twater" in xyz or "converts to <code>O</code>" in xyz

@@ -138,7 +138,11 @@ PRESETS = {
    compound registration and duplicate detection.</p>
 <p>Paste a MOL file or upload it. The converter returns the standard InChI. To get a fixed-length
    key instead, use <a href="/inchi-to-inchikey">InChI to InChIKey</a>; to go back to a structure,
-   use <a href="/inchi-to-mol">InChI to MOL</a>.</p>
+   use <a href="/inchi-to-mol">InChI to MOL</a>. A MOL file is one connection table. If the source
+   is a multi-record library, use <a href="/sdf-to-inchi">SDF to InChI</a>. If it is a crystal
+   ligand with <code>HETATM</code> records, use <a href="/pdb-to-inchi">PDB to InChI</a> after
+   extracting the ligand. MOL already stores bond orders, so this page does not have to perceive
+   bonds from distances.</p>
 
 <h2>Why convert MOL to InChI?</h2>
 <ul>
@@ -176,7 +180,10 @@ PRESETS = {
 <h2>Multi-record files</h2>
 <p>A MOL file holds one molecule. If you have a multi-record SDF, use
    <a href="/sdf-to-inchi">SDF to InChI</a> instead; it processes every record and preserves the
-   order.</p>
+   order. MOL headers, 2D or 3D coordinates and any leftover SDF property text are not written
+   into the InChI. After registration, keep the original MOL if a drawing or pose still matters.
+   For descriptor values rather than an identifier, use the
+   <a href="/properties">molecular property calculator</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Does it preserve stereochemistry?</h3>
@@ -261,6 +268,13 @@ PRESETS = {
 <p>Paste the aspirin InChI:</p>
 <p><code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code></p>
 <p>The converter returns the 27-character key <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code>. Split on the hyphens, that is <code>BSYNRYMUTXBXSQ</code> (14 characters), <code>UHFFFAOYSA</code> (10 characters) and <code>N</code> (1 character). In the InChI Trust pattern <code>AAAAAAAAAAAAAA-BBBBBBBBFV-P</code>, the first eight characters of the second block, <code>UHFFFAOY</code>, are the usual hash for a form with no stereochemistry and no isotopes; S marks a standard InChI and A is version 1. The final character, N, is the protonation flag for a neutral structure (0 protons). It is not a check character. Keep the original InChI if you will need the structure again — the key cannot be decoded back into this string.</p>
+<p>This page starts from InChI, not from a structure file. If you still have a MOL file, use
+   <a href="/mol-to-inchi">MOL to InChI</a> first. If you have a SMILES, use
+   <a href="/smiles-to-inchikey">SMILES to InChIKey</a>. Two InChI lines, aspirin then caffeine
+   (<code>InChI=1S/C8H10N4O2/c1-10-4-9-6-5(10)7(13)12(3)8(14)11(6)2/h4H,1-3H3</code>), return
+   <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code> and <code>RYYVLZVUVIJVGH-UHFFFAOYSA-N</code> in that
+   order. The caffeine key is a different 27-character string; do not compare only the first
+   block if stereo or charge can differ.</p>
 
 <h2>Where InChIKeys are used</h2>
 <ul>
@@ -476,6 +490,10 @@ print(Chem.MolToSmiles(mol))</code></pre>
 </ul>
 <p>The exact element names follow the CML convention; downstream tools may expect a particular
    schema version, so check the receiving application's documentation.</p>
+<p>SMILES to CML is not SMILES to MOL and not SMILES to InChI. MOL/SDF keep a connection table
+   for editors; InChI is a canonical identifier; CML is an XML tree. If the next step is a
+   modelled ligand rather than XML, use <a href="/smiles-to-mol2">SMILES to MOL2</a>. If you
+   already have CML and only need the graph, use <a href="/cml-to-smiles">CML to SMILES</a>.</p>
 
 <h2>CML vs SMILES, MOL and SDF</h2>
 <table>
@@ -560,7 +578,10 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>Paste a multi-record SDF or upload a file. The output is a list of standard InChI strings, one
    per molecule. To get a fixed-length key instead, use
    <a href="/inchi-to-inchikey">InChI to InChIKey</a>; to go back to a structure, use
-   <a href="/inchi-to-mol">InChI to MOL</a>.</p>
+   <a href="/inchi-to-mol">InChI to MOL</a>. Unlike <a href="/mol-to-inchi">MOL to InChI</a>, this
+   page is built for a library: record order is the join key back to names and assay columns.
+   SDF data fields are dropped, so export those columns before converting if they are the system
+   of record.</p>
 
 <h2>Why register with InChI?</h2>
 <ul>
@@ -591,6 +612,14 @@ print(Chem.MolToSmiles(mol))</code></pre>
 </table>
 <p>Keep the source SDF or a separate property table if you need the annotations. Joining by record
    order is the simplest workflow.</p>
+
+<h2>Worked example</h2>
+<p>A one-record water SDF, including <code>&gt; &lt;Name&gt;</code> and <code>&gt; &lt;ID&gt;</code>
+   fields, converts to <code>InChI=1S/H2O/h1H2</code>. The name and ID are not in the InChI. A
+   two-record aspirin SDF returns the same aspirin InChI twice, one line per record:
+   <code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code>.
+   If you need MOL blocks rather than identifiers, use <a href="/sdf-to-mol">SDF to MOL</a>; if
+   you need a viewer file, use <a href="/sdf-to-pdb">SDF to PDB</a>.</p>
 
 <h2>Quality check before registration</h2>
 <p>Scan the output for two problems:</p>
@@ -648,8 +677,10 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "MOL2 to SMILES Converter — Convert Tripos MOL2 Online",
         "description": "Convert Tripos MOL2 files to SMILES online. Common when moving ligands "
                        "and modelled structures out of docking and molecular modelling tools.",
-        "lead": "MOL2 is the Tripos format used by docking and modelling software. Convert it to "
-                "SMILES when you need a compact, portable representation.",
+        "lead": "Turn a Tripos MOL2 file into SMILES when you need a compact line for search, "
+                "storage or a script. Partial charges, SYBYL atom types and 3D coordinates are "
+                "not part of SMILES. This is the flattening step after docking or modelling, not "
+                "SMILES to MOL2 and not a pose-preserving SDF export.",
         "placeholder": "Paste the contents of a .mol2 file or upload it",
         "prose": """
 <h2>Where MOL2 files come from</h2>
@@ -666,6 +697,19 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>If you are moving a structure into a modelling pipeline that needs charges, do not round-trip
    through SMILES — you will have to re-perceive them. Use SMILES for storage, search, and
    sharing, and keep the MOL2 for the modelling step.</p>
+<h2>Worked example</h2>
+<p>An aspirin MOL2 produced on this site has 21 atoms, SYBYL types such as <code>C.3</code>,
+   <code>C.2</code>, <code>C.ar</code> and <code>O.2</code>, GASTEIGER partial charges, and the
+   molecule title <code>*****</code>. Converting that file to SMILES returns
+   <code>CC(=O)Oc1ccccc1C(=O)O</code> followed by a tab and the title <code>*****</code>. The
+   charges and atom types are gone. Two concatenated aspirin MOL2 records return two SMILES lines
+   in the same order.</p>
+<p>L-lactic acid as <code>C[C@H](O)C(=O)O</code>, converted to MOL2 and back, returned the same
+   stereo SMILES. A flat MOL2 without stereo flags cannot invent that configuration. For a
+   coordinate-bearing interchange file rather than SMILES, use
+   <a href="/mol2-to-sdf">MOL2 to SDF</a>. To prepare a ligand for AutoDock Vina, start from
+   SMILES with <a href="/smiles-to-pdbqt">SMILES to PDBQT</a> and the
+   <a href="/guides/smiles-to-pdbqt-autodock-vina">AutoDock Vina guide</a>.</p>
 """,
     },
     "xyz-to-smiles": {
@@ -691,6 +735,17 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <h2>Where it fails</h2>
 <p>Transition-metal complexes, unusual valences and stretched or compressed bonds often produce
    wrong bond orders. Always compare the SMILES against the structure you started with.</p>
+<h2>Worked example</h2>
+<p>A water XYZ with three atoms and no bonds:</p>
+<pre><code>3
+water
+O  0.000000  0.000000  0.117300
+H  0.000000  0.757200 -0.469200
+H  0.000000 -0.757200 -0.469200</code></pre>
+<p>converts to <code>O</code> with the comment <code>water</code> after a tab. Hydrogens are
+   implicit in that SMILES. An aspirin XYZ with 21 atoms (explicit hydrogens) converts back to
+   <code>CC(=O)Oc1ccccc1C(=O)O</code>. If you need a bond table rather than SMILES, use
+   <a href="/xyz-to-sdf">XYZ to SDF</a>.</p>
 """,
     },
     "smiles-to-xyz": {
@@ -790,15 +845,18 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "PDB to SDF Converter — Protein Ligands to SDF",
         "description": "Convert PDB structure files to SDF online. Extract ligands and cofactors as "
                        "SDF records for docking or database storage.",
-        "lead": "SDF keeps 3D coordinates and per-record metadata, which makes it a better container "
-                "than SMILES when the geometry matters.",
+        "lead": "SDF keeps an explicit bond table and a coordinate block, which makes it a better "
+                "container than SMILES when a viewer needs a small-molecule record. Verify the "
+                "written coordinates if the crystal pose must stay identical.",
         "placeholder": "Paste the contents of a .pdb file or upload it",
         "prose": """
 <h2>What this PDB to SDF converter does</h2>
 <p>Both PDB to SDF and <a href="/pdb-to-smiles">PDB to SMILES</a> start from the same file, but SDF
-   preserves the three-dimensional coordinates in the original frame. That matters when the
-   ligand's pose inside the binding site is the point — for example when preparing a reference
-   ligand for docking or comparing binding modes.</p>
+   keeps an explicit bond table and a coordinate block. That is useful when a viewer or editor
+   needs a small-molecule record. Do not treat the SDF coordinates as a byte-for-byte copy of the
+   PDB frame: in a public check with an aspirin PDB generated on this site, OpenBabel rewrote the
+   positions. If the crystal pose must stay identical, keep the original PDB as the pose
+   reference and verify the SDF before using it as a docking overlay.</p>
 <p>Paste the PDB text or upload a file. The converter writes an SDF record with the atom and bond
    tables and the coordinates it can perceive. To extract a ligand cleanly, keep only its
    <code>HETATM</code> records first.</p>
@@ -840,7 +898,8 @@ print(Chem.MolToSmiles(mol))</code></pre>
 
 <h2>What is preserved and what is not</h2>
 <ul>
-  <li><strong>Coordinates</strong> — retained in the original frame.</li>
+  <li><strong>Coordinates</strong> — an atom block is written, but the numbers are not guaranteed
+      to match the PDB HETATM columns line-for-line.</li>
   <li><strong>Elements</strong> — atom types are written as element symbols.</li>
   <li><strong>Connectivity</strong> — perceived from geometry; unusual geometries can produce
       wrong bonds.</li>
@@ -861,8 +920,9 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>SDF keeps the 3D coordinates and an explicit bond table; SMILES keeps only connectivity. Use SDF
    when the pose matters, SMILES when you need a compact text representation.</p>
 <h3>Are the coordinates preserved?</h3>
-<p>Yes — the conversion keeps the atom coordinates in the original PDB frame. That is the main
-   reason to choose SDF over SMILES for a ligand extracted from a crystal structure.</p>
+<p>The SDF includes coordinates, but they are not guaranteed to match the PDB HETATM columns
+   exactly. In a public check with an aspirin PDB, OpenBabel rewrote the positions. Keep the
+   original PDB if the crystal pose is the system of record.</p>
 <h3>Are bond orders preserved?</h3>
 <p>PDB does not store bond orders, so the converter infers them from geometry and valence. Check
    aromatic rings, carboxylic acids and charged groups against the original structure.</p>
@@ -879,7 +939,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the difference between PDB to SDF and PDB to SMILES?","acceptedAnswer":{"@type":"Answer","text":"SDF keeps the 3D coordinates and an explicit bond table; SMILES keeps only connectivity. Use SDF when the pose matters, SMILES when you need a compact text representation."}},
-{"@type":"Question","name":"Are the coordinates preserved when converting PDB to SDF?","acceptedAnswer":{"@type":"Answer","text":"Yes, the conversion keeps the atom coordinates in the original PDB frame. That is the main reason to choose SDF over SMILES for a ligand extracted from a crystal structure."}},
+{"@type":"Question","name":"Are the coordinates preserved when converting PDB to SDF?","acceptedAnswer":{"@type":"Answer","text":"The SDF includes coordinates, but they are not guaranteed to match the PDB HETATM columns exactly. In a public check with an aspirin PDB, OpenBabel rewrote the positions. Keep the original PDB if the crystal pose is the system of record."}},
 {"@type":"Question","name":"Are bond orders preserved?","acceptedAnswer":{"@type":"Answer","text":"PDB does not store bond orders, so the converter infers them from geometry and valence. Check aromatic rings, carboxylic acids and charged groups against the original structure."}},
 {"@type":"Question","name":"Why are hydrogens missing?","acceptedAnswer":{"@type":"Answer","text":"Crystal structures often do not resolve hydrogens. Add them in your modelling tool and assign the protonation state you need before docking or calculating properties."}},
 {"@type":"Question","name":"Can I convert a whole PDB file?","acceptedAnswer":{"@type":"Answer","text":"You can, but the result contains protein, waters and ions together. For a ligand record, extract the HETATM lines first."}},
@@ -894,14 +954,18 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "InChI to MOL Converter — Free Online Tool",
         "description": "Convert InChI identifiers into MOL structure files online, ready to open in "
                        "a structure editor.",
-        "lead": "Got an InChI from a database and need to open it in ChemDraw or Marvin? Convert it "
-                "to a MOL file with 2D coordinates.",
+        "lead": "Got an InChI from a database and need a connection table? Convert it to a MOL file. "
+                "InChI stores no coordinates, so this site generates a fresh 3D conformer with "
+                "explicit hydrogens. This is structure recovery for an editor, not InChI to "
+                "InChIKey and not a way to restore the original drawing.",
         "placeholder": "e.g. InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
         "prose": """
 <h2>What this InChI to MOL converter does</h2>
 <p>Public databases hand out InChI strings because they are canonical and unambiguous. Structure
-   editors cannot read them. This converter turns an InChI into a MOL file with a generated 2D
-   layout, so you can open it in ChemDraw, Marvin, Avogadro or another editor.</p>
+   editors cannot read them. This converter turns an InChI into a MOL file. Because MOL is treated
+   as a 3D format on this site, the output is a generated conformer with explicit hydrogens, not
+   a restoration of the original drawing. Open it in ChemDraw, Marvin, Avogadro or another
+   editor, then generate a 2D layout there if you need a flat figure.</p>
 <p>Paste one or more InChI strings or upload a file. The output is a MOL block for each structure,
    in the same order as the input. To get SMILES instead, use
    <a href="/inchi-to-smiles">InChI to SMILES</a>; to go the other way, use
@@ -915,9 +979,8 @@ print(Chem.MolToSmiles(mol))</code></pre>
       geometry when specified.</li>
   <li><strong>Isotopes</strong> — the isotopic layer, when present.</li>
 </ul>
-<p>Coordinates, however, are generated fresh — the layout will not match whatever the original
-   source used. That is usually fine for editing and annotation, but it is not a way to recover
-   experimental coordinates.</p>
+<p>Coordinates are generated fresh — they will not match whatever the original source used. That
+   is usually fine for editing, but it is not a way to recover experimental coordinates.</p>
 
 <h2>What you need to know</h2>
 <ul>
@@ -925,8 +988,9 @@ print(Chem.MolToSmiles(mol))</code></pre>
       only have an InChIKey, use a database lookup to find the full InChI or SMILES first.</li>
   <li><strong>Salts and mixtures</strong> — a multi-component InChI produces a MOL file with
       disconnected components. Split them if you need one component per file.</li>
-  <li><strong>Protonation</strong> — the InChI charge layer defines the formal charges; the 2D
-      layout does not add or remove hydrogens beyond what the structure specifies.</li>
+  <li><strong>Protonation</strong> — the InChI charge layer defines the formal charges. The
+      generated MOL writes the hydrogens implied by that structure; it does not invent a
+      different protonation state.</li>
   <li><strong>Large structures</strong> — a long InChI for a peptide or natural product can
       produce a large MOL file; check the atom count in your editor.</li>
 </ul>
@@ -934,15 +998,16 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <h2>Worked example</h2>
 <p>Aspirin is
    <code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code>.
-   Paste it into the converter and you get a MOL file with the aromatic ring, the acetate group
-   and the carboxylic acid, laid out in 2D. You can then edit the structure, add annotations or
-   export it to another format.</p>
+   Paste it into the converter and you get a V2000 MOL with 21 atoms and 21 bonds: the 13 heavy
+   atoms of aspirin plus eight explicit hydrogens, written as a 3D conformer. You can then edit
+   the structure, add annotations or export it to another format. The original database drawing
+   is not recovered.</p>
 
 <h2>Common uses</h2>
 <ul>
   <li>Opening a database record in a structure editor.</li>
   <li>Converting an InChI from a paper or patent into an editable file.</li>
-  <li>Preparing a 2D MOL for a report or a supplementary figure.</li>
+  <li>Preparing a MOL file for a report, then laying it out in 2D in the editor.</li>
   <li>Generating a 3D structure after conversion
       (<a href="/3d">SMILES to 3D</a>).</li>
 </ul>
@@ -952,8 +1017,9 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>No. An InChIKey is a fixed-length hash and cannot be reversed into a structure. Search a
    database by InChIKey to find the corresponding InChI or SMILES.</p>
 <h3>Are the original coordinates preserved?</h3>
-<p>No. InChI does not store coordinates, so the converter generates a fresh 2D layout. The
-   connectivity, charge and stereochemistry are preserved, but the drawing orientation is not.</p>
+<p>No. InChI does not store coordinates, so the converter generates a fresh 3D conformer with
+   explicit hydrogens. The connectivity, charge and stereochemistry are preserved, but the
+   original drawing is not.</p>
 <h3>Does it preserve stereochemistry?</h3>
 <p>Yes, when the InChI has a stereo layer. The generated MOL carries the stereo information as
    wedge/hash bonds or atom stereo flags.</p>
@@ -964,16 +1030,16 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>A multi-component InChI produces a MOL file with disconnected components. If you need one
    component per file, split the input or remove the counter-ions first.</p>
 <h3>Why does the structure look different from the source?</h3>
-<p>Because the 2D coordinates are generated by OpenBabel, not copied from the source. The
-   connectivity is the same; only the layout differs.</p>
+<p>Because the coordinates are generated by OpenBabel, not copied from the source. The
+   connectivity is the same; only the geometry differs.</p>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Can I convert an InChIKey to a structure?","acceptedAnswer":{"@type":"Answer","text":"No. An InChIKey is a fixed-length hash and cannot be reversed into a structure. Search a database by InChIKey to find the corresponding InChI or SMILES."}},
-{"@type":"Question","name":"Are the original coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"No. InChI does not store coordinates, so the converter generates a fresh 2D layout. The connectivity, charge and stereochemistry are preserved, but the drawing orientation is not."}},
+{"@type":"Question","name":"Are the original coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"No. InChI does not store coordinates, so the converter generates a fresh 3D conformer with explicit hydrogens. The connectivity, charge and stereochemistry are preserved, but the original drawing is not."}},
 {"@type":"Question","name":"Does the InChI to MOL converter preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the InChI has a stereo layer. The generated MOL carries the stereo information as wedge or hash bonds or atom stereo flags."}},
 {"@type":"Question","name":"Can I convert multiple InChI strings at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, paste one InChI per line or upload a file. The output contains one MOL block per structure in the same order."}},
 {"@type":"Question","name":"What about salts and mixtures?","acceptedAnswer":{"@type":"Answer","text":"A multi-component InChI produces a MOL file with disconnected components. If you need one component per file, split the input or remove the counter-ions first."}},
-{"@type":"Question","name":"Why does the structure look different from the source?","acceptedAnswer":{"@type":"Answer","text":"Because the 2D coordinates are generated by OpenBabel, not copied from the source. The connectivity is the same; only the layout differs."}}
+{"@type":"Question","name":"Why does the structure look different from the source?","acceptedAnswer":{"@type":"Answer","text":"Because the coordinates are generated by OpenBabel, not copied from the source. The connectivity is the same; only the geometry differs."}}
 ]}
 </script>
 """,
@@ -1120,7 +1186,11 @@ print(Chem.MolToSmiles(mol))</code></pre>
    acceptable to tools that only read SDF, and gives you a place to attach properties later.</p>
 <p>Paste a MOL file or upload one. The output is an SDF record with the structure block and the
    record separator. To go the other way, use <a href="/sdf-to-mol">SDF to MOL</a>; to convert to
-   SMILES, use <a href="/mol-to-smiles">MOL to SMILES</a>.</p>
+   SMILES, use <a href="/mol-to-smiles">MOL to SMILES</a>. If the receiving tool is a molecular
+   viewer that wants PDB, convert the SDF onwards with <a href="/sdf-to-pdb">SDF to PDB</a>.
+   MOL2 files from modelling packages should go through
+   <a href="/mol2-to-sdf">MOL2 to SDF</a> or be flattened with
+   <a href="/mol2-to-smiles">MOL2 to SMILES</a> when only the graph is needed.</p>
 
 <h2>When you need it</h2>
 <ul>
@@ -1248,8 +1318,11 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "title": "PDB to InChI Converter — Standard Identifiers for Ligands",
         "description": "Convert PDB structures to InChI identifiers online, giving you a canonical "
                        "string for each ligand.",
-        "lead": "If you need a canonical, database-friendly identifier for a ligand in a crystal "
-                "structure, InChI is the target format.",
+        "lead": "Turn a ligand PDB fragment into a standard InChI for database lookup. PDB files "
+                "usually omit hydrogens and bond orders, so the converter perceives the graph from "
+                "coordinates and CONECT records. This is identifier generation, not PDB to SMILES "
+                "and not a pose-preserving SDF export. Extract the ligand HETATM records first; a "
+                "whole crystal file is treated as one molecule.",
         "placeholder": "Paste the contents of a .pdb file or upload it",
         "prose": """
 <h2>What this PDB to InChI converter does</h2>
@@ -1291,6 +1364,27 @@ print(Chem.MolToSmiles(mol))</code></pre>
    best-effort interpretation — verify against the deposited chemical component dictionary when
    precision matters. Metals and coordination bonds are not represented as normal covalent bonds;
    the result may be disconnected.</p>
+
+<h2>Worked example</h2>
+<p>Load example pastes an aspirin ligand fragment generated on this site, not a full crystal
+   entry. That fragment (21 <code>HETATM</code> lines, residue <code>UNL</code>, with
+   <code>CONECT</code> records) converts to
+   <code>InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code>.
+   Coordinates, residue names and the PDB header are not part of that string. The matching
+   InChIKey is <code>BSYNRYMUTXBXSQ-UHFFFAOYSA-N</code> if you then use
+   <a href="/inchi-to-inchikey">InChI to InChIKey</a>.</p>
+<p>In a second check, two incomplete alanine <code>ATOM</code> lines were left in front of that
+   aspirin PDB. The converter treated the file as one molecule and no longer returned the aspirin
+   InChI. That is why ligand extraction is not optional when the file still contains protein
+   atoms.</p>
+<p>PDB to InChI differs from <a href="/mol-to-inchi">MOL to InChI</a> and
+   <a href="/sdf-to-inchi">SDF to InChI</a>: those formats already store bond orders. A PDB
+   ligand often does not, so a wrong bond perception becomes a wrong identifier. Compare the
+   InChI with the chemical component dictionary when the deposit is a real crystal structure.
+   For a compact editable line instead of an identifier, use
+   <a href="/pdb-to-smiles">PDB to SMILES</a>. If you still need a MOL2 copy of a modelled
+   ligand, flatten it with <a href="/mol2-to-smiles">MOL2 to SMILES</a> only when charges can be
+   regenerated later.</p>
 
 <h2>Common uses</h2>
 <ul>
@@ -1421,18 +1515,19 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "from_fmt": "mol2", "to_fmt": "sdf",
         "h1": "MOL2 to SDF Converter",
         "title": "MOL2 to SDF Converter — Tripos to Structure-Data File",
-        "description": "Convert Tripos MOL2 files to SDF online, preserving 3D coordinates for "
-                       "downstream modelling, viewers and compound database tools.",
-        "lead": "Move structures out of modelling software and into the SDF ecosystem without losing "
-                "the three-dimensional geometry.",
+        "description": "Convert Tripos MOL2 files to SDF online for viewers, editors and compound "
+                       "libraries. SYBYL atom types and partial charges are dropped.",
+        "lead": "Move structures out of modelling software and into the SDF ecosystem. Connectivity "
+                "is the point of this page; SYBYL atom types and partial charges are dropped, and "
+                "the written coordinates are not guaranteed to match the MOL2 atom block.",
         "placeholder": "Paste the contents of a .mol2 file or upload it",
         "prose": """
 <h2>What this MOL2 to SDF converter does</h2>
 <p>MOL2 (Tripos) is a modelling format that stores atoms, bonds, substructures, partial charges and
    SYBYL atom types. SDF is the standard structure-data format used by editors, databases and
-   compound libraries. This converter reads the MOL2 records and writes SDF, preserving the
-   structure and coordinates while dropping the modelling-specific annotations that SDF cannot
-   carry.</p>
+   compound libraries. This converter reads the MOL2 records and writes SDF, keeping connectivity
+   while dropping the modelling-specific annotations that SDF cannot carry. The coordinate
+   numbers are not guaranteed to match the MOL2 atom block line-for-line.</p>
 <p>Paste a MOL2 file or upload one. To get SMILES instead, use
    <a href="/mol2-to-smiles">MOL2 to SMILES</a>; to go the other way, use
    <a href="/smiles-to-mol2">SMILES to MOL2</a>.</p>
@@ -1442,8 +1537,8 @@ print(Chem.MolToSmiles(mol))</code></pre>
   <li><strong>Open in an editor</strong> — ChemDraw, Marvin and many viewers read SDF.</li>
   <li><strong>Build a compound library</strong> — SDF is the usual multi-record format for
       registration and screening.</li>
-  <li><strong>Keep the coordinates</strong> — SDF retains the 3D geometry from the modelling
-      file.</li>
+  <li><strong>Keep a 3D structure</strong> — SDF stores an atom block with coordinates, although
+      this site may rewrite the numbers while converting.</li>
   <li><strong>Add properties</strong> — SDF records can carry data fields; MOL2 substructure
       annotations do not map to them automatically.</li>
 </ul>
@@ -1454,7 +1549,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
     <tr><th>Information</th><th>In the SDF?</th></tr>
   </thead>
   <tbody>
-    <tr><td>Atom coordinates</td><td>Yes</td></tr>
+    <tr><td>Atom coordinates</td><td>An atom block is written, but the numbers are not guaranteed to match the MOL2 input line-for-line</td></tr>
     <tr><td>Connectivity and bond orders</td><td>Yes</td></tr>
     <tr><td>Formal charges</td><td>Yes, where the MOL2 file defines them</td></tr>
     <tr><td>SYBYL atom types</td><td>No — SDF has no equivalent field</td></tr>
@@ -1466,10 +1561,11 @@ print(Chem.MolToSmiles(mol))</code></pre>
    simulation package must regenerate them for the SDF structure.</p>
 
 <h2>Worked example</h2>
-<p>A ligand prepared in a modelling package as MOL2 converts to an SDF record with the same atom
-   coordinates and connectivity. The SDF record can be opened in a viewer, stored in a library or
-   converted to SMILES. The original partial charges and atom types are not present; if the
-   receiving tool needs them, assign them again.</p>
+<p>A ligand prepared as MOL2 converts to an SDF record with the same connectivity. In a public
+   check with the aspirin MOL2 produced by this site, the SDF atom coordinates were not the same
+   numbers as the MOL2 atom block. The original partial charges and SYBYL types (for aspirin the
+   MOL2 header is labelled GASTEIGER) are not present in the SDF; if the receiving tool needs
+   them, assign them again.</p>
 
 <h2>Multi-molecule MOL2 files</h2>
 <p>A MOL2 file can contain several named substructures. Each connected component may become a
@@ -1481,13 +1577,17 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>No. SDF has no standard field for MOL2 partial charges. Assign charges again in the receiving
    modelling or docking tool.</p>
 <h3>Are the coordinates preserved?</h3>
-<p>Yes — the atom coordinates from the MOL2 file are written into the SDF record.</p>
+<p>The SDF includes an atom block with coordinates, but they are not guaranteed to match the MOL2
+   input line-for-line. In a public check with aspirin, OpenBabel rewrote the positions. Verify
+   the output if exact coordinates matter.</p>
 <h3>Why did the number of records change?</h3>
 <p>A MOL2 file can contain multiple named substructures; each may become a separate record. Check
    the file and the output record count, and split the input if needed.</p>
 <h3>Can I convert the SDF back to MOL2?</h3>
-<p>Yes — use <a href="/sdf-to-mol2">SDF to MOL2</a>. The round trip preserves the structure and
-   coordinates, but not the original SYBYL atom types or partial charges.</p>
+<p>Yes — use the <a href="/convert">format converter</a> with MOL2 as the output, or convert
+   through <a href="/smiles-to-mol2">SMILES to MOL2</a>. The round trip can keep connectivity, but
+   not the original SYBYL atom types or partial charges, and the coordinates written by this site
+   are not guaranteed to match the input line-for-line.</p>
 <h3>Does it preserve stereochemistry?</h3>
 <p>Yes, when the MOL2 file defines it. A flat file without stereo information cannot produce a
    stereo-defined SDF record.</p>
@@ -1497,9 +1597,9 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Are MOL2 partial charges preserved in SDF?","acceptedAnswer":{"@type":"Answer","text":"No. SDF has no standard field for MOL2 partial charges. Assign charges again in the receiving modelling or docking tool."}},
-{"@type":"Question","name":"Are the coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"Yes, the atom coordinates from the MOL2 file are written into the SDF record."}},
+{"@type":"Question","name":"Are the coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"The SDF includes an atom block with coordinates, but they are not guaranteed to match the MOL2 input line-for-line. In a public check with aspirin, OpenBabel rewrote the positions. Verify the output if exact coordinates matter."}},
 {"@type":"Question","name":"Why did the number of records change?","acceptedAnswer":{"@type":"Answer","text":"A MOL2 file can contain multiple named substructures; each may become a separate record. Check the file and the output record count, and split the input if needed."}},
-{"@type":"Question","name":"Can I convert the SDF back to MOL2?","acceptedAnswer":{"@type":"Answer","text":"Yes, use the SDF to MOL2 converter. The round trip preserves the structure and coordinates, but not the original SYBYL atom types or partial charges."}},
+{"@type":"Question","name":"Can I convert the SDF back to MOL2?","acceptedAnswer":{"@type":"Answer","text":"Yes, use the format converter with MOL2 as the output, or convert through SMILES to MOL2. The round trip can keep connectivity, but not the original SYBYL atom types or partial charges, and the coordinates written by this site are not guaranteed to match the input line-for-line."}},
 {"@type":"Question","name":"Does it preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the MOL2 file defines it. A flat file without stereo information cannot produce a stereo-defined SDF record."}},
 {"@type":"Question","name":"Is the SDF ready for docking?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Docking needs hydrogens, charges and often a PDBQT file. Use the SDF as a structure or coordinate intermediate, then prepare the ligand for the docking program."}}
 ]}
@@ -1609,16 +1709,20 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "title": "SDF to PDB Converter — Structure Files for Molecular Viewers",
         "description": "Convert SDF files to PDB format online, for use with molecular viewers and "
                        "structure analysis tools.",
-        "lead": "PDB is the lingua franca of molecular viewers. Convert an SDF record when you need to "
-                "open it in PyMOL, Chimera or an online viewer.",
+        "lead": "Write an SDF library as PDB HETATM records so PyMOL, ChimeraX or another viewer can "
+                "open it. Bond orders are not stored in PDB; CONECT records carry connectivity only. "
+                "This is a viewer packaging step, not PDBQT docking preparation and not InChI "
+                "registration.",
         "placeholder": "Paste SDF records (separated by $$$$) or upload a .sdf file",
         "prose": """
 <h2>What this SDF to PDB converter does</h2>
 <p>SDF is the usual format for compound libraries; PDB is the usual format for molecular viewers.
    This converter reads the records in an SDF file and writes them as PDB models, so you can open
    a small library in PyMOL, ChimeraX, VMD, Jmol or another structure viewer.</p>
-<p>Paste a multi-record SDF or upload a file. Each record becomes a separate PDB model in the
-   output. For the reverse direction, use <a href="/pdb-to-sdf">PDB to SDF</a>.</p>
+<p>Paste a multi-record SDF or upload a file. A single-record conversion writes one PDB block
+   without <code>MODEL</code> wrappers. A multi-record conversion writes <code>MODEL</code> /
+   <code>ENDMDL</code> frames in source order. For the reverse direction, use
+   <a href="/pdb-to-sdf">PDB to SDF</a>.</p>
 
 <h2>When PDB is the right target</h2>
 <p>Molecular graphics tools — PyMOL, ChimeraX, VMD, Jmol — all read PDB natively. They also read
@@ -1628,20 +1732,24 @@ H  0.000000 -0.757200 -0.469200</code></pre>
 
 <h2>What changes</h2>
 <ul>
-  <li>Atom records become <code>HETATM</code> entries with element and coordinate columns.</li>
-  <li>Bond orders are not represented — PDB has no bond block, so tools perceive them from
-      distances.</li>
-  <li>Residue and chain identifiers are assigned generically.</li>
-  <li>Each SDF record becomes a separate model, so a library can be inspected as multiple frames.</li>
+  <li>Atom records become <code>HETATM</code> entries with element and coordinate columns.
+      Occupancy is written as 1.00 and the temperature factor as 0.00.</li>
+  <li>OpenBabel also writes <code>CONECT</code> records. Those list bonded atom serials; they do
+      not store bond orders, so a viewer still has to perceive single, double or aromatic bonds.</li>
+  <li>Residue names are assigned by the writer. In public checks, water was written as
+      <code>HOH</code> and aspirin as <code>UNL</code>.</li>
+  <li>A single SDF record is written as one PDB block. Two or more records become numbered
+      <code>MODEL</code> frames.</li>
 </ul>
 
 <h2>What is preserved</h2>
 <ul>
-  <li><strong>Atom coordinates</strong> — 2D or 3D coordinates from the SDF.</li>
+  <li><strong>Atom coordinates</strong> — a coordinate column is written, but the numbers are not
+      guaranteed to match the SDF atom block line-for-line.</li>
   <li><strong>Elements</strong> — atom types are written as element symbols.</li>
-  <li><strong>Connectivity</strong> — implicitly, through the coordinates and atom positions;
-      bond orders are not stored.</li>
-  <li><strong>Record order</strong> — models appear in the same order as the SDF records.</li>
+  <li><strong>Connectivity</strong> — <code>CONECT</code> records list bonded atoms; bond orders
+      are not stored.</li>
+  <li><strong>Record order</strong> — multi-record output keeps the source order.</li>
 </ul>
 
 <h2>Limitations</h2>
@@ -1656,10 +1764,18 @@ H  0.000000 -0.757200 -0.469200</code></pre>
 </ul>
 
 <h2>Worked example</h2>
-<p>An SDF with aspirin and caffeine produces a PDB file with two models: the aspirin model first,
-   then the caffeine model. Open the file in PyMOL and use the model/frame controls to switch
-   between them. The atom names and residue names are generic (for example, <code>UNL</code>), so
-   do not rely on them for compound identification.</p>
+<p>A one-record water SDF converts to a PDB block with three <code>HETATM</code> lines, residue
+   name <code>HOH</code>, and <code>CONECT</code> records for the two O–H bonds. There is no
+   <code>MODEL</code> wrapper. The first oxygen coordinate in a public check was not the same
+   number as the SDF atom line, so treat the PDB as a viewer file derived from the SDF.</p>
+<p>A two-record aspirin SDF produces two <code>MODEL</code> frames, 42 <code>HETATM</code> lines
+   in total (21 atoms each, because this site writes explicit hydrogens), and residue name
+   <code>UNL</code>. Open the file in PyMOL and use the model controls to switch frames. Do not
+   rely on <code>UNL</code> or the generic atom names for compound identification. SDF data
+   fields are not copied into the PDB.</p>
+<p>If the next step is AutoDock Vina rather than a viewer, use
+   <a href="/smiles-to-pdbqt">SMILES to PDBQT</a> and the
+   <a href="/guides/smiles-to-pdbqt-autodock-vina">ligand preparation guide</a>.</p>
 
 <h2>Common uses</h2>
 <ul>
@@ -1671,11 +1787,12 @@ H  0.000000 -0.757200 -0.469200</code></pre>
 
 <h2>Frequently asked questions</h2>
 <h3>Are bond orders preserved?</h3>
-<p>No. PDB has no bond block, so the viewer perceives bonds from atom distances. Aromatic rings and
-   charged groups may need manual inspection.</p>
+<p>No. PDB has no bond-order block. This site writes CONECT records for connectivity, but a viewer
+   still perceives single, double or aromatic bonds from geometry. Aromatic rings and charged
+   groups may need manual inspection.</p>
 <h3>Can I convert multiple SDF records at once?</h3>
-<p>Yes — each record becomes a separate PDB model. The models appear in the same order as the
-   source records.</p>
+<p>Yes. A single record is written as one PDB block without MODEL wrappers. Two or more records
+   become numbered MODEL frames in the same order as the source.</p>
 <h3>Does it preserve SDF properties?</h3>
 <p>No. Names, IDs and custom fields are dropped. Keep the SDF if you need the annotations.</p>
 <h3>Can I open the result in PyMOL or ChimeraX?</h3>
@@ -1690,8 +1807,8 @@ H  0.000000 -0.757200 -0.469200</code></pre>
    <a href="/batch">batch converter</a> or split the SDF into smaller files.</p>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Are bond orders preserved when converting SDF to PDB?","acceptedAnswer":{"@type":"Answer","text":"No. PDB has no bond block, so the viewer perceives bonds from atom distances. Aromatic rings and charged groups may need manual inspection."}},
-{"@type":"Question","name":"Can I convert multiple SDF records at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, each record becomes a separate PDB model. The models appear in the same order as the source records."}},
+{"@type":"Question","name":"Are bond orders preserved when converting SDF to PDB?","acceptedAnswer":{"@type":"Answer","text":"No. PDB has no bond-order block. This site writes CONECT records for connectivity, but a viewer still perceives single, double or aromatic bonds from geometry. Aromatic rings and charged groups may need manual inspection."}},
+{"@type":"Question","name":"Can I convert multiple SDF records at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. A single record is written as one PDB block without MODEL wrappers. Two or more records become numbered MODEL frames in the same order as the source."}},
 {"@type":"Question","name":"Does it preserve SDF properties?","acceptedAnswer":{"@type":"Answer","text":"No. Names, IDs and custom fields are dropped. Keep the SDF if you need the annotations."}},
 {"@type":"Question","name":"Can I open the result in PyMOL or ChimeraX?","acceptedAnswer":{"@type":"Answer","text":"Yes, both programs read PDB natively. Use the model or frame controls to switch between the records in a multi-model file."}},
 {"@type":"Question","name":"Is this suitable for docking?","acceptedAnswer":{"@type":"Answer","text":"No. AutoDock and Vina expect PDBQT, and receptor preparation requires removing waters, adding hydrogens, assigning charges and defining the search box. Use a dedicated docking preparation pipeline."}},

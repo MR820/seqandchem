@@ -31,7 +31,8 @@
     <tbody>
       <tr><td><code>from</code></td><td><code>smi</code></td><td>Input format id — <code>smi</code>,
           <code>inchi</code>, <code>mol</code>, <code>sdf</code>, <code>pdb</code>, <code>xyz</code>,
-          <code>cml</code>, <code>mol2</code></td></tr>
+          <code>cml</code>, <code>mol2</code>. For a write-up of MOL2 flattening, see the
+          <a href="/mol2-to-smiles">MOL2 to SMILES converter</a>.</td></tr>
       <tr><td><code>to</code></td><td><code>mol</code></td><td>Preselected output format</td></tr>
       <tr><td><code>title</code></td><td>auto</td><td>Heading shown in the widget</td></tr>
     </tbody>
@@ -71,7 +72,9 @@
         or 380–420&nbsp;px when the format picker and result panel are both visible.</li>
     <li><strong>No output for a valid molecule:</strong> try the full <a href="/convert">format
         converter</a> and check the input format selector; a PDB or MOL2 file may need different
-        input handling than a SMILES string.</li>
+        input handling than a SMILES string. Dedicated pages cover
+        <a href="/mol2-to-smiles">MOL2 to SMILES</a> and
+        <a href="/smiles-to-pdbqt">SMILES to PDBQT</a>.</li>
     <li><strong>Rate-limited:</strong> the public API allows 120 requests per minute per client;
         interactive use is far below that, but a page that calls it in a loop may hit the limit.</li>
   </ul>
@@ -94,6 +97,9 @@
     <a class="ghost-link" href="/api">API documentation</a>
     <a class="ghost-link" href="/api/openapi.json">OpenAPI spec</a>
     <a class="ghost-link" href="/convert">Full converter</a>
+    <a class="ghost-link" href="/mol2-to-smiles">MOL2 to SMILES</a>
+    <a class="ghost-link" href="/smiles-to-pdbqt">SMILES to PDBQT</a>
+    <a class="ghost-link" href="/guides/smiles-to-pdbqt-autodock-vina">Vina guide</a>
     <a class="ghost-link" href="/privacy">Privacy</a>
     <a class="ghost-link" href="/">All tools</a>
   </div>
