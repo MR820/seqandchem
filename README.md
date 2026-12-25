@@ -146,7 +146,7 @@ python -m pytest
 
 `requirements.txt` and `requirements-dev.txt` are hashed locks compiled from `requirements.in`
 and `requirements-dev.in`. Direct versions remain Flask 3.1.3, Flask-Compress 1.26, gunicorn
-26.2.0 and pytest 9.2.0.
+27.0.1 and pytest 9.2.0.
 
 The suite covers the formula and sequence helpers, heading and error-page contracts,
 the formats filter, IUPAC caching and the feedback body limit. GitHub Actions runs the suite on

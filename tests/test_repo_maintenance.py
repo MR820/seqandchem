@@ -10,7 +10,7 @@ RUNTIME_VERSIONS = {
     "click": "8.5.1",
     "flask": "3.1.3",
     "flask-compress": "1.26",
-    "gunicorn": "26.2.0",
+    "gunicorn": "27.0.1",
     "itsdangerous": "2.2.0",
     "jinja2": "3.1.6",
     "markupsafe": "3.0.4",
@@ -82,7 +82,7 @@ def test_direct_inputs_do_not_pin_openbabel_or_float_ranges():
         for line in (ROOT / "requirements-dev.in").read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
-    assert runtime_in == ["Flask==3.1.3", "Flask-Compress==1.26", "gunicorn==26.2.0"]
+    assert runtime_in == ["Flask==3.1.3", "Flask-Compress==1.26", "gunicorn==27.0.1"]
     assert dev_in == ["-r requirements.in", "pytest==9.2.0"]
     combined = "\n".join(runtime_in + dev_in).lower()
     assert "openbabel" not in combined
