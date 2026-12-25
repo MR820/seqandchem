@@ -1142,7 +1142,9 @@ def test_html_pages_do_not_link_post_api_endpoints():
         match = post_href.search(html)
         assert match is None, f"{path} links to {match.group(1)}"
         assert 'href="/sdf-to-mol2"' not in html, path
-        assert client.get("/api/v1/properties").status_code == 404
+        properties_get = client.get("/api/v1/properties")
+        assert properties_get.status_code == 301
+        assert properties_get.headers["Location"].endswith("/api#ep-properties")
         break
 
     for path in ("/properties", "/lipinski", "/guides/lipinski-rule-of-five"):

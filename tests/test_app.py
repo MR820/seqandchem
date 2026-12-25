@@ -92,7 +92,8 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
     robots = c.get("/robots.txt")
     assert robots.status_code == 200
     assert robots.get_data(as_text=True) == (
-        "User-agent: *\nAllow: /\nSitemap: http://localhost/sitemap.xml\n"
+        "User-agent: *\nAllow: /\nDisallow: /api/v1/\n"
+        "Sitemap: http://localhost/sitemap.xml\n"
     )
 
     formats = c.get("/api/v1/formats")
@@ -508,3 +509,133 @@ def test_docs_describe_the_implemented_behavior():
     bio_desc = spec["paths"]["/api/v1/bio"]["post"]["description"]
     assert "0, 1 or 2" in bio_desc
     assert "six" not in bio_desc.lower()
+
+
+def _assert_redirect(response, suffix):
+    assert response.status_code == 301
+    location = response.headers["Location"]
+    assert location.endswith(suffix), location
+
+
+def test_get_and_head_on_post_only_v1_redirect_to_api_docs(monkeypatch):
+    calls = []
+
+    def boom(*_args, **_kwargs):
+        calls.append(True)
+        raise AssertionError("GET/HEAD must not run a conversion")
+
+    cases = (
+        ("/api/v1/convert", "/api#ep-convert"),
+        ("/api/v1/convert?from=smi&to=inchi&data=CCO", "/api#ep-convert"),
+        ("/api/v1/properties?smiles=CCO", "/api#ep-properties"),
+        ("/api/v1/properties?smi=CCO", "/api#ep-properties"),
+        ("/api/v1/iupac?name=aspirin", "/api#ep-iupac"),
+        ("/api/v1/iupac/(6R)-2-bromo-3-methyl-6-(prop-1-en-2-yl)cyclohept-2-en-1-one",
+         "/api#ep-iupac"),
+        ("/api/v1/iupac-to-structure?name=aspirin", "/api#ep-iupac"),
+        ("/api/v1/lipinski", "/api"),
+        ("/api/v1/depict", "/api#ep-depict"),
+        ("/api/v1/gen3d", "/api#ep-gen3d"),
+        ("/api/v1/substructure", "/api#ep-substructure"),
+        ("/api/v1/fingerprint", "/api#ep-fingerprint"),
+        ("/api/v1/similarity", "/api#ep-similarity"),
+        ("/api/v1/batch", "/api#ep-batch"),
+        ("/api/v1/formula", "/api#ep-formula"),
+        ("/api/v1/bio", "/api#ep-bio"),
+    )
+    c = client()
+    example = c.get("/api/v1/example")
+    assert example.status_code == 200
+    assert example.get_json()["ok"] is True
+    formats = c.get("/api/v1/formats")
+    assert formats.status_code == 200
+    assert formats.get_json()["ok"] is True
+
+    monkeypatch.setattr(app_module, "run_obabel", boom)
+    monkeypatch.setattr(app_module, "_cached_iupac_lookup", boom)
+    for path, suffix in cases:
+        _assert_redirect(c.get(path), suffix)
+        _assert_redirect(c.head(path), suffix)
+    assert calls == []
+
+    missing = c.get("/api/v1/does-not-exist")
+    assert missing.status_code == 404
+    assert missing.get_json()["error"] == "Not found"
+
+
+def test_post_v1_endpoints_are_unchanged():
+    c = client()
+    convert = c.post("/api/v1/convert", json={
+        "from": "smi", "to": "inchi", "data": "CC(=O)Oc1ccccc1C(=O)O",
+    })
+    assert convert.status_code == 200
+    body = convert.get_json()
+    assert body["ok"] is True
+    assert body["result"].startswith("InChI=")
+    assert convert.headers.get("X-Robots-Tag") == "noindex"
+
+    empty = c.post("/api/v1/convert", json={})
+    assert empty.status_code == 400
+    assert empty.get_json()["ok"] is False
+    assert empty.headers.get("X-Robots-Tag") == "noindex"
+
+    props = c.post("/api/v1/properties", json={"data": "CCO", "from": "smi"})
+    assert props.status_code == 200
+    assert props.get_json()["ok"] is True
+    assert props.headers.get("X-Robots-Tag") == "noindex"
+
+    formula = c.post("/api/v1/formula", json={"mode": "formula", "formula": "C9H8O4"})
+    assert formula.status_code == 200
+    assert formula.get_json()["ok"] is True
+    assert formula.headers.get("X-Robots-Tag") == "noindex"
+
+
+def test_legacy_docs_and_iupac_html_redirects():
+    c = client()
+    _assert_redirect(c.get("/api-docs"), "/api")
+    _assert_redirect(c.get("/api-docs/"), "/api")
+    docs = c.get("/api-docs?utm=seo")
+    assert docs.status_code == 301
+    assert _location_parts(docs) == ("/api", "utm=seo")
+
+    legacy = (
+        "/IUPAC-name-to-structure-online-text-to-image_converter-input_string_with_IUPAC_names.html"
+    )
+    _assert_redirect(c.get(legacy), "/iupac-to-structure")
+    with_query = c.get(legacy + "?name=aspirin")
+    assert with_query.status_code == 301
+    assert _location_parts(with_query) == ("/iupac-to-structure", "name=aspirin")
+    assert c.get("/api").status_code == 200
+    assert c.get("/iupac-to-structure").status_code == 200
+
+
+def test_robots_txt_disallows_api_v1_but_keeps_docs_crawlable():
+    robots = client().get("/robots.txt").get_data(as_text=True)
+    lines = robots.splitlines()
+    assert "Disallow: /api/v1/" in lines
+    assert "Allow: /" in lines
+    assert "Disallow: /api" not in lines
+    assert "Disallow: /api/" not in lines
+    docs = client().get("/api")
+    assert docs.status_code == 200
+    assert docs.headers.get("X-Robots-Tag") is None
+
+
+def test_batch_sample_templates_are_served_from_static():
+    page = client().get("/batch")
+    assert page.status_code == 200
+    html = page.get_data(as_text=True)
+    assert 'href="/sample-batch.smi"' in html
+    assert 'href="/sample-batch.sdf"' in html
+
+    smi = client().get("/sample-batch.smi")
+    sdf = client().get("/sample-batch.sdf")
+    assert smi.status_code == 200
+    assert sdf.status_code == 200
+    smi_text = smi.get_data(as_text=True)
+    sdf_text = sdf.get_data(as_text=True)
+    for token in ("CCO", "CCN", "c1ccccc1O", "CC(=O)O", "C1CCCCC1"):
+        assert token in smi_text
+    assert sdf_text.count("$$$$") == 5
+    for title in ("ethanol", "ethylamine", "phenol", "acetic_acid", "cyclohexane"):
+        assert title in sdf_text

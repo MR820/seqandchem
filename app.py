@@ -1177,7 +1177,12 @@ def llms_txt():
 @app.get("/robots.txt")
 def robots():
     base = _base_url()
-    body = f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n"
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/v1/\n"
+        f"Sitemap: {base}/sitemap.xml\n"
+    )
     return Response(body, mimetype="text/plain")
 
 
@@ -2170,6 +2175,20 @@ def page_api_docs():
     return _render("api")
 
 
+@app.get("/api-docs")
+@app.get("/api-docs/")
+def page_api_docs_legacy():
+    return _slashless_redirect("/api")
+
+
+@app.get("/IUPAC-name-to-structure-online-text-to-image_converter-input_string_with_IUPAC_names.html")
+def page_legacy_iupac_html():
+    target = "/iupac-to-structure"
+    if request.query_string:
+        target += "?" + request.query_string.decode()
+    return redirect(target, code=301)
+
+
 _V1_ENDPOINTS = [
     ("formats", "get", api_formats),
     ("example", "get", api_example),
@@ -2188,6 +2207,35 @@ _V1_ENDPOINTS = [
 for _name, _method, _fn in _V1_ENDPOINTS:
     app.add_url_rule(f"/api/v1/{_name}", endpoint=f"v1_{_name}",
                      view_func=_fn, methods=[_method.upper()])
+
+
+# Crawlers discover POST-only /api/v1/* URLs from the OpenAPI spec and docs
+# examples, then probe them with GET. Those GETs used to fall through to the
+# static-file catch-all and return 404. Send GET/HEAD to the matching docs
+# section instead; never run a conversion or calculation on GET.
+_V1_GET_DOCS = {
+    name: f"/api#ep-{name}"
+    for name, method, _fn in _V1_ENDPOINTS
+    if method == "post"
+}
+_V1_GET_DOCS.update({
+    "iupac-to-structure": "/api#ep-iupac",
+    "lipinski": "/api",
+})
+
+
+def _v1_get_docs_redirect(rest):
+    target = _V1_GET_DOCS.get(rest)
+    if target is None and rest.startswith("iupac/"):
+        target = "/api#ep-iupac"
+    if target is None:
+        abort(404)
+    return redirect(target, code=301)
+
+
+@app.route("/api/v1/<path:rest>", methods=["GET", "HEAD"])
+def v1_get_docs(rest):
+    return _v1_get_docs_redirect(rest)
 
 
 def _openapi_spec():
