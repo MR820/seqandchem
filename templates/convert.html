@@ -172,8 +172,8 @@
      disappear in SMILES or InChI and are generated again if you later choose a 3D format.</p>
   <h3>Can I convert more than one molecule here?</h3>
   <p>A short SDF or a few SMILES lines pasted together will convert. For a library of up to
-     5,000 records, use the <a href="/batch">batch converter</a>. For a script, use the
-     <a href="/api">API</a>.</p>
+     5,000 records, upload the file on the <a href="/batch">batch converter</a>. If the library
+     exceeds that limit, split it and convert each batch on the web.</p>
   <h3>Why does conversion fail for some inputs?</h3>
   <p>The text may not match the input format you selected, or a required block may be missing
      (for example a MOL file without an atom table). A protein PDB converted to a small-molecule
@@ -189,7 +189,7 @@
 {"@type":"Question","name":"What if my format is not in the one-click list?","acceptedAnswer":{"@type":"Answer","text":"If this server's OpenBabel build can read it and write the target, both appear in the dropdowns. The one-click list is only the common pairs. An unlisted pair is still converted here."}},
 {"@type":"Question","name":"Do the checkboxes apply to every output?","acceptedAnswer":{"@type":"Answer","text":"No. 3D coordinates matter for coordinate formats such as MOL, SDF, PDB, XYZ and MOL2. Canonicalize asks for the canonical SMILES from OpenBabel when the output is SMILES; InChI is already a standard identifier and does not need that flag. Add hydrogens and remove hydrogens change explicit hydrogen atoms. Deduplicate drops repeated structures in a multi-record paste."}},
 {"@type":"Question","name":"Will a round trip return the same text?","acceptedAnswer":{"@type":"Answer","text":"Connectivity and defined stereochemistry survive when both formats can store them. The exact SMILES string can still change, because canonical SMILES is toolkit-specific. Coordinates disappear in SMILES or InChI and are generated again if you later choose a 3D format."}},
-{"@type":"Question","name":"Can I convert more than one molecule here?","acceptedAnswer":{"@type":"Answer","text":"A short SDF or a few SMILES lines pasted together will convert. For a library of up to 5,000 records, use the batch converter. For a script, use the API."}},
+{"@type":"Question","name":"Can I convert more than one molecule here?","acceptedAnswer":{"@type":"Answer","text":"A short SDF or a few SMILES lines pasted together will convert. For a library of up to 5,000 records, upload the file on the batch converter. If the library exceeds that limit, split it and convert each batch on the web."}},
 {"@type":"Question","name":"Why does conversion fail for some inputs?","acceptedAnswer":{"@type":"Answer","text":"The text may not match the input format you selected, or a required block may be missing, for example a MOL file without an atom table. A protein PDB converted to a small-molecule line notation can also come back disconnected; convert the ligand fragment instead. The status line quotes OpenBabel's message."}}
 ]}
 </script>

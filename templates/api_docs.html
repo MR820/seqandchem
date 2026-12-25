@@ -7,6 +7,13 @@
    names and process FASTA/FASTQ — no API key, no sign-up, CORS enabled.</p>
 
 <div class="card">
+  <p style="margin:0">For interactive work, batch conversion and visualisation, use SeqChem's
+     <a href="/">web tools</a> and the <a href="/batch">batch converter</a>. Those pages keep
+     2D drawings, 3D viewers and file upload in the browser. This page documents the JSON
+     interface for directories and integrations.</p>
+</div>
+
+<div class="card">
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(148px,1fr))">
     <div><label>Base URL</label><div><code>https://seqandchem.com</code></div></div>
     <div><label>Auth</label><div>None</div></div>
@@ -39,15 +46,6 @@ r = requests.post("https://seqandchem.com/api/v1/convert", json={
 r.raise_for_status()
 print(r.json()["result"])
 # InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)</code></pre>
-
-<p>Or use the official client — standard library only, no dependencies:</p>
-<pre><code>pip install seqchem</code></pre>
-<pre><code>from seqchem import Client
-
-c = Client()
-print(c.convert("CC(=O)Oc1ccccc1C(=O)O", to="inchi")["result"])
-print(c.properties("CCO")[0]["props"]["MW"])      # 46.0684
-print(c.similarity("CCO", "CCCO"))                # Tanimoto</code></pre>
 
 <p>And from the browser — CORS is enabled, so this works from any origin:</p>
 <pre><code>const res = await fetch("https://seqandchem.com/api/v1/properties", {
@@ -367,6 +365,18 @@ console.log(data.rows[0].props.MW);   // 180.157</code></pre>
    into Postman, Insomnia, or any OpenAPI client generator.</p>
 <p>Questions, bug reports or a use case the API does not cover:
    <a href="#" data-feedback-open>send anonymous feedback</a>.</p>
+
+<h2 id="python-client">Python client</h2>
+<p>A small standard-library client is available for scripts that already call this JSON
+   interface. Interactive conversion, batch files and structure visualisation stay on the
+   <a href="/">web tools</a> and <a href="/batch">/batch</a>.</p>
+<pre><code>pip install seqchem</code></pre>
+<pre><code>from seqchem import Client
+
+c = Client()
+print(c.convert("CC(=O)Oc1ccccc1C(=O)O", to="inchi")["result"])
+print(c.properties("CCO")[0]["props"]["MW"])      # 46.0684
+print(c.similarity("CCO", "CCCO"))                # Tanimoto</code></pre>
 
 </div>
 

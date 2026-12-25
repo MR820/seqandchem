@@ -68,10 +68,11 @@
      five”, “One violation — usually still considered drug-like”, or “N violations — likely poor
      oral bioavailability”. TPSA and rotatable bonds are scored against the Veber limits on the
      same table, but they are counted separately and do not change that headline.</p>
-  <p>Multiple molecules are accepted — one per line. For a full descriptor table rather than a
-     pass/fail summary, use the <a href="/properties">molecular property calculator</a>. For a
-     library, use the <a href="/batch">batch converter</a> or the
-     <a href="/api#ep-properties">properties API</a>.</p>
+  <p>Multiple molecules are accepted — one per line, or upload a structure file. For a full
+     descriptor table rather than a pass/fail summary, use the
+     <a href="/properties">molecular property calculator</a>. For a larger library, split the
+     list and check each batch on this page, or compute the raw descriptors on the
+     <a href="/properties">property calculator</a>.</p>
 
   <h2>Worked example: aspirin</h2>
   <p>SMILES: <code>CC(=O)Oc1ccccc1C(=O)O</code></p>
@@ -135,9 +136,9 @@
   <h3>How are hydrogen bond donors and acceptors counted?</h3>
   <p>The pass/fail flag uses OpenBabel’s hydrogen-bond donor and acceptor descriptors (HBD and HBA1). The usual Lipinski interpretation counts N–H and O–H groups as donors and nitrogen and oxygen atoms as acceptors; treat the number on this page as the OpenBabel value, and do not assume it will match a hand count of every N and O atom on every structure.</p>
   <h3>Can I check a whole library?</h3>
-  <p>Yes. Paste multiple SMILES, one per line, or use the <a href="/batch">batch converter</a>.
-     For large libraries, call the <a href="/api#ep-properties">API</a> and apply the thresholds in
-     your own spreadsheet.</p>
+  <p>Yes. Paste multiple SMILES, one per line, or upload a structure file. For a large library,
+     split the list and check each batch on this page. For the raw descriptor values, use the
+     <a href="/properties">molecular property calculator</a>.</p>
   <h3>Why does my logP differ from another calculator?</h3>
   <p>logP is predicted, not measured. Different implementations (OpenBabel, RDKit, Crippen,
      XLogP) use different atom contributions and can differ by a few tenths. The pass/fail result
@@ -151,7 +152,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What counts as a violation?","acceptedAnswer":{"@type":"Answer","text":"Each property is compared independently. A value beyond the threshold is one violation. The usual guidance is that two or more violations predict poor oral absorption; one violation is common and not automatically disqualifying."}},
 {"@type":"Question","name":"How are hydrogen bond donors and acceptors counted?","acceptedAnswer":{"@type":"Answer","text":"The pass/fail flag uses OpenBabel’s hydrogen-bond donor and acceptor descriptors (HBD and HBA1). The usual Lipinski interpretation counts N–H and O–H groups as donors and nitrogen and oxygen atoms as acceptors; treat the number on this page as the OpenBabel value, and do not assume it will match a hand count of every N and O atom on every structure."}},
-{"@type":"Question","name":"Can I check a whole library?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste multiple SMILES, one per line, or use the batch converter. For large libraries, call the API and apply the thresholds in your own spreadsheet."}},
+{"@type":"Question","name":"Can I check a whole library?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste multiple SMILES, one per line, or upload a structure file. For a large library, split the list and check each batch on this page. For the raw descriptor values, use the molecular property calculator."}},
 {"@type":"Question","name":"Why does my logP differ from another calculator?","acceptedAnswer":{"@type":"Answer","text":"logP is predicted, not measured. Different implementations use different atom contributions and can differ by a few tenths. The pass or fail result is usually stable near the threshold, but borderline compounds should be checked with an experimental value."}}
 ]}
 </script>

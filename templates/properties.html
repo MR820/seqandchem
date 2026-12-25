@@ -114,8 +114,9 @@
     <li>Comparing analogues during lead optimisation.</li>
     <li>Generating InChI and InChIKey identifiers for cross-database lookup.</li>
   </ul>
-  <p>For a library, use the <a href="/batch">batch converter</a> or call the
-     <a href="/api#ep-properties">properties API</a>. For structural comparison, use the
+  <p>For a library, paste one SMILES per line or upload a multi-record file on this page.
+     Convert formats first with the <a href="/batch">batch converter</a> if needed. For
+     structural comparison, use the
      <a href="/similarity">Tanimoto similarity calculator</a>.</p>
 
   <h2>Frequently asked questions</h2>
@@ -133,7 +134,8 @@
      closely; logP and TPSA may differ by a small amount.</p>
   <h3>Can I calculate properties for multiple molecules?</h3>
   <p>Yes. Paste one SMILES per line, or upload a multi-record SDF. The result table has one row
-     per molecule. For very large libraries, use the batch endpoint or the API.</p>
+     per molecule. For a very large library, split the file and calculate each batch on this
+     page.</p>
   <h3>Does it handle salts and counter-ions?</h3>
   <p>Yes, they are included as separate components. That changes the molecular weight and some
      descriptors. If you want the parent compound only, strip the salt before calculating.</p>
@@ -150,7 +152,7 @@
 {"@type":"Question","name":"What is logP?","acceptedAnswer":{"@type":"Answer","text":"logP is the base-10 logarithm of the octanol/water partition coefficient for the neutral form of a molecule. It measures lipophilicity: higher values mean the compound prefers octanol over water. It is a key input to Lipinski's rule of five."}},
 {"@type":"Question","name":"What is TPSA?","acceptedAnswer":{"@type":"Answer","text":"Topological polar surface area is the surface area contributed by polar atoms, mainly nitrogen and oxygen, and their attached hydrogens. It correlates with passive membrane permeability; values above about 140 square angstroms are often associated with poor oral absorption."}},
 {"@type":"Question","name":"Why do my values differ from PubChem?","acceptedAnswer":{"@type":"Answer","text":"Descriptors such as logP and TPSA are predictions, and different implementations use different atom types and correction factors. Molecular weight and formula should match closely; logP and TPSA may differ by a small amount."}},
-{"@type":"Question","name":"Can I calculate properties for multiple molecules?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste one SMILES per line, or upload a multi-record SDF. The result table has one row per molecule. For very large libraries, use the batch endpoint or the API."}},
+{"@type":"Question","name":"Can I calculate properties for multiple molecules?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste one SMILES per line, or upload a multi-record SDF. The result table has one row per molecule. For a very large library, split the file and calculate each batch on this page."}},
 {"@type":"Question","name":"Does it handle salts and counter-ions?","acceptedAnswer":{"@type":"Answer","text":"Yes, they are included as separate components. That changes the molecular weight and some descriptors. If you want the parent compound only, strip the salt before calculating."}},
 {"@type":"Question","name":"What is molar refractivity?","acceptedAnswer":{"@type":"Answer","text":"Molar refractivity is a measure of the total polarizability of a mole of the substance. It is used as a descriptor in QSAR models and is related to molecular volume and polarizability."}}
 ]}

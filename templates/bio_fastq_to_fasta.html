@@ -84,8 +84,9 @@ ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code></pre>
   <p>No. It only changes the format. Trimming, adapter removal and quality filtering should be
      done before conversion with a dedicated tool.</p>
   <h3>How many records can I convert?</h3>
-  <p>The web textarea is intended for interactive files. For a large FASTQ file, use the
-     <a href="/api">API</a> or a command-line tool such as <code>seqtk</code>.</p>
+  <p>Paste or upload the FASTQ on this page. Multi-record files are converted in one run.
+     If a file is too large for the browser upload, split it into smaller FASTQ batches and
+     convert each batch here.</p>
   <h3>What happens to the <code>+</code> line?</h3>
   <p>It is discarded along with the quality string. FASTA has no equivalent line.</p>
 </div>
@@ -96,7 +97,7 @@ ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG</code></pre>
 {"@type":"Question","name":"Are the identifiers preserved when converting FASTQ to FASTA?","acceptedAnswer":{"@type":"Answer","text":"Yes. The at-sign header becomes a greater-than header with the same content, including any description after the identifier."}},
 {"@type":"Question","name":"Can I recover the quality scores after conversion?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion is one-way; the quality data is removed. Keep the original FASTQ file if you may need it."}},
 {"@type":"Question","name":"Does the FASTQ to FASTA converter trim or filter reads?","acceptedAnswer":{"@type":"Answer","text":"No. It only changes the format. Trimming, adapter removal and quality filtering should be done before conversion with a dedicated tool."}},
-{"@type":"Question","name":"How many records can I convert?","acceptedAnswer":{"@type":"Answer","text":"The web textarea is intended for interactive files. For a large FASTQ file, use the API or a command-line tool such as seqtk."}},
+{"@type":"Question","name":"How many records can I convert?","acceptedAnswer":{"@type":"Answer","text":"Paste or upload the FASTQ on this page. Multi-record files are converted in one run. If a file is too large for the browser upload, split it into smaller FASTQ batches and convert each batch here."}},
 {"@type":"Question","name":"What happens to the plus line?","acceptedAnswer":{"@type":"Answer","text":"It is discarded along with the quality string. FASTA has no equivalent line."}}
 ]}
 </script>
