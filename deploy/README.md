@@ -103,7 +103,7 @@ another notification service, and it does not replace either primary check.
 ## Dependencies
 
 `requirements.in` lists the direct runtime pins (Flask 3.1.3, Flask-Compress 1.26, gunicorn
-26.2.0). `requirements.txt` is the hashed pip-compile lock, including the transitive set already
+27.0.1). `requirements.txt` is the hashed pip-compile lock, including the transitive set already
 resolved by CI on 2026-11-18. Tests install `requirements-dev.txt`, which adds pytest 9.2.0 and
 its dependencies. Regenerate with the commands in the `.in` files; do not hand-edit the locks.
 
