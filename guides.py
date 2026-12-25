@@ -321,7 +321,7 @@ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII</code></pre>
 "smiles-to-pdbqt-autodock-vina": {
         "path": "/guides/smiles-to-pdbqt-autodock-vina",
         "h1": "SMILES to PDBQT for AutoDock Vina: A Practical Ligand Preparation Guide",
-        "title": "SMILES to PDBQT for AutoDock Vina — Ligand Preparation Guide (2026)",
+        "title": "SMILES to PDBQT for AutoDock Vina — Ligand Preparation Guide",
         "description": "A practical workflow for turning a SMILES into a docking-ready PDBQT: "
                        "3D coordinates, protonation, charges, torsions, receptor preparation and "
                        "validation.",
@@ -668,10 +668,9 @@ IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII</code></pre>
 GUIDE_INDEX = {
     "path": "/guides/",
     "h1": "Guides",
-    "title": "Chemistry & Bioinformatics Guides — SeqChem",
-    "description": "Practical guides on chemical file formats, molecular descriptors, docking "
-                   "preparation and sequence formats: SMILES vs InChI, Lipinski's rule of five, "
-                   "molecular weight, SMILES to PDBQT, FASTA vs FASTQ.",
+    "title": "SeqChem Guides — Chemistry and Bioinformatics Explainers",
+    "description": "Practical guides on chemical formats, descriptors, docking and sequences: "
+                   "SMILES vs InChI, Lipinski's rule of five, molecular weight and FASTA vs FASTQ.",
 }
 
 # Additional practical sections for the guide pages (see seo_copy.py).

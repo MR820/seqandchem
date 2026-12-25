@@ -457,9 +457,8 @@ PAGE_META = {
         "page": "properties",
         "template": "properties.html",
         "title": "Molecular Property Calculator — MW, logP, TPSA, HBD, HBA",
-        "description": "Calculate molecular weight, logP, TPSA, hydrogen bond donors and "
-                       "acceptors, rotatable bonds, InChI and InChIKey from SMILES or a structure "
-                       "file. Includes descriptor definitions and a worked example.",
+        "description": "Calculate molecular weight, logP, TPSA, H-bond donors and acceptors, "
+                       "rotatable bonds, InChI and InChIKey from SMILES or a structure file.",
     },
     "depict": {
         "page": "depict",
@@ -488,8 +487,7 @@ PAGE_META = {
         "template": "similarity.html",
         "title": "Tanimoto Similarity Calculator — Molecular Similarity Online",
         "description": "Compare two molecules with the Tanimoto coefficient using FP2, FP3, FP4 "
-                       "or MACCS fingerprints. Includes score interpretation, fingerprint guide "
-                       "and worked example.",
+                       "or MACCS fingerprints. Includes score interpretation and a worked example.",
     },
 }
 
@@ -541,8 +539,8 @@ PAGE_META.update({
     "inchi-to-smiles": {
         "page": "convert", "nav": "", "template": "inchi_to_smiles.html",
         "title": "InChI to SMILES Converter — Free Online Chemistry Tool",
-        "description": "Convert InChI identifiers back to SMILES strings online with OpenBabel. "
-                       "Free, instant, no registration required.",
+        "description": "Convert InChI identifiers back to editable SMILES strings online with "
+                       "OpenBabel. Connectivity and defined stereochemistry are recovered.",
         "h1": "InChI to SMILES Converter",
         "lead": "Recover a usable SMILES string from an InChI so you can paste it into a viewer, "
                 "editor, model or script. Connectivity and defined stereochemistry come back; the "
@@ -563,9 +561,8 @@ PAGE_META.update({
     "sdf-to-smiles": {
         "page": "convert", "nav": "", "template": "sdf_to_smiles.html",
         "title": "SDF to SMILES Converter — Free Online Chemistry Tool",
-        "description": "Convert SDF and SD structure files to SMILES strings. Multi-record files "
-                       "are supported — one SMILES per molecule in the same order, with "
-                       "stereochemistry preserved and an optional canonical output.",
+        "description": "Convert SDF and SD files to SMILES. Multi-record libraries are supported: "
+                       "one SMILES per molecule, in the same order, with stereochemistry kept.",
         "h1": "SDF to SMILES Converter",
         "lead": "Flatten an SDF / SD compound library into one SMILES string per molecule, in the "
                 "same order as the file. Paste a multi-record file (records end with $$$$) or "
@@ -579,9 +576,8 @@ PAGE_META.update({
     "mol-to-smiles": {
         "page": "convert", "nav": "", "template": "mol_to_smiles.html",
         "title": "MOL to SMILES Converter — Free Online Chemistry Tool",
-        "description": "Convert MDL MOL files to SMILES strings online. Preserves connectivity, "
-                       "charges and defined stereochemistry; works with ChemDraw, Marvin, "
-                       "Avogadro and V2000/V3000 files.",
+        "description": "Convert MDL MOL files to SMILES online. Keeps connectivity, charges and "
+                       "defined stereochemistry from ChemDraw, Marvin, Avogadro and V2000/V3000 files.",
         "h1": "MOL to SMILES Converter",
         "lead": "Turn one MDL MOL record — the single-structure file ChemDraw, Marvin and "
                 "Avogadro export — into a SMILES string you can search, paste into a script, or "
@@ -619,9 +615,8 @@ PAGE_META.update({
     "lipinski": {
         "page": "lipinski", "template": "lipinski.html",
         "title": "Lipinski Rule of Five Calculator — Drug-likeness Checker",
-        "description": "Check a molecule against Lipinski's rule of five and the Veber rules: "
-                       "molecular weight, logP, hydrogen bond donors and acceptors, TPSA and "
-                       "rotatable bonds. Free online calculator with worked examples.",
+        "description": "Check a molecule against Lipinski's rule of five and Veber rules: "
+                       "molecular weight, logP, H-bond donors and acceptors, TPSA and rotatable bonds.",
     },
 })
 
@@ -847,9 +842,8 @@ BIO_PAGES = {
     "bio-translate": {
         "path": "/bio/translate", "op": "translate", "template": "bio_translate.html",
         "title": "DNA to Protein Translation — Codon Chart & Amino Acid Decoder",
-        "description": "Translate a DNA or RNA sequence into amino acids in a chosen forward "
-                       "reading frame, using the standard genetic code. Includes a codon chart and "
-                       "an amino acid decoder. It does not search for the first start codon.",
+        "description": "Translate DNA or RNA into amino acids in one forward reading frame with "
+                       "the standard genetic code. It does not search for a start codon.",
         "h1": "DNA to Protein Translation",
         "lead": "Translate a DNA or RNA sequence into amino acids with the standard genetic code, "
                 "in the forward reading frame you select (+1, +2 or +3). The tool starts at the "
@@ -863,9 +857,8 @@ BIO_PAGES = {
         "path": "/protein-molecular-weight-calculator", "op": "protein_mw",
         "template": "bio_protein_mw.html",
         "title": "Protein Molecular Weight Calculator — Sequence to kDa",
-        "description": "Calculate the average and monoisotopic molecular weight of a protein or "
-                       "peptide from its amino acid sequence or FASTA file. Free online calculator "
-                       "with worked examples and ambiguity notes.",
+        "description": "Calculate average and monoisotopic molecular weight of a protein or "
+                       "peptide from an amino acid sequence or FASTA file, with worked examples.",
         "h1": "Protein Molecular Weight Calculator",
         "lead": "Paste a protein or peptide sequence, in one-letter code or FASTA, to get the "
                 "average molecular weight and the monoisotopic mass in Da and kDa. The result is "
@@ -880,9 +873,8 @@ BIO_PAGES = {
         "path": "/dna-molecular-weight-calculator", "op": "dna_mw",
         "template": "bio_dna_mw.html",
         "title": "DNA Molecular Weight Calculator — ssDNA & dsDNA",
-        "description": "Calculate the molecular weight of single-stranded and double-stranded DNA "
-                       "or RNA from a sequence, with base composition and GC content. Free online "
-                       "calculator with worked examples.",
+        "description": "Calculate molecular weight of single-stranded and double-stranded DNA "
+                       "or RNA from a sequence, with base composition and GC content.",
         "h1": "DNA Molecular Weight Calculator",
         "lead": "Paste a DNA or RNA sequence to get the single-stranded and double-stranded "
                 "molecular weight, the base composition and the GC content. Masses are calculated "
@@ -898,9 +890,8 @@ BIO_PAGES = {
         "path": "/primer-tm-calculator", "op": "primer_tm",
         "template": "bio_primer_tm.html",
         "title": "Primer Tm Calculator — Melting Temperature & GC Content",
-        "description": "Calculate primer melting temperature (Tm) and GC content from a sequence. "
-                       "Includes Wallace and salt-adjusted estimates, 3′ end GC and batch FASTA "
-                       "support. Free online primer design calculator.",
+        "description": "Calculate primer melting temperature (Tm) and GC content from a sequence, "
+                       "with Wallace and salt-adjusted estimates, 3′ end GC and FASTA support.",
         "h1": "Primer Tm Calculator",
         "lead": "Paste one or more primer sequences to estimate melting temperature with the "
                 "Wallace rule and a salt-adjusted formula, and to read GC content and the GC "
@@ -925,34 +916,30 @@ PAGE_META.update({
     "formula": {
         "page": "formula", "template": "formula.html",
         "title": "Molecular Weight Calculator — Average MW from Formula or SMILES",
-        "description": "Calculate average molecular weight and elemental composition from a chemical "
-                       "formula, or from a structure in SMILES, MOL, SDF, PDB or InChI. For weighing "
-                       "a sample or preparing a solution, not for monoisotopic mass or file conversion.",
+        "description": "Calculate average molecular weight and composition from a formula or from "
+                       "SMILES, MOL, SDF, PDB or InChI. For weighing samples, not monoisotopic mass.",
     },
     "iupac": {
         "page": "iupac", "template": "iupac.html",
         "title": "IUPAC Name to Structure — SMILES, InChI and a 2D Drawing",
-        "description": "Convert an IUPAC name or common chemical name into a structure: SMILES, "
-                       "InChI, InChIKey and a 2D image. Powered by OPSIN with a PubChem fallback. "
-                       "Free online name-to-structure tool.",
+        "description": "Convert an IUPAC or common chemical name into a structure: SMILES, "
+                       "InChI, InChIKey and a 2D image. Powered by OPSIN with a PubChem fallback.",
     },
     "bio": {
         "page": "bio", "template": "bio_index.html",
         "title": "FASTA / FASTQ Sequence Tools — Free Bioinformatics Utilities",
-        "description": "Free online bioinformatics tools: FASTA to FASTQ, FASTQ to FASTA, GC "
-                       "content, reverse complement, DNA to protein translation, codon chart and "
-                       "protein/DNA molecular weight calculators.",
+        "description": "Free online bioinformatics tools: FASTA/FASTQ conversion, GC content, "
+                       "reverse complement, DNA translation, codon chart and molecular weight calculators.",
     },
     "codon-chart": {
         "page": "codon-chart", "template": "codon_chart.html",
         "title": "Codon Chart — Printable DNA & RNA Codon Table",
         "description": "A complete codon chart for the standard genetic code: 64 codons, amino "
-                       "acids, start and stop codons, one-letter and three-letter codes, and a "
-                       "printable reference.",
+                       "acids, start and stop codons, and one- and three-letter codes.",
     },
     "privacy": {
         "page": "privacy", "template": "privacy.html",
-        "title": "Privacy Policy — How SeqChem Handles Data",
+        "title": "SeqChem Privacy Policy — Data Handling and Analytics",
         "description": "What SeqChem stores: anonymous feedback and aggregate analytics. "
                        "No accounts, no advertising cookies, and no sale of personal data.",
     },
@@ -1334,8 +1321,8 @@ def handle_404(exc):
     if request.path.startswith("/api/"):
         return jsonify({"ok": False, "error": "Not found"}), 404
     return _error_page(
-        404, "Page not found — SeqChem",
-        "The page you requested does not exist. Browse the tools or search from the home page.",
+        404, "Page Not Found — SeqChem Chemistry and Sequence Tools",
+        "The page you requested does not exist on SeqChem. Browse the chemistry converters, sequence tools, guides or the public API from the home page.",
         "404.html",
     )
 
@@ -1345,8 +1332,8 @@ def handle_500(exc):
     if request.path.startswith("/api/"):
         return jsonify({"ok": False, "error": "Internal server error"}), 500
     return _error_page(
-        500, "Something went wrong — SeqChem",
-        "The server hit an unexpected error. Please try again, or send a note through feedback.",
+        500, "Something Went Wrong — SeqChem Chemistry Tools",
+        "SeqChem hit an unexpected error while processing this request. Try again in a moment, or send a note through the anonymous feedback form.",
         "500.html",
     )
 

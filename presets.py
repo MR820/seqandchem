@@ -126,7 +126,7 @@ PRESETS = {
         "h1": "MOL to InChI Converter",
         "title": "MOL to InChI Converter — Free Online Chemistry Tool",
         "description": "Convert MDL MOL files to standard InChI identifiers online. Useful for "
-                       "compound registration and deduplication.",
+                       "compound registration, database lookup and structure deduplication.",
         "lead": "Turn a MOL file into the IUPAC standard InChI, so the structure can be compared "
                 "and stored reliably.",
         "placeholder": "Paste the contents of a .mol file or upload it",
@@ -222,7 +222,7 @@ PRESETS = {
         "h1": "InChI to InChIKey Converter",
         "title": "InChI to InChIKey Converter — Free Online Chemistry Tool",
         "description": "Convert InChI strings into the fixed 27-character InChIKey hash, ready to "
-                       "use as a database primary key or search term.",
+                       "use as a database primary key, join field or search term.",
         "lead": "Derive the InChIKey — a fixed 27-character, case-sensitive hash — from an InChI "
                 "string. This is not a structure-format conversion and it is not reversible: you "
                 "cannot get the InChI back from the key. Paste one InChI, or one per line, and you "
@@ -327,7 +327,7 @@ PRESETS = {
         "h1": "PDB to SMILES Converter",
         "title": "PDB to SMILES Converter — Ligand Structures from PDB Files",
         "description": "Convert a ligand or cofactor PDB fragment to SMILES online, with notes on "
-                       "bond orders, hydrogens and stereochemistry.",
+                       "bond orders, missing hydrogens and stereochemistry.",
         "lead": "Convert a ligand or cofactor in PDB format to SMILES. This page converts the "
                 "records you paste; it does not extract a residue from a complete protein entry "
                 "for you. Keep the ligand's HETATM records (and matching CONECT records if they "
@@ -434,7 +434,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "h1": "SMILES to CML Converter",
         "title": "SMILES to CML Converter — Chemical Markup Language",
         "description": "Convert SMILES to CML (Chemical Markup Language) XML online. CML is the "
-                       "XML standard for chemical data interchange.",
+                       "XML standard used for chemical data interchange and ELN exports.",
         "lead": "Emit Chemical Markup Language (CML) XML from a SMILES string when your downstream "
                 "system expects structured XML — an ELN export, an instrument payload, an XSLT "
                 "pipeline or a schema-validated document — rather than a flat line notation. This "
@@ -565,7 +565,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "h1": "SDF to InChI Converter",
         "title": "SDF to InChI Converter — Batch Compound Registration",
         "description": "Convert every record in an SDF file to an InChI string online. One InChI "
-                       "per molecule, same order as the source file.",
+                       "per molecule, in the same order as the source library.",
         "lead": "Flatten a compound library into canonical InChI strings — the standard step before "
                 "registering structures in a database.",
         "placeholder": "Paste SDF records (separated by $$$$) or upload a .sdf file",
@@ -717,7 +717,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
         "h1": "XYZ to SMILES Converter",
         "title": "XYZ to SMILES Converter — From Coordinates to Structure",
         "description": "Convert XYZ coordinate files to SMILES online. The converter infers bonds "
-                       "from interatomic distances.",
+                       "from interatomic distances, then writes a compact structure line.",
         "lead": "XYZ only stores atom positions. Converting to SMILES means inferring the bonding "
                 "pattern from geometry — handy for structures coming out of quantum chemistry.",
         "placeholder": "Paste XYZ coordinates or upload a .xyz file",
@@ -754,7 +754,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "h1": "SMILES to XYZ Converter",
         "title": "SMILES to XYZ Converter — 3D Coordinates for QM",
         "description": "Convert SMILES to XYZ coordinate files with generated 3D geometry. Ready as "
-                       "input for quantum chemistry calculations.",
+                       "a starting input for quantum chemistry calculations.",
         "lead": "Generate a 3D starting geometry from SMILES as a plain XYZ coordinate file for "
                 "quantum-chemistry packages. The page runs a force-field optimisation (3D "
                 "coordinates is enabled by default) and writes atom count, a comment line and "
@@ -951,9 +951,9 @@ H  0.000000 -0.757200 -0.469200</code></pre>
     "inchi-to-mol": {
         "from_fmt": "inchi", "to_fmt": "mol",
         "h1": "InChI to MOL Converter",
-        "title": "InChI to MOL Converter — Free Online Tool",
-        "description": "Convert InChI identifiers into MOL structure files online, ready to open in "
-                       "a structure editor.",
+        "title": "InChI to MOL Converter — Structure File for Editors",
+        "description": "Convert InChI identifiers into MOL structure files online, with a generated "
+                       "3D conformer ready to open in a structure editor.",
         "lead": "Got an InChI from a database and need a connection table? Convert it to a MOL file. "
                 "InChI stores no coordinates, so this site generates a fresh 3D conformer with "
                 "explicit hydrogens. This is structure recovery for an editor, not InChI to "
@@ -1047,9 +1047,9 @@ H  0.000000 -0.757200 -0.469200</code></pre>
     "sdf-to-mol": {
         "from_fmt": "sdf", "to_fmt": "mol",
         "h1": "SDF to MOL Converter",
-        "title": "SDF to MOL Converter — Split Structure Files",
-        "description": "Convert SDF files to individual MOL files online. Each record becomes one "
-                       "MOL structure.",
+        "title": "SDF to MOL Converter — Split Library Records Online",
+        "description": "Convert SDF files to MOL structure blocks online. Each record becomes one "
+                       "MOL structure for editors and legacy chemistry tools.",
         "lead": "Strip SDF property fields and obtain MOL structure blocks for editors and legacy "
                 "tools that expect a single-molecule MOL file. Connectivity and the atom/bond "
                 "tables are the point of this page; compound names, IDs and custom SDF data fields "
@@ -1163,8 +1163,8 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "from_fmt": "mol", "to_fmt": "sdf",
         "h1": "MOL to SDF Converter",
         "title": "MOL to SDF Converter — Add SDF Record Separator",
-        "description": "Convert MOL files to SDF format online, adding the record delimiter needed "
-                       "by SDF-aware tools.",
+        "description": "Convert MOL files to SDF format online, adding the record delimiter and "
+                       "packaging needed by SDF-aware viewers and databases.",
         "lead": "Write a MOL structure as an SDF record so tools that expect Structure-Data File "
                 "input can read it. In the file format, an SDF record is a MOL block, optional "
                 "data fields, and a $$$$ line — this page adds the SDF container ending in $$$$; "
@@ -1283,8 +1283,8 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "from_fmt": "smi", "to_fmt": "mol2",
         "h1": "SMILES to MOL2 Converter",
         "title": "SMILES to MOL2 Converter — For Docking and Modelling",
-        "description": "Convert SMILES to Tripos MOL2 files with 3D coordinates, ready for docking "
-                       "and molecular modelling tools.",
+        "description": "Convert SMILES to Tripos MOL2 files with 3D coordinates and SYBYL atom "
+                       "types, ready for docking and molecular modelling tools.",
         "lead": "Convert a ligand SMILES into a Tripos MOL2 file with SYBYL atom types, partial "
                 "charges and a 3D conformer. That is the format many docking-preparation and "
                 "molecular-mechanics tools expect. It is not a ChemDraw exchange file — use SMILES "
@@ -1316,8 +1316,8 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "from_fmt": "pdb", "to_fmt": "inchi",
         "h1": "PDB to InChI Converter",
         "title": "PDB to InChI Converter — Standard Identifiers for Ligands",
-        "description": "Convert PDB structures to InChI identifiers online, giving you a canonical "
-                       "string for each ligand.",
+        "description": "Convert PDB ligand structures to InChI identifiers online, giving you a "
+                       "canonical string for lookup, registration and matching.",
         "lead": "Turn a ligand PDB fragment into a standard InChI for database lookup. PDB files "
                 "usually omit hydrogens and bond orders, so the converter perceives the graph from "
                 "coordinates and CONECT records. This is identifier generation, not PDB to SMILES "
@@ -1431,7 +1431,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "h1": "SMILES to InChIKey Converter",
         "title": "SMILES to InChIKey Converter — 27-Character Compound Key",
         "description": "Convert SMILES directly to the 27-character InChIKey hash online. Ideal for "
-                       "database keys and structure lookup.",
+                       "database keys, structure lookup and compound matching.",
         "lead": "Go straight from a SMILES string to the fixed-length, case-sensitive InChIKey used by "
                 "PubChem, ChEMBL and Wikidata. The converter builds the standard InChI internally and "
                 "returns only the 27-character key. Use SMILES to InChI when you need the layered "
@@ -1611,7 +1611,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "h1": "XYZ to SDF Converter",
         "title": "XYZ to SDF Converter — Add Bonds to Coordinates",
         "description": "Convert XYZ coordinate files to SDF online. Bonds are inferred from geometry "
-                       "so the result opens as a proper structure.",
+                       "so the result opens as a proper structure in viewers.",
         "lead": "XYZ stores coordinates only. This converter infers bonds from distances and valence "
                 "and writes an SDF with an explicit atom and bond table so viewers and editors can "
                 "open the geometry. Bond orders are a heuristic, not a guarantee — check aromatic "
@@ -1707,8 +1707,8 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "from_fmt": "sdf", "to_fmt": "pdb",
         "h1": "SDF to PDB Converter",
         "title": "SDF to PDB Converter — Structure Files for Molecular Viewers",
-        "description": "Convert SDF files to PDB format online, for use with molecular viewers and "
-                       "structure analysis tools.",
+        "description": "Convert SDF files to PDB format online, for use with molecular viewers, "
+                       "PyMOL-style inspection and structure analysis tools.",
         "lead": "Write an SDF library as PDB HETATM records so PyMOL, ChimeraX or another viewer can "
                 "open it. Bond orders are not stored in PDB; CONECT records carry connectivity only. "
                 "This is a viewer packaging step, not PDBQT docking preparation and not InChI "
@@ -1822,8 +1822,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
         "h1": "SMILES to PDBQT Converter",
         "title": "SMILES to PDBQT Converter — AutoDock Ligand Preparation",
         "description": "Convert SMILES to PDBQT for AutoDock Vina and AutoDock 4. Generates 3D "
-                       "coordinates and rotatable-bond torsions, with notes on charges, "
-                       "protonation and receptor preparation.",
+                       "coordinates and rotatable-bond torsions, with notes on charges and protonation.",
         "lead": "Prepare a small-molecule ligand for AutoDock 4 or AutoDock Vina: paste a SMILES, "
                 "generate 3D coordinates, and download a PDBQT file with AutoDock atom types and a "
                 "rotatable-bond tree. This page is ligand preparation in PDBQT form, not a MOL2 "

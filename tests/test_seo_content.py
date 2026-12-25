@@ -224,7 +224,7 @@ def test_copy_batch_three_pages():
     pdb_title = "PDB to SMILES Converter — Ligand Structures from PDB Files"
     pdb_description = (
         "Convert a ligand or cofactor PDB fragment to SMILES online, with notes on "
-        "bond orders, hydrogens and stereochemistry."
+        "bond orders, missing hydrogens and stereochemistry."
     )
     unchanged_titles = {
         "/batch": "Batch Chemical Converter — Convert Hundreds of Molecules",
@@ -424,8 +424,7 @@ def test_copy_batch_four_pages():
             "title": "SMILES to PDBQT Converter — AutoDock Ligand Preparation",
             "description": (
                 "Convert SMILES to PDBQT for AutoDock Vina and AutoDock 4. Generates 3D "
-                "coordinates and rotatable-bond torsions, with notes on charges, "
-                "protonation and receptor preparation."
+                "coordinates and rotatable-bond torsions, with notes on charges and protonation."
             ),
             "h1": "SMILES to PDBQT Converter",
         },
@@ -456,8 +455,8 @@ def test_copy_batch_four_pages():
         "/inchi-to-smiles": {
             "title": "InChI to SMILES Converter — Free Online Chemistry Tool",
             "description": (
-                "Convert InChI identifiers back to SMILES strings online with OpenBabel. "
-                "Free, instant, no registration required."
+                "Convert InChI identifiers back to editable SMILES strings online with "
+                "OpenBabel. Connectivity and defined stereochemistry are recovered."
             ),
             "h1": "InChI to SMILES Converter",
         },
@@ -465,7 +464,7 @@ def test_copy_batch_four_pages():
             "title": "SMILES to InChIKey Converter — 27-Character Compound Key",
             "description": (
                 "Convert SMILES directly to the 27-character InChIKey hash online. Ideal for "
-                "database keys and structure lookup."
+                "database keys, structure lookup and compound matching."
             ),
             "h1": "SMILES to InChIKey Converter",
         },
@@ -473,7 +472,7 @@ def test_copy_batch_four_pages():
             "title": "SMILES to XYZ Converter — 3D Coordinates for QM",
             "description": (
                 "Convert SMILES to XYZ coordinate files with generated 3D geometry. Ready as "
-                "input for quantum chemistry calculations."
+                "a starting input for quantum chemistry calculations."
             ),
             "h1": "SMILES to XYZ Converter",
         },
@@ -481,7 +480,7 @@ def test_copy_batch_four_pages():
             "title": "XYZ to SDF Converter — Add Bonds to Coordinates",
             "description": (
                 "Convert XYZ coordinate files to SDF online. Bonds are inferred from geometry "
-                "so the result opens as a proper structure."
+                "so the result opens as a proper structure in viewers."
             ),
             "h1": "XYZ to SDF Converter",
         },
@@ -610,7 +609,7 @@ def test_copy_batch_five_pages():
             "title": "SMILES to CML Converter — Chemical Markup Language",
             "description": (
                 "Convert SMILES to CML (Chemical Markup Language) XML online. CML is the "
-                "XML standard for chemical data interchange."
+                "XML standard used for chemical data interchange and ELN exports."
             ),
             "h1": "SMILES to CML Converter",
         },
@@ -625,16 +624,16 @@ def test_copy_batch_five_pages():
         "/mol-to-sdf": {
             "title": "MOL to SDF Converter — Add SDF Record Separator",
             "description": (
-                "Convert MOL files to SDF format online, adding the record delimiter needed "
-                "by SDF-aware tools."
+                "Convert MOL files to SDF format online, adding the record delimiter and "
+                "packaging needed by SDF-aware viewers and databases."
             ),
             "h1": "MOL to SDF Converter",
         },
         "/sdf-to-mol": {
-            "title": "SDF to MOL Converter — Split Structure Files",
+            "title": "SDF to MOL Converter — Split Library Records Online",
             "description": (
-                "Convert SDF files to individual MOL files online. Each record becomes one "
-                "MOL structure."
+                "Convert SDF files to MOL structure blocks online. Each record becomes one "
+                "MOL structure for editors and legacy chemistry tools."
             ),
             "h1": "SDF to MOL Converter",
         },
@@ -932,8 +931,8 @@ def test_tool_pages_link_approved_guides():
         "/inchi-to-smiles": {
             "title": "InChI to SMILES Converter — Free Online Chemistry Tool",
             "description": (
-                "Convert InChI identifiers back to SMILES strings online with OpenBabel. "
-                "Free, instant, no registration required."
+                "Convert InChI identifiers back to editable SMILES strings online with "
+                "OpenBabel. Connectivity and defined stereochemistry are recovered."
             ),
             "h1": "InChI to SMILES Converter",
         },
@@ -941,7 +940,7 @@ def test_tool_pages_link_approved_guides():
             "title": "SMILES to InChIKey Converter — 27-Character Compound Key",
             "description": (
                 "Convert SMILES directly to the 27-character InChIKey hash online. Ideal for "
-                "database keys and structure lookup."
+                "database keys, structure lookup and compound matching."
             ),
             "h1": "SMILES to InChIKey Converter",
         },
@@ -949,16 +948,15 @@ def test_tool_pages_link_approved_guides():
             "title": "InChI to InChIKey Converter — Free Online Chemistry Tool",
             "description": (
                 "Convert InChI strings into the fixed 27-character InChIKey hash, ready to "
-                "use as a database primary key or search term."
+                "use as a database primary key, join field or search term."
             ),
             "h1": "InChI to InChIKey Converter",
         },
         "/properties": {
             "title": "Molecular Property Calculator — MW, logP, TPSA, HBD, HBA",
             "description": (
-                "Calculate molecular weight, logP, TPSA, hydrogen bond donors and "
-                "acceptors, rotatable bonds, InChI and InChIKey from SMILES or a structure "
-                "file. Includes descriptor definitions and a worked example."
+                "Calculate molecular weight, logP, TPSA, H-bond donors and acceptors, "
+                "rotatable bonds, InChI and InChIKey from SMILES or a structure file."
             ),
             "h1": "Molecular Property Calculator",
         },
@@ -1191,3 +1189,45 @@ def test_converter_pages_are_format_pair_specific():
 
     xyz = client.get("/xyz-to-smiles").data.decode()
     assert "O\twater" in xyz or ">O\twater" in xyz or "converts to <code>O</code>" in xyz
+
+
+def test_sitemap_pages_have_unique_healthy_titles_and_descriptions():
+    import html as html_lib
+    import re
+
+    title_min, title_max = 45, 65
+    description_min, description_max = 120, 160
+
+    client = app_module.app.test_client()
+    sitemap = client.get("/sitemap.xml").data.decode()
+    paths = re.findall(r"<loc>http://localhost(.*?)</loc>", sitemap)
+    assert paths, "sitemap has no URLs"
+
+    titles = {}
+    descriptions = {}
+    for path in paths:
+        url = path or "/"
+        response = client.get(url)
+        assert response.status_code == 200, url
+        body = response.data.decode()
+        title_match = re.search(r"<title>(.*?)</title>", body, re.S)
+        description_match = re.search(
+            r'<meta name="description" content="(.*?)"', body, re.S
+        )
+        assert title_match, f"{url} is missing a <title>"
+        assert description_match, f"{url} is missing a meta description"
+        title = html_lib.unescape(title_match.group(1)).strip()
+        description = html_lib.unescape(description_match.group(1)).strip()
+        assert title_min <= len(title) <= title_max, (
+            f"{url} title length {len(title)} is outside {title_min}-{title_max}: {title}"
+        )
+        assert description_min <= len(description) <= description_max, (
+            f"{url} description length {len(description)} is outside "
+            f"{description_min}-{description_max}: {description}"
+        )
+        assert title not in titles, f"duplicate title on {url} and {titles[title]}: {title}"
+        assert description not in descriptions, (
+            f"duplicate description on {url} and {descriptions[description]}: {description}"
+        )
+        titles[title] = url
+        descriptions[description] = url
