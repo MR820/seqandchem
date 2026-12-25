@@ -122,8 +122,9 @@
   </ul>
   <p>For substructure matching rather than similarity, use the
      <a href="/substructure">SMARTS substructure search</a>. For molecular properties, use the
-     <a href="/properties">property calculator</a>. For bulk comparisons, the
-     <a href="/api">API</a> and <a href="/batch">batch tools</a> accept multiple structures.</p>
+     <a href="/properties">property calculator</a>. To inspect several pairs, run this calculator
+     again for each pair, or convert a library first with the
+     <a href="/batch">batch converter</a>.</p>
 
   <h2>Frequently asked questions</h2>
   <h3>What is a good Tanimoto score?</h3>
@@ -135,8 +136,9 @@
      divides the intersection by the geometric mean of the set sizes. They are related but not
      identical, and the ranking of a library can differ.</p>
   <h3>Can I compare more than two molecules?</h3>
-  <p>This page compares a pair. For a library, use the <a href="/api">API</a> or a script that
-     computes the fingerprint matrix once and then compares all pairs.</p>
+  <p>This page compares a pair. To inspect several pairs, run the calculator again for each
+     pair. Convert a library first with the <a href="/batch">batch converter</a> if you need
+     SMILES or another format before comparing structures here.</p>
   <h3>Does the score consider 3D conformation?</h3>
   <p>No. The fingerprints are derived from the 2D connection table. Use a 3D shape-similarity tool
      if conformation matters.</p>
@@ -151,7 +153,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is a good Tanimoto score?","acceptedAnswer":{"@type":"Answer","text":"There is no universal cutoff. In many virtual-screening workflows, 0.7 to 0.8 is used as a similar threshold and 0.85 or higher as a very similar threshold. The right cutoff depends on the fingerprint and the diversity of your library."}},
 {"@type":"Question","name":"What is the difference between Tanimoto and cosine similarity?","acceptedAnswer":{"@type":"Answer","text":"Both compare binary fingerprints. Tanimoto divides the intersection by the union; cosine divides the intersection by the geometric mean of the set sizes. They are related but not identical, and the ranking of a library can differ."}},
-{"@type":"Question","name":"Can I compare more than two molecules?","acceptedAnswer":{"@type":"Answer","text":"This page compares a pair. For a library, use the API or a script that computes the fingerprint matrix once and then compares all pairs."}},
+{"@type":"Question","name":"Can I compare more than two molecules?","acceptedAnswer":{"@type":"Answer","text":"This page compares a pair. To inspect several pairs, run the calculator again for each pair. Convert a library first with the batch converter if you need SMILES or another format before comparing structures here."}},
 {"@type":"Question","name":"Does the score consider 3D conformation?","acceptedAnswer":{"@type":"Answer","text":"No. The fingerprints are derived from the 2D connection table. Use a 3D shape-similarity tool if conformation matters."}},
 {"@type":"Question","name":"Why do I get different scores with different fingerprints?","acceptedAnswer":{"@type":"Answer","text":"Each fingerprint encodes different structural features. FP2 uses paths, FP4 uses SMARTS patterns and MACCS uses predefined keys, so the same pair can produce different numbers."}}
 ]}

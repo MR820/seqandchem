@@ -84,8 +84,9 @@
   <p>No — this page reports mass and base composition. Tm depends on salt concentration, primer
      concentration and the nearest-neighbor stacking interactions, not just GC content.</p>
   <h3>Can I calculate the mass of a plasmid or a whole genome?</h3>
-  <p>Yes, if the sequence fits in the input box. Very large sequences are better handled with a
-     script or the <a href="/api">API</a>; the calculation grows linearly with length.</p>
+  <p>Yes, if the sequence fits in the input box. Upload a FASTA file for a longer sequence, or
+     split a very large genome into records and calculate each record on this page. The
+     calculation grows linearly with length.</p>
 </div>
 
 <script type="application/ld+json">
@@ -95,7 +96,7 @@
 {"@type":"Question","name":"What about N and other ambiguous bases?","acceptedAnswer":{"@type":"Answer","text":"They are counted as unknown, excluded from the mass, and reported separately. The GC percentage still uses the full sequence length, so N bases lower the reported GC content."}},
 {"@type":"Question","name":"Why does my vendor's molecular weight differ?","acceptedAnswer":{"@type":"Answer","text":"Vendors may include counter-ions, usually sodium, a 5-prime phosphate, modified bases or a different terminal group. Check whether the vendor reports the sodium salt, the free acid or a modified oligo, and compare the same form."}},
 {"@type":"Question","name":"Does it calculate melting temperature?","acceptedAnswer":{"@type":"Answer","text":"No. This page reports mass and base composition. Melting temperature depends on salt concentration, primer concentration and nearest-neighbor stacking interactions, not just GC content."}},
-{"@type":"Question","name":"Can I calculate the mass of a plasmid or a whole genome?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the sequence fits in the input box. Very large sequences are better handled with a script or the API; the calculation grows linearly with length."}}
+{"@type":"Question","name":"Can I calculate the mass of a plasmid or a whole genome?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the sequence fits in the input box. Upload a FASTA file for a longer sequence, or split a very large genome into records and calculate each record on this page. The calculation grows linearly with length."}}
 ]}
 </script>
 {% endblock %}

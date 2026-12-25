@@ -403,7 +403,8 @@ print(Chem.MolToSmiles(mol))</code></pre>
       (<a href="/3d">SMILES to 3D</a>, <a href="/smiles-to-sdf">SMILES to SDF</a>).</li>
   <li>Converting a ligand to InChI or InChIKey for registration
       (<a href="/smiles-to-inchi">SMILES to InChI</a>).</li>
-  <li>Feeding the structure into a script or the <a href="/api">SeqChem API</a>.</li>
+  <li>Inspecting the ligand in the <a href="/3d">interactive 3D viewer</a> or converting a
+      library on the <a href="/batch">batch converter</a>.</li>
 </ul>
 
 <h2>Frequently asked questions</h2>
@@ -414,7 +415,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
 <p>The converter accepts PDB-format text. mmCIF is a different format; extract the ligand atoms
    into PDB format first, or use a tool that reads mmCIF directly.</p>
 <h3>Can I convert many PDB files at once?</h3>
-<p>Yes — use the <a href="/batch">batch converter</a> or the API's batch endpoint. For a set of
+<p>Yes — upload the files on the <a href="/batch">batch converter</a>. For a set of
    PDB entries, extract the ligand records first so each output is one molecule.</p>
 <h3>Why is the stereochemistry missing?</h3>
 <p>PDB files often lack chiral flags, and a flat ligand cannot define stereochemistry. Use a 3D
@@ -423,7 +424,7 @@ print(Chem.MolToSmiles(mol))</code></pre>
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Why does my SMILES contain the whole protein?","acceptedAnswer":{"@type":"Answer","text":"Because you converted the whole PDB file. Keep only the ligand HETATM records and its CONECT records before converting."}},
 {"@type":"Question","name":"Does it work with mmCIF files?","acceptedAnswer":{"@type":"Answer","text":"The converter accepts PDB-format text. mmCIF is a different format; extract the ligand atoms into PDB format first, or use a tool that reads mmCIF directly."}},
-{"@type":"Question","name":"Can I convert many PDB files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the batch converter or the API batch endpoint. For a set of PDB entries, extract the ligand records first so each output is one molecule."}},
+{"@type":"Question","name":"Can I convert many PDB files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload the files on the batch converter. For a set of PDB entries, extract the ligand records first so each output is one molecule."}},
 {"@type":"Question","name":"Why is the stereochemistry missing?","acceptedAnswer":{"@type":"Answer","text":"PDB files often lack chiral flags, and a flat ligand cannot define stereochemistry. Use a 3D structure with coordinates, or specify the stereochemistry in the SMILES manually."}}
 ]}
 </script>
@@ -635,9 +636,9 @@ print(Chem.MolToSmiles(mol))</code></pre>
 
 <h2>Record order and batch processing</h2>
 <p>Each SDF record becomes one InChI line in the same order as the input. That makes it easy to
-   merge the output with a CSV of names or assay values. For a large library, use the
-   <a href="/batch">batch converter</a> or the <a href="/api">API</a>; the textarea is intended for
-   interactive files.</p>
+   merge the output with a CSV of names or assay values. For a large library, upload the file
+   on the <a href="/batch">batch converter</a>. If the library exceeds that page's limits, split
+   it and convert each batch on the web.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Are SDF properties preserved?</h3>
@@ -1135,8 +1136,9 @@ H  0.000000 -0.757200 -0.469200</code></pre>
 <h3>Does it preserve SDF properties?</h3>
 <p>Property blocks such as &gt; &lt;Name&gt; are not kept as SDF data fields. A value may still appear as the MOL title line (for example a Name of water becoming the header). Keep the SDF if annotations are the system of record, or join MOL output back to the source by record order.</p>
 <h3>How many molecules can I convert?</h3>
-<p>The textarea is intended for interactive files. For a large library, use the
-   <a href="/batch">batch converter</a> or the <a href="/api">API</a>.</p>
+<p>Paste or upload the SDF here for interactive files. For a large library, use the
+   <a href="/batch">batch converter</a>. If the library exceeds that page's limits, split it
+   and convert each batch on the web.</p>
 <h3>Are the coordinates preserved?</h3>
 <p>The MOL block includes coordinates, but they are not guaranteed to match the SDF atom block exactly. Public checks with water and multi-record inputs showed rewritten positions in the result. Verify the output if exact coordinates matter.</p>
 <h3>Does it preserve stereochemistry?</h3>
@@ -1150,7 +1152,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does the SDF to MOL converter preserve SDF properties?","acceptedAnswer":{"@type":"Answer","text":"Property blocks such as > <Name> are not kept as SDF data fields. A value may still appear as the MOL title line (for example a Name of water becoming the header). Keep the SDF if annotations are the system of record, or join MOL output back to the source by record order."}},
-{"@type":"Question","name":"How many molecules can I convert?","acceptedAnswer":{"@type":"Answer","text":"The textarea is intended for interactive files. For a large library, use the batch converter or the API."}},
+{"@type":"Question","name":"How many molecules can I convert?","acceptedAnswer":{"@type":"Answer","text":"Paste or upload the SDF here for interactive files. For a large library, use the batch converter. If the library exceeds that page's limits, split it and convert each batch on the web."}},
 {"@type":"Question","name":"Are the coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"The MOL block includes coordinates, but they are not guaranteed to match the SDF atom block exactly. Public checks with water and multi-record inputs showed rewritten positions in the result. Verify the output if exact coordinates matter."}},
 {"@type":"Question","name":"Does it preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the SDF record defines it through wedge or hash bonds or atom stereo flags. A flat record without stereo information cannot produce a stereo-defined MOL file."}},
 {"@type":"Question","name":"Can I convert the MOL files back to SDF?","acceptedAnswer":{"@type":"Answer","text":"Yes, use the MOL to SDF converter. The round trip preserves the structure, but the original property fields are not restored."}},
@@ -1687,7 +1689,8 @@ H  0.000000 -0.757200 -0.469200</code></pre>
    or modelling input; the converter does not infer them.</p>
 <h3>Can I convert a multi-frame XYZ file?</h3>
 <p>The converter processes the records it reads; for a trajectory with many frames, split the
-   frames and convert them separately or use a script with the <a href="/api">API</a>.</p>
+   frames and convert each batch on this page or on the
+   <a href="/batch">batch converter</a>.</p>
 <h3>Can I get 3D coordinates back?</h3>
 <p>Yes — the SDF record keeps the 3D coordinates. To generate coordinates from a SMILES, use
    <a href="/smiles-to-xyz">SMILES to XYZ</a> or <a href="/3d">SMILES to 3D</a>.</p>
@@ -1697,7 +1700,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
 {"@type":"Question","name":"Are the coordinates preserved?","acceptedAnswer":{"@type":"Answer","text":"The SDF includes 3D coordinates for each atom, but they are not guaranteed to match the input XYZ line-for-line. In public checks with water and ethanol, OpenBabel rewrote the positions while inferring bonds. If you must keep the exact input coordinates, verify the output or use a local toolkit workflow that you have tested for that guarantee."}},
 {"@type":"Question","name":"Why are the bond orders wrong?","acceptedAnswer":{"@type":"Answer","text":"Bond orders are inferred heuristically. A partially optimised geometry, a metal complex or an unusual valence can produce the wrong result. Check the structure and correct it in an editor if needed."}},
 {"@type":"Question","name":"What about charge and multiplicity?","acceptedAnswer":{"@type":"Answer","text":"XYZ has nowhere to store them. Add the charge and multiplicity in your downstream calculation or modelling input; the converter does not infer them."}},
-{"@type":"Question","name":"Can I convert a multi-frame XYZ file?","acceptedAnswer":{"@type":"Answer","text":"The converter processes the records it reads; for a trajectory with many frames, split the frames and convert them separately or use a script with the API."}},
+{"@type":"Question","name":"Can I convert a multi-frame XYZ file?","acceptedAnswer":{"@type":"Answer","text":"The converter processes the records it reads; for a trajectory with many frames, split the frames and convert each batch on this page or on the batch converter."}},
 {"@type":"Question","name":"Can I get 3D coordinates back?","acceptedAnswer":{"@type":"Answer","text":"Yes, the SDF record keeps the 3D coordinates. To generate coordinates from a SMILES, use SMILES to XYZ or SMILES to 3D."}}
 ]}
 </script>
@@ -1908,7 +1911,7 @@ H  0.000000 -0.757200 -0.469200</code></pre>
   <li>Generating a 3D conformer for visual inspection
       (<a href="/3d">SMILES to 3D</a>).</li>
 </ul>
-<p>For a library, use the <a href="/batch">batch converter</a> or the <a href="/api">API</a>. For
+<p>For a library, upload the file on the <a href="/batch">batch converter</a>. For
    an SDF intermediate, use <a href="/smiles-to-sdf">SMILES to SDF</a>.</p>
 
 <h2>Frequently asked questions</h2>

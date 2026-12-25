@@ -115,8 +115,8 @@
      reported as unresolved. Try the systematic name, check the spelling, or search PubChem
      directly for the compound.</p>
   <h3>Can I resolve multiple names at once?</h3>
-  <p>Yes — one name per line, up to 20 names per run. For a larger list, use the
-     <a href="/api">API</a> or split the list into batches.</p>
+  <p>Yes — one name per line, up to 20 names per run. For a larger list, split it into
+     batches of 20 and resolve each batch on this page.</p>
 </div>
 {% endblock %}
 
@@ -128,7 +128,7 @@
 {"@type":"Question","name":"Can I convert the result further?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy the SMILES into the format converter, the 3D structure generator or the property calculator. To get an InChIKey for database lookup, use the SMILES to InChI tool."}},
 {"@type":"Question","name":"Does it handle stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the name specifies it, for example (2R)-2-hydroxypropanoic acid. The stereo layer is preserved in the returned SMILES and InChI. If the name does not specify stereochemistry, the result is the unspecified structure."}},
 {"@type":"Question","name":"What happens when OPSIN cannot parse a name?","acceptedAnswer":{"@type":"Answer","text":"The tool falls back to PubChem for that name. If PubChem also has no match, the name is reported as unresolved. Try the systematic name, check the spelling, or search PubChem directly for the compound."}},
-{"@type":"Question","name":"Can I resolve multiple names at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, one name per line, up to 20 names per run. For a larger list, use the API or split the list into batches."}}
+{"@type":"Question","name":"Can I resolve multiple names at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, one name per line, up to 20 names per run. For a larger list, split it into batches of 20 and resolve each batch on this page."}}
 ]}
 </script>
 {% endblock %}

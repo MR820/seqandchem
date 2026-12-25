@@ -30,8 +30,9 @@
      <code>$$$$</code> separator and writes one SMILES per line. The output order matches the input
      order, so you can join the result back to a source table by row number. If a record cannot be
      parsed, check that it has a valid V2000/V3000 header and a complete atom block.</p>
-  <p>For very large libraries, use the <a href="/batch">batch converter</a> or the
-     <a href="/api">API</a>; the web textarea is intended for interactive use.</p>
+  <p>For very large libraries, upload the file on the
+     <a href="/batch">batch converter</a>. If a library exceeds that page's limits, split it
+     into smaller files and convert each batch on the web.</p>
 
   <h2>What is preserved and what is lost</h2>
   <table>
@@ -87,9 +88,9 @@ Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
   <p>Yes, when the SDF record defines it through wedge/hash bonds or atom stereo flags. A flat 2D
      record without stereo information cannot produce a stereo-defined SMILES.</p>
   <h3>Can I convert a large SDF file?</h3>
-  <p>The web page is intended for interactive files. For a large library, use the
-     <a href="/batch">batch converter</a> or call the <a href="/api">API</a> with the SDF as the
-     input and SMILES as the output.</p>
+  <p>Paste or upload the SDF here for interactive files. For a large library, use the
+     <a href="/batch">batch converter</a> with SDF as the input and SMILES as the output.
+     If the library exceeds that page's limits, split it and convert each batch on the web.</p>
   <h3>Why do I get fewer lines than records?</h3>
   <p>Some records may be empty, malformed or contain only properties without a structure. Check
      the input around the missing record; the converter skips records it cannot parse. A valid SDF
@@ -106,7 +107,7 @@ Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Which SMILES flavour does the converter produce?","acceptedAnswer":{"@type":"Answer","text":"A standard OpenBabel SMILES. Enable Canonicalize if you need the canonical form for deduplication. Canonical SMILES is toolkit-specific, so do not compare strings produced by different toolkits."}},
 {"@type":"Question","name":"Does the SDF to SMILES converter preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the SDF record defines it through wedge or hash bonds or atom stereo flags. A flat 2D record without stereo information cannot produce a stereo-defined SMILES."}},
-{"@type":"Question","name":"Can I convert a large SDF file?","acceptedAnswer":{"@type":"Answer","text":"The web page is intended for interactive files. For a large library, use the batch converter or call the API with the SDF as the input and SMILES as the output."}},
+{"@type":"Question","name":"Can I convert a large SDF file?","acceptedAnswer":{"@type":"Answer","text":"Paste or upload the SDF here for interactive files. For a large library, use the batch converter with SDF as the input and SMILES as the output. If the library exceeds that page's limits, split it and convert each batch on the web."}},
 {"@type":"Question","name":"Why do I get fewer lines than records?","acceptedAnswer":{"@type":"Answer","text":"Some records may be empty, malformed or contain only properties without a structure. Check the input around the missing record; the converter skips records it cannot parse. A valid SDF record must have an atom block and a bond block."}},
 {"@type":"Question","name":"Does it handle V3000 SDF files?","acceptedAnswer":{"@type":"Answer","text":"OpenBabel reads V2000 and V3000 records. If a V3000 record uses a feature that the converter does not support, that record may fail or lose the feature; check the output and the record count."}}
 ]}

@@ -74,8 +74,8 @@
      stereo information cannot define stereochemistry, so the output will be unspecified.</p>
   <h3>Can I convert multiple MOL files at once?</h3>
   <p>This page converts one MOL record. For a multi-record SDF file, use
-     <a href="/sdf-to-smiles">SDF to SMILES</a>; for a library, use the
-     <a href="/batch">batch converter</a> or the <a href="/api">API</a>.</p>
+     <a href="/sdf-to-smiles">SDF to SMILES</a>; for a library, upload the file on the
+     <a href="/batch">batch converter</a>.</p>
   <h3>Does it handle V3000 MOL files?</h3>
   <p>OpenBabel reads V2000 and V3000 MOL files. If a V3000 file uses a feature that the converter
      does not support, the conversion may fail or lose that feature; check the result.</p>
@@ -91,7 +91,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Why is my SMILES different from the original?","acceptedAnswer":{"@type":"Answer","text":"SMILES is not a unique string: the same molecule can be written in many valid ways. The converter may produce a different valid SMILES from the one you started with. Compare connectivity and stereochemistry, not string equality."}},
 {"@type":"Question","name":"Does the MOL to SMILES converter preserve stereochemistry?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the MOL file has wedge or hash bonds or atom stereo flags. A flat 2D MOL file without stereo information cannot define stereochemistry, so the output will be unspecified."}},
-{"@type":"Question","name":"Can I convert multiple MOL files at once?","acceptedAnswer":{"@type":"Answer","text":"This page converts one MOL record. For a multi-record SDF file, use the SDF to SMILES converter; for a library, use the batch converter or the API."}},
+{"@type":"Question","name":"Can I convert multiple MOL files at once?","acceptedAnswer":{"@type":"Answer","text":"This page converts one MOL record. For a multi-record SDF file, use the SDF to SMILES converter; for a library, upload the file on the batch converter."}},
 {"@type":"Question","name":"Does it handle V3000 MOL files?","acceptedAnswer":{"@type":"Answer","text":"OpenBabel reads V2000 and V3000 MOL files. If a V3000 file uses a feature that the converter does not support, the conversion may fail or lose that feature; check the result."}},
 {"@type":"Question","name":"What about charges and salts?","acceptedAnswer":{"@type":"Answer","text":"Formal charges are preserved. Salts and counter-ions appear as separate dot-separated components in the SMILES. If you want the parent compound only, remove the counter-ion before converting."}}
 ]}

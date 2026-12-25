@@ -120,9 +120,9 @@ print(reverse_complement)          # GCCAT</code></pre>
   <p>Lowercase bases are complemented to lowercase and reversed with the rest of the sequence.
      Masked regions therefore stay masked in the output.</p>
   <h3>Can I process multiple sequences at once?</h3>
-  <p>Yes. Paste a multi-record FASTA file; each record is processed independently and the headers
-     are preserved. For a large file, use the <a href="/api">API</a> with the <code>revcomp</code>
-     operation.</p>
+  <p>Yes. Paste a multi-record FASTA file or upload it; each record is processed independently
+     and the headers are preserved. For a large file, split it into smaller FASTA batches and
+     process each batch on this page.</p>
 </div>
 
 <script type="application/ld+json">
@@ -131,7 +131,7 @@ print(reverse_complement)          # GCCAT</code></pre>
 {"@type":"Question","name":"How do I reverse complement a primer?","acceptedAnswer":{"@type":"Answer","text":"Paste the primer sequence in the 5-prime to 3-prime direction and run the tool. The output is the reverse complement, also written 5-prime to 3-prime. For a primer order, enter the sequence exactly as you want it synthesized."}},
 {"@type":"Question","name":"Does it work with RNA?","acceptedAnswer":{"@type":"Answer","text":"The tool accepts U in the input and complements it to A. The output strand uses T for DNA; if you need an RNA string, replace T with U in the result and check that your downstream tool expects RNA."}},
 {"@type":"Question","name":"What happens to lowercase or masked bases?","acceptedAnswer":{"@type":"Answer","text":"Lowercase bases are complemented to lowercase and reversed with the rest of the sequence, so masked regions stay masked in the output."}},
-{"@type":"Question","name":"Can I process multiple sequences at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a multi-record FASTA file; each record is processed independently and the headers are preserved. For a large file, use the API with the revcomp operation."}}
+{"@type":"Question","name":"Can I process multiple sequences at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a multi-record FASTA file or upload it; each record is processed independently and the headers are preserved. For a large file, split it into smaller FASTA batches and process each batch on this page."}}
 ]}
 </script>
 {% endblock %}

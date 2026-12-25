@@ -133,9 +133,9 @@
   <p>No. The tool translates the whole sequence in the selected frame. To translate an ORF, paste
      the ORF starting at its ATG, or trim the sequence first.</p>
   <h3>Can I translate multiple sequences?</h3>
-  <p>Yes. Paste a multi-record FASTA file; each record is translated independently and the headers
-     are preserved. For large files, use the <a href="/api">API</a> with the <code>translate</code>
-     operation.</p>
+  <p>Yes. Paste a multi-record FASTA file or upload it; each record is translated independently
+     and the headers are preserved. For a large file, split it into smaller FASTA batches and
+     translate each batch on this page.</p>
   <h3>Does it apply mitochondrial or alternative genetic codes?</h3>
   <p>No. The standard genetic code is used for every sequence. Alternative codes, such as the
      vertebrate mitochondrial code where TGA encodes tryptophan, are not applied.</p>
@@ -150,7 +150,7 @@
 {"@type":"Question","name":"What does X mean in the protein output?","acceptedAnswer":{"@type":"Answer","text":"X marks a codon containing an ambiguous base such as N that cannot be resolved to a single amino acid. Replace the ambiguous base with a concrete base if you know it."}},
 {"@type":"Question","name":"Does the DNA to protein translator handle RNA?","acceptedAnswer":{"@type":"Answer","text":"Yes. U is treated as T. The output is the same protein sequence; the only difference is the alphabet of the input."}},
 {"@type":"Question","name":"Does it find the start codon automatically?","acceptedAnswer":{"@type":"Answer","text":"No. The tool translates the whole sequence in the selected frame. To translate an ORF, paste the ORF starting at its ATG, or trim the sequence first."}},
-{"@type":"Question","name":"Can I translate multiple sequences?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a multi-record FASTA file; each record is translated independently and the headers are preserved. For large files, use the API with the translate operation."}},
+{"@type":"Question","name":"Can I translate multiple sequences?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste a multi-record FASTA file or upload it; each record is translated independently and the headers are preserved. For a large file, split it into smaller FASTA batches and translate each batch on this page."}},
 {"@type":"Question","name":"Does it apply mitochondrial or alternative genetic codes?","acceptedAnswer":{"@type":"Answer","text":"No. The standard genetic code is used for every sequence. Alternative codes, such as the vertebrate mitochondrial code where TGA encodes tryptophan, are not applied."}},
 {"@type":"Question","name":"Why does the protein end with an asterisk?","acceptedAnswer":{"@type":"Answer","text":"The asterisk marks a stop codon. If the sequence continues past it, the downstream codons are still translated because the tool processes the whole input; trim the sequence at the stop codon if you want the mature protein only."}}
 ]}

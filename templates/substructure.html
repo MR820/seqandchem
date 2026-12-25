@@ -105,8 +105,8 @@
     <li>Choose the input format and paste the molecules, one per line or as an SDF.</li>
     <li>Enter a SMARTS pattern, or start from one of the examples above.</li>
     <li>Run the match and copy or download the filtered list.</li>
-    <li>For a library, use the <a href="/batch">batch converter</a> or the
-        <a href="/api">API</a>.</li>
+    <li>For a library, paste or upload the structures on this page. Convert formats first
+        with the <a href="/batch">batch converter</a> if needed.</li>
   </ol>
 
   <h2>Limitations</h2>
@@ -127,8 +127,8 @@
      not match an aromatic representation, and a pattern that requires an explicit hydrogen will
      not match implicit hydrogens.</p>
   <h3>Can I search multiple patterns at once?</h3>
-  <p>This page runs one pattern per query. For multiple patterns, run the search again or use a
-     script with the <a href="/api">API</a>.</p>
+  <p>This page runs one pattern per query. For multiple patterns, run the search again on this
+     page with the next SMARTS pattern.</p>
   <h3>Does it return the matching substructure?</h3>
   <p>The page returns the molecules that match. Use a structure editor or a dedicated substructure
      highlighter if you need the matched atoms highlighted.</p>
@@ -145,7 +145,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Why does my SMARTS pattern not match a molecule that looks right?","acceptedAnswer":{"@type":"Answer","text":"Check aromaticity, explicit hydrogens and charge. A pattern written for a Kekule structure may not match an aromatic representation, and a pattern that requires an explicit hydrogen will not match implicit hydrogens."}},
-{"@type":"Question","name":"Can I search multiple SMARTS patterns at once?","acceptedAnswer":{"@type":"Answer","text":"This page runs one pattern per query. For multiple patterns, run the search again or use a script with the API."}},
+{"@type":"Question","name":"Can I search multiple SMARTS patterns at once?","acceptedAnswer":{"@type":"Answer","text":"This page runs one pattern per query. For multiple patterns, run the search again on this page with the next SMARTS pattern."}},
 {"@type":"Question","name":"Does the substructure search return the matching atoms?","acceptedAnswer":{"@type":"Answer","text":"The page returns the molecules that match. Use a structure editor or a dedicated substructure highlighter if you need the matched atoms highlighted."}},
 {"@type":"Question","name":"Can I search an SDF library?","acceptedAnswer":{"@type":"Answer","text":"Yes, paste the SDF or upload it. Each record is tested independently, and the output keeps the molecules that match."}},
 {"@type":"Question","name":"Is the SMARTS match case-sensitive?","acceptedAnswer":{"@type":"Answer","text":"Yes in the SMARTS sense: lowercase c is aromatic carbon and uppercase C is aliphatic carbon. Use the correct case for the atom type you mean."}}

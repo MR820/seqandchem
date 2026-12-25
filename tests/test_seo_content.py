@@ -1145,10 +1145,19 @@ def test_html_pages_do_not_link_post_api_endpoints():
         assert properties_get.headers["Location"].endswith("/api#ep-properties")
         break
 
-    for path in ("/properties", "/lipinski", "/guides/lipinski-rule-of-five"):
+    for path in ("/properties", "/lipinski"):
         html = client.get(path).data.decode()
         assert 'href="/api/v1/properties"' not in html
-        assert 'href="/api#ep-properties"' in html
+        assert 'href="/api#ep-properties"' not in html
+
+    properties = client.get("/properties").data.decode()
+    assert 'href="/batch"' in properties
+    lipinski = client.get("/lipinski").data.decode()
+    assert 'href="/properties"' in lipinski
+
+    guide = client.get("/guides/lipinski-rule-of-five").data.decode()
+    assert 'href="/api/v1/properties"' not in guide
+    assert 'href="/api#ep-properties"' in guide
 
 
 def test_converter_pages_are_format_pair_specific():

@@ -96,8 +96,8 @@ Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
      and ethanol) and switches the input format to SMILES; the same five structures come back in
      that order. Enable Canonicalize if you want the toolkit's canonical form for deduplication —
      on that list, phenol is written as <code>Oc1ccccc1</code> rather than <code>c1ccccc1O</code>.
-     One run still has one target format; a large library that exceeds the limits below belongs
-     in more than one request, or on the API.</p>
+     One run still has one target format; a large library that exceeds the limits below can be
+     split into smaller files and converted in more than one run on this page.</p>
 
   <h2>Supported inputs</h2>
   <ul>
@@ -127,7 +127,7 @@ Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
      separately, and 3D generation is limited to <strong>200 records</strong> because every
      conformer is optimised. Exceeding a limit returns an error before conversion starts, with
      the count and the maximum. A large 3D job is queued behind other heavy jobs; if the wait is
-     too long, the API returns 429 with a <code>Retry-After</code> header.</p>
+     too long, the page asks you to retry after a short wait.</p>
 
   <h2>Frequently asked questions</h2>
   <h3>How large can the file be?</h3>
@@ -144,10 +144,10 @@ Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
   <h3>Can I convert to different formats per record?</h3>
   <p>No — one run produces one output format. Run the tool again with a different target format
      if you need several.</p>
-  <h3>Can I run a batch from a script?</h3>
-  <p>Yes — use <code>POST /api/v1/batch</code> with the same formats and options. The API is
-     documented at <a href="/api">/api</a> and returns the converted file or a JSON result
-     depending on the output format.</p>
+  <h3>Can I upload a file instead of pasting?</h3>
+  <p>Yes — choose a file on this page, or paste the library into the text box. The conversion
+     runs in the browser workflow and you can copy or download the result. For a library that
+     exceeds the limits above, split the file and convert each batch here.</p>
   <h3>Are my files stored?</h3>
   <p>No. The file is processed for the request and is not kept as a user record. The service
      applies fair-use rate limits and standard request logging.</p>
@@ -161,7 +161,7 @@ Cn1cnc2c1c(=O)n(C)c(=O)n2C</code></pre>
 {"@type":"Question","name":"Can I preview 3D batch results?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select a 3D output format and the page shows an interactive 3D preview of the first few molecules. The download always contains the full batch."}},
 {"@type":"Question","name":"What happens if some batch records fail?","acceptedAnswer":{"@type":"Answer","text":"OpenBabel skips records it cannot parse and reports how many were converted. The output keeps the successful ones in their original order."}},
 {"@type":"Question","name":"Can I convert to different formats per record?","acceptedAnswer":{"@type":"Answer","text":"No, one run produces one output format. Run the tool again with a different target format if you need several."}},
-{"@type":"Question","name":"Can I run a batch conversion from a script?","acceptedAnswer":{"@type":"Answer","text":"Yes, use POST /api/v1/batch with the same formats and options. The API is documented at /api and returns the converted file or a JSON result depending on the output format."}},
+{"@type":"Question","name":"Can I upload a file instead of pasting?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a file on this page, or paste the library into the text box. The conversion runs in the browser workflow and you can copy or download the result. For a library that exceeds the limits, split the file and convert each batch here."}},
 {"@type":"Question","name":"Are batch files stored?","acceptedAnswer":{"@type":"Answer","text":"No. The file is processed for the request and is not kept as a user record. The service applies fair-use rate limits and standard request logging."}}
 ]}
 </script>
