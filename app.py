@@ -279,13 +279,17 @@ def _html_cache(resp):
 
 @app.after_request
 def _api_noindex(resp):
-    """Noindex machine-readable /api/ responses on the main site.
+    """Noindex API docs and machine-readable /api/ responses on the main site.
 
-    The docs page is /api, which does not start with /api/, so it stays
-    indexable. api.seqandchem.com already sends this header from nginx.
+    /api stays crawlable so crawlers can fetch the noindex directive.
+    api.seqandchem.com already sends this header from nginx.
     """
     host = request.host.partition(":")[0].lower()
-    if host != "api.seqandchem.com" and request.path.startswith("/api/"):
+    if host == "api.seqandchem.com":
+        return resp
+    if request.path in {"/api", "/api-docs", "/api-docs/"}:
+        resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    elif request.path.startswith("/api/"):
         resp.headers["X-Robots-Tag"] = "noindex"
     return resp
 
@@ -688,6 +692,7 @@ PAGE_META["api"] = {
     "title": "Free Chemistry API — JSON Converter, Descriptors, Depiction",
     "description": "Free JSON API: convert 190+ chemical formats, compute descriptors, draw "
                    "structures, parse IUPAC names and process FASTA/FASTQ. No API key, OpenAPI spec.",
+    "robots": "noindex,nofollow",
 }
 
 
@@ -1167,7 +1172,7 @@ def robots():
     body = (
         "User-agent: *\n"
         "Allow: /\n"
-        "Disallow: /api/v1/\n"
+        "Disallow: /api/\n"
         f"Sitemap: {base}/sitemap.xml\n"
     )
     return Response(body, mimetype="text/plain")
@@ -1210,7 +1215,6 @@ def sitemap():
         ("/guides/fasta-vs-fastq", "0.8", "monthly"),
         ("/guides/smiles-to-pdbqt-autodock-vina", "0.8", "monthly"),
         ("/guides/molecular-weight-average-vs-monoisotopic", "0.8", "monthly"),
-        ("/api", "0.8", "monthly"),
         ("/embed", "0.7", "monthly"),
         ("/about", "0.5", "yearly"),
         ("/privacy", "0.3", "yearly"),
