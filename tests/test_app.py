@@ -92,7 +92,7 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
     robots = c.get("/robots.txt")
     assert robots.status_code == 200
     assert robots.get_data(as_text=True) == (
-        "User-agent: *\nAllow: /\nDisallow: /api/v1/\n"
+        "User-agent: *\nAllow: /\nDisallow: /api/\n"
         "Sitemap: http://localhost/sitemap.xml\n"
     )
 
@@ -103,8 +103,8 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
 
     docs = c.get("/api")
     assert docs.status_code == 200
-    assert docs.headers.get("X-Robots-Tag") is None
-    assert '<meta name="robots" content="index,follow">' in docs.get_data(as_text=True)
+    assert docs.headers.get("X-Robots-Tag") == "noindex, nofollow"
+    assert '<meta name="robots" content="noindex,nofollow">' in docs.get_data(as_text=True)
 
     for path in ("/api/v1/formats", "/api/openapi.json", "/api"):
         api_host = c.get(path, headers={"Host": "api.seqandchem.com"})
@@ -204,7 +204,6 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
         "/guides/fasta-vs-fastq": ("0.8", "monthly"),
         "/guides/smiles-to-pdbqt-autodock-vina": ("0.8", "monthly"),
         "/guides/molecular-weight-average-vs-monoisotopic": ("0.8", "monthly"),
-        "/api": ("0.8", "monthly"),
         "/embed": ("0.7", "monthly"),
         "/about": ("0.5", "yearly"),
         "/privacy": ("0.3", "yearly"),
@@ -225,7 +224,6 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
         "/guides/fasta-vs-fastq": "2026-11-16",
         "/guides/smiles-to-pdbqt-autodock-vina": "2026-11-24",
         "/guides/molecular-weight-average-vs-monoisotopic": "2026-11-24",
-        "/api": "2026-11-16",
         "/about": "2026-11-26",
         "/privacy": "2026-11-24",
     }
@@ -239,7 +237,8 @@ def test_main_site_api_noindex_and_sitemap_lastmod():
         r"<priority>(.*?)</priority><changefreq>(.*?)</changefreq>",
         xml,
     )
-    assert len(rows) == 58
+    assert len(rows) == 57
+    assert "<loc>http://localhost/api</loc>" not in xml
     seen = {}
     for loc, lastmod, priority, freq in rows:
         assert loc.startswith("http://localhost")
@@ -592,11 +591,14 @@ def test_post_v1_endpoints_are_unchanged():
 
 def test_legacy_docs_and_iupac_html_redirects():
     c = client()
-    _assert_redirect(c.get("/api-docs"), "/api")
-    _assert_redirect(c.get("/api-docs/"), "/api")
+    for path in ("/api-docs", "/api-docs/"):
+        redirected = c.get(path)
+        _assert_redirect(redirected, "/api")
+        assert redirected.headers.get("X-Robots-Tag") == "noindex, nofollow"
     docs = c.get("/api-docs?utm=seo")
     assert docs.status_code == 301
     assert _location_parts(docs) == ("/api", "utm=seo")
+    assert docs.headers.get("X-Robots-Tag") == "noindex, nofollow"
 
     legacy = (
         "/IUPAC-name-to-structure-online-text-to-image_converter-input_string_with_IUPAC_names.html"
@@ -609,16 +611,21 @@ def test_legacy_docs_and_iupac_html_redirects():
     assert c.get("/iupac-to-structure").status_code == 200
 
 
-def test_robots_txt_disallows_api_v1_but_keeps_docs_crawlable():
+def test_robots_txt_disallows_api_endpoints_but_keeps_docs_crawlable():
     robots = client().get("/robots.txt").get_data(as_text=True)
     lines = robots.splitlines()
-    assert "Disallow: /api/v1/" in lines
+    assert "Disallow: /api/" in lines
     assert "Allow: /" in lines
     assert "Disallow: /api" not in lines
-    assert "Disallow: /api/" not in lines
+    assert "Disallow: /api/v1/" not in lines
     docs = client().get("/api")
     assert docs.status_code == 200
-    assert docs.headers.get("X-Robots-Tag") is None
+    assert docs.headers.get("X-Robots-Tag") == "noindex, nofollow"
+    assert '<meta name="robots" content="noindex,nofollow">' in docs.get_data(as_text=True)
+    sitemap = client().get("/sitemap.xml").get_data(as_text=True)
+    assert "<loc>http://localhost/api</loc>" not in sitemap
+    formats = client().get("/api/v1/formats")
+    assert formats.headers.get("X-Robots-Tag") == "noindex"
 
 
 def test_batch_sample_templates_are_served_from_static():
