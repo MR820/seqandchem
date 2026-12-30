@@ -646,3 +646,22 @@ def test_batch_sample_templates_are_served_from_static():
     assert sdf_text.count("$$$$") == 5
     for title in ("ethanol", "ethylamine", "phenol", "acetic_acid", "cyclohexane"):
         assert title in sdf_text
+
+
+def test_html_get_responses_carry_edge_cache_headers():
+    """Public HTML GETs carry the s-maxage the Cloudflare Cache Rule respects."""
+    resp = client().get("/")
+    assert resp.status_code == 200
+    assert resp.headers.get("Cache-Control") == (
+        "public, max-age=60, s-maxage=3600, stale-while-revalidate=300"
+    )
+    assert resp.headers.get("Vary") == "Accept-Encoding"
+
+    # HEAD responses are not edge-cacheable by the GET-only Cache Rule.
+    head = client().head("/")
+    assert head.headers.get("Cache-Control") is None
+
+    # API responses never get the HTML cache header.
+    api = client().get("/api/v1/formats")
+    assert api.status_code == 200
+    assert api.headers.get("Cache-Control") is None

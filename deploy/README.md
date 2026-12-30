@@ -50,8 +50,8 @@ credentials stay in `/opt/seqchem-monitor/feishu.env` (mode 600) and in the Work
 The secondary uptime workflow uses only the existing repository secrets `FEISHU_WEBHOOK` and
 `FEISHU_WEBHOOK_SECRET`.
 
-If the update changes HTML, Cloudflare may serve the previous page for up to 5 minutes
-(`s-maxage=300`); purge the affected URLs after the deploy or wait for the cache to expire.
+If the update changes HTML, Cloudflare may serve the previous page for up to 1 hour
+(`s-maxage=3600`); purge the affected URLs after the deploy or wait for the cache to expire.
 
 ## Monitoring
 
@@ -116,9 +116,9 @@ change does not modify GitHub secret scanning.
 ## Cloudflare cache
 
 The zone has a Cache Rule that makes public HTML eligible for edge caching with
-`edge_ttl=respect_origin`; the app sends `Cache-Control: public, max-age=60, s-maxage=300`.
+`edge_ttl=respect_origin`; the app sends `Cache-Control: public, max-age=60, s-maxage=3600`.
 After deploying an HTML change, purge the affected URLs (or the zone cache) or wait up to
-5 minutes. Example:
+1 hour. Example:
 
 ```bash
 curl -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
@@ -185,8 +185,8 @@ Cloudflare-side settings:
 - SSL/TLS: Full (strict), Always Use HTTPS
 - Brotli and HTTP/3 on; Rocket Loader off
 - Cache Rule: bypass `/api/*`, `/health`
-- Optional HTML cache: the app sends `s-maxage=300` on HTML; add a Cache Rule for
-  `text/html` (edge TTL 5 minutes, browser TTL 60 seconds) and purge the zone after a deploy
+- Optional HTML cache: the app sends `s-maxage=3600` on HTML; add a Cache Rule for
+  `text/html` (edge TTL 1 hour, browser TTL 60 seconds) and purge the zone after a deploy
 - Versioned assets (`?v=...`) are served with one-year `immutable` caching; unversioned
   static files keep the one-day default
 - update the trusted ranges from <https://www.cloudflare.com/ips/> when Cloudflare changes them

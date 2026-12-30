@@ -271,7 +271,7 @@ def _html_cache(resp):
     if (request.method == "GET" and resp.status_code == 200
             and resp.mimetype == "text/html" and not request.path.startswith("/api/")):
         resp.headers.setdefault(
-            "Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=60"
+            "Cache-Control", "public, max-age=60, s-maxage=3600, stale-while-revalidate=300"
         )
         resp.headers.setdefault("Vary", "Accept-Encoding")
     return resp

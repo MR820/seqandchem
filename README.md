@@ -168,7 +168,7 @@ GitHub Actions probe from another network. GitHub may delay or drop `schedule` r
 it is not a minute-level SLA. Its failure text still uses the existing `FEISHU_WEBHOOK` and
 `FEISHU_WEBHOOK_SECRET` repository secrets. See `deploy/README.md`.
 
-Public HTML is edge-cached for up to 5 minutes (`s-maxage=300`); purge Cloudflare after
+Public HTML is edge-cached for up to 1 hour (`s-maxage=3600`); purge Cloudflare after
 time-sensitive HTML deploys or wait for the cache to expire.
 
 ## Privacy
