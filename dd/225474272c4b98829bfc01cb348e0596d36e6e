@@ -1,0 +1,21 @@
+promo/outreach-kit-2026-12-30.md
+  s_a36877fa25e6b1::t_7c331d1c8583f4 1-58
+promo/gsc-manual-indexing-priority-2026-12-30.md
+  s_a36877fa25e6b1::t_d996eb7815abe9 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dd225474272c4b98829bfc01cb348e0596d36e6e",
+  "prompts": {},
+  "sessions": {
+    "s_a36877fa25e6b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47b7ccda-8685-4e67-95d4-71459b865229",
+        "model": "Muse-Glimmer-1.5-30B"
+      },
+      "human_author": "xingzhiwei <xingzhiwei@xunlei.com>"
+    }
+  }
+}
