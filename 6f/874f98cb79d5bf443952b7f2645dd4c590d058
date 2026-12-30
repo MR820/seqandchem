@@ -1,0 +1,27 @@
+deploy/README.md
+  s_a36877fa25e6b1::t_5b2a9ffe8056db 188-189
+  s_a36877fa25e6b1::t_b08bd0e4d378d1 53-54
+  s_a36877fa25e6b1::t_7b86ad436e2a37 119,121
+tests/test_app.py
+  s_a36877fa25e6b1::t_9439d9adc5b67d 649-667
+README.md
+  s_a36877fa25e6b1::t_d0d775f9e2bd25 171
+app.py
+  s_a36877fa25e6b1::t_f1e6218528b9da 274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6f874f98cb79d5bf443952b7f2645dd4c590d058",
+  "prompts": {},
+  "sessions": {
+    "s_a36877fa25e6b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "47b7ccda-8685-4e67-95d4-71459b865229",
+        "model": "Muse-Glimmer-1.5-30B"
+      },
+      "human_author": "xingzhiwei <xingzhiwei@xunlei.com>"
+    }
+  }
+}
